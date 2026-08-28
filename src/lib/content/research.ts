@@ -160,5 +160,5 @@ export const nextDirection = {
 export const researchSectionMeta = {
   title: 'Continuous models of anatomy',
   subtitle:
-    'A first author paper on representing deformation without a voxel grid, and a benchmark contribution on diagnosing what aggregate metrics hide. Every number below is checked against the result tables and stated the way the manuscript states it.',
+    'A first author paper on representing deformation without a voxel grid, and a benchmark contribution on diagnosing what aggregate metrics hide. Both are written up with the caveats sitting next to the results rather than after them.',
 };
