@@ -22,7 +22,12 @@
   --bg-sunken: 231 237 243;
   --text: 15 23 42;           /* slate-900 */
   --text-muted: 71 85 105;    /* slate-600 */
-  --text-faint: 100 116 139;  /* slate-500 */
+
+  /* Between slate-500 and slate-600. Plain slate-500 is the one token that was
+     shared by both themes, which left it stranded: too light to clear AA on a
+     light background and too dark to clear it on a dark one. Each theme now
+     gets its own. 4.6:1 on the sunken surface, 5.0:1 on the page. */
+  --text-faint: 90 107 129;
   --border: 203 213 225;      /* slate-300 */
   --border-strong: 148 163 184;
 
@@ -79,7 +84,10 @@
   --bg-sunken: 7 12 21;
   --text: 226 232 240;        /* slate-200 */
   --text-muted: 148 163 184;  /* slate-400 */
-  --text-faint: 100 116 139;  /* slate-500 */
+
+  /* the dark counterpart, see the note in the light block.
+     4.8:1 on the accent tinted card, 5.1:1 on a raised surface. */
+  --text-faint: 128 143 165;
   --border: 30 41 59;         /* slate-800 */
   --border-strong: 51 65 85;  /* slate-700 */
 

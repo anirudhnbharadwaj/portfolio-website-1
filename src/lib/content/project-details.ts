@@ -24,7 +24,7 @@ export const projectDetails: ProjectDetailType[] = [
     approach:
       'I froze the entire backbone and injected low rank adapters into the attention projections, so gradients only ever reach 6.69 million parameters, just over one percent of the model. Training ran with five fold cross validation on the PUMA melanoma dataset, scored with Dice, Aggregated Jaccard Index and Panoptic Quality, since Dice alone leaves open whether two touching nuclei were separated or merged into one region.',
     outcome:
-      'Average Dice 0.8233, AJI 0.6197 and Panoptic Quality 0.5724 across folds, with the best fold reaching 0.8512 Dice and 0.6743 AJI. The gap between the Dice and the AJI is the interesting part: the model finds nuclei reliably and separates adjacent ones less reliably.',
+      'Average Dice 0.8233, AJI 0.6197 and Panoptic Quality 0.5724 across folds, with the strongest fold reaching 0.8536 Dice and 0.6808 AJI. The gap between the Dice and the AJI is the interesting part: the model finds nuclei reliably and separates adjacent ones less reliably.',
     learning:
       'Instance level metrics tell a different story from pixel level ones, and the pixel level number on its own leaves out the distinction that matters clinically. It also made adaptation feel much less mysterious: most of what a foundation model needs in a new domain is a small correction, not a retraining.',
     metrics: [
