@@ -242,6 +242,22 @@ export const skillGroups = [
   },
 ];
 
+/**
+ * The origin the site is actually served from.
+ *
+ * Falls back to localhost so a local build produces valid absolute URLs
+ * rather than throwing on `new URL()`.
+ */
+function siteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit.replace(/\/+$/, '');
+
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercel) return `https://${vercel}`;
+
+  return 'http://localhost:3000';
+}
+
 export const seo = {
   title: 'Anirudh N Bharadwaj | Medical Imaging and Computer Vision',
   description:
@@ -259,5 +275,10 @@ export const seo = {
     'computer vision',
     'PhD applicant',
   ],
-  url: 'https://anirudh-portfolio.vercel.app/',
+  /* Canonical origin, used for metadataBase, Open Graph and the JSON-LD.
+     A hardcoded guess here would put a wrong URL in every social preview and
+     canonical tag, so it is read from the environment. Vercel supplies
+     VERCEL_PROJECT_PRODUCTION_URL on its own, and NEXT_PUBLIC_SITE_URL wins
+     if a custom domain is ever pointed at the site. */
+  url: siteUrl(),
 };
