@@ -97,6 +97,18 @@ const DESTINATIONS: Record<string, { path: string; label: string }> = {
   contact: { path: '/contact', label: 'contact' },
 };
 
+/**
+ * What the screen looks like with nothing on it. Clearing returns here rather
+ * than to a blank panel: an empty box with a prompt reads as broken, and the
+ * banner is the shortest thing that says what this is.
+ */
+function freshScreen(): Line[] {
+  return [
+    { kind: 'output', text: BANNER, tone: 'dim' },
+    { kind: 'suggestions', items: suggestedQuestions.slice(0, 4) },
+  ];
+}
+
 export default function TerminalDock() {
   const [open, setOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
@@ -105,14 +117,12 @@ export default function TerminalDock() {
   const [value, setValue] = useState('');
   const [history, setHistory] = useState<string[]>([]);
   const [histIdx, setHistIdx] = useState(-1);
-  const [lines, setLines] = useState<Line[]>([
-    { kind: 'output', text: BANNER, tone: 'dim' },
-    { kind: 'suggestions', items: suggestedQuestions.slice(0, 4) },
-  ]);
+  const [lines, setLines] = useState<Line[]>(() => freshScreen());
 
   const router = useRouter();
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
+  const panelRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -140,6 +150,23 @@ export default function TerminalDock() {
 
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 60);
+  }, [open]);
+
+  // Touching or clicking the page puts the terminal away. It sits over the
+  // content rather than behind a backdrop, so the press has to be caught on the
+  // document and tested against the panel. Capture phase, and pointerdown
+  // rather than click, so it closes on the way down and a press that turns into
+  // a drag on the page does not leave the panel sitting there.
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (panelRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    return () => document.removeEventListener('pointerdown', onPointerDown, true);
   }, [open]);
 
   // The launcher shows its label while the reader is still at the top of a
@@ -199,7 +226,7 @@ export default function TerminalDock() {
         case 'help':
           return push({ kind: 'output', text: HELP });
         case 'clear':
-          return setLines([]);
+          return setLines(freshScreen());
         case 'exit':
         case 'quit':
           return setOpen(false);
@@ -398,7 +425,7 @@ cv.pdf`,
       setValue(next >= 0 ? history[next] ?? '' : '');
     } else if (e.key === 'l' && e.ctrlKey) {
       e.preventDefault();
-      setLines([]);
+      setLines(freshScreen());
     }
   };
 
@@ -442,6 +469,7 @@ cv.pdf`,
 
       {open && (
         <div
+          ref={panelRef}
           role="dialog"
           aria-label="Terminal"
           className={cn(
@@ -476,7 +504,7 @@ cv.pdf`,
                 type="button"
                 aria-label="Clear the screen"
                 title="Clear"
-                onClick={() => setLines([])}
+                onClick={() => setLines(freshScreen())}
                 className="grid h-3 w-3 place-items-center rounded-full bg-[#febc2e] text-[9px] font-bold leading-none text-black/60 ring-1 ring-black/25 transition hover:brightness-110"
               >
                 <span className="opacity-0 transition-opacity group-hover/lights:opacity-100">
