@@ -42,7 +42,7 @@ export const projectDetails: ProjectDetailType[] = [
     links: [
       { label: 'Code and report', url: `${GH}/Efficient-Fine-Tuning-of-SAM-with-LoRA`, kind: 'repo' },
       { label: 'PUMA challenge', url: 'https://puma.grand-challenge.org/', kind: 'dataset' },
-      { label: 'Segment Anything', url: 'https://segment-anything.com/', kind: 'external' },
+      { label: 'Segment Anything', url: 'https://github.com/facebookresearch/segment-anything', kind: 'external' },
     ],
   },
   {

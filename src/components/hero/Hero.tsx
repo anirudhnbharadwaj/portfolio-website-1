@@ -11,7 +11,7 @@ import { hero, siteMeta } from '@/lib/content/site';
 import { nowStatus } from '@/lib/content/personal';
 
 // three.js has no business running during server rendering
-const BrainField = dynamic(() => import('./BrainField'), {
+const DeformationPlanes = dynamic(() => import('./DeformationPlanes'), {
   ssr: false,
   loading: () => null,
 });
@@ -42,7 +42,7 @@ export default function Hero() {
             'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 22%, rgba(0,0,0,0.9) 55%, black 100%)',
         }}
       >
-        {showField && <BrainField dark={resolvedTheme === 'dark'} />}
+        {showField && <DeformationPlanes dark={resolvedTheme === 'dark'} />}
       </div>
 
       <div className="container-page relative z-10 py-20 md:py-28 lg:py-36">

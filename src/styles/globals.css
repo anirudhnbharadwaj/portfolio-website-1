@@ -5,64 +5,78 @@
 /*
   Design system.
 
-  The palette is lifted from the TikZ colours in the INR-Flow architecture
-  diagram, so the site and the paper speak the same visual language:
-    encode teal, correspond orange, SIREN blue, SVF purple, warp red.
+  Slate for structure, sky for the accent, carried over from the previous
+  site so the identity stays continuous. The warm secondary is deliberate:
+  a Jacobian map in registration is a diverging colormap, cool where tissue
+  compresses and warm where it expands, so the site borrows a colour
+  language the work already uses.
 */
 
 :root {
-  /* light theme, warm paper */
-  --bg: 251 250 248;
+  /* Light theme.
+
+     The palette is carried over from the previous site: slate for structure,
+     sky for the accent, darkened on light backgrounds so contrast holds. */
+  --bg: 241 245 249;          /* slate-100 */
   --bg-elev: 255 255 255;
-  --bg-sunken: 244 243 240;
-  --text: 27 39 51;
-  --text-muted: 92 107 120;
-  --text-faint: 138 150 160;
-  --border: 226 229 226;
-  --border-strong: 205 210 208;
+  --bg-sunken: 231 237 243;
+  --text: 15 23 42;           /* slate-900 */
+  --text-muted: 71 85 105;    /* slate-600 */
+  --text-faint: 100 116 139;  /* slate-500 */
+  --border: 203 213 225;      /* slate-300 */
+  --border-strong: 148 163 184;
 
-  --accent: 20 116 107;
-  --accent-hover: 15 92 85;
-  --accent-soft: 224 241 238;
+  /* sky-700, not sky-600: at 5.42:1 on slate-100 and 5.93:1 for white text
+     on top of it, this is the lightest sky that clears WCAG AA for both. */
+  --accent: 3 105 161;
+  --accent-hover: 7 89 133;   /* sky-800 */
+  --accent-soft: 224 242 254; /* sky-100 */
 
-  --encode: 20 116 107;
-  --correspond: 194 85 31;
-  --siren: 11 95 165;
-  --svf: 92 63 148;
-  --warp: 176 58 52;
+  /* The secondary is warm on purpose. In registration a Jacobian map is a
+     diverging colormap: cool where tissue compresses, warm where it expands.
+     The site borrows that pairing rather than inventing one. */
+  --warm: 194 65 12;          /* orange-700 */
 
-  --shadow-sm: 0 1px 2px rgb(16 24 32 / 0.05);
-  --shadow-md: 0 4px 16px -4px rgb(16 24 32 / 0.1);
-  --shadow-lg: 0 18px 48px -18px rgb(16 24 32 / 0.28);
+  --encode: 3 105 161;
+  --correspond: 194 65 12;
+  --siren: 29 78 216;
+  --svf: 91 33 182;
+  --warp: 190 24 93;
+
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 16px -4px rgb(15 23 42 / 0.12);
+  --shadow-lg: 0 18px 48px -18px rgb(15 23 42 / 0.3);
 
   --radius: 10px;
   --maxw: 1180px;
 }
 
 .dark {
-  /* dark theme, observatory */
-  --bg: 10 15 20;
-  --bg-elev: 17 26 34;
-  --bg-sunken: 7 11 15;
-  --text: 228 237 242;
-  --text-muted: 143 163 176;
-  --text-faint: 100 118 130;
-  --border: 30 42 52;
-  --border-strong: 45 60 72;
+  /* Dark theme. Deep slate navy, closer to a reading room than to black. */
+  --bg: 11 18 32;
+  --bg-elev: 18 28 46;
+  --bg-sunken: 7 12 21;
+  --text: 226 232 240;        /* slate-200 */
+  --text-muted: 148 163 184;  /* slate-400 */
+  --text-faint: 100 116 139;  /* slate-500 */
+  --border: 30 41 59;         /* slate-800 */
+  --border-strong: 51 65 85;  /* slate-700 */
 
-  --accent: 63 191 174;
-  --accent-hover: 108 214 199;
-  --accent-soft: 16 46 43;
+  --accent: 56 189 248;       /* sky-400 */
+  --accent-hover: 125 211 252;/* sky-300 */
+  --accent-soft: 12 37 54;
 
-  --encode: 63 191 174;
-  --correspond: 233 146 74;
+  --warm: 251 146 60;         /* orange-400 */
+
+  --encode: 56 189 248;
+  --correspond: 251 146 60;
   --siren: 96 165 250;
   --svf: 167 139 250;
-  --warp: 248 113 113;
+  --warp: 244 114 182;
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 4px 16px -4px rgb(0 0 0 / 0.5);
-  --shadow-lg: 0 18px 48px -18px rgb(0 0 0 / 0.75);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-md: 0 4px 16px -4px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 18px 48px -18px rgb(0 0 0 / 0.8);
 }
 
 @layer base {

@@ -39,12 +39,9 @@ export default function Nav() {
       <nav className="container-page flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="group flex items-baseline gap-2 font-display text-lg font-semibold tracking-tight"
+          className="font-display text-lg font-semibold tracking-tight transition-colors hover:text-accent"
         >
-          <span>Anirudh N Bharadwaj</span>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-accent sm:inline">
-            research
-          </span>
+          Anirudh N Bharadwaj
         </Link>
 
         <div className="flex items-center gap-1">

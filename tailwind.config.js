@@ -18,6 +18,7 @@ module.exports = {
         accent: rgb('--accent'),
         'accent-hover': rgb('--accent-hover'),
         'accent-soft': rgb('--accent-soft'),
+        warm: rgb('--warm'),
         encode: rgb('--encode'),
         correspond: rgb('--correspond'),
         siren: rgb('--siren'),
