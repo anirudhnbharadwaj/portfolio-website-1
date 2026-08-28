@@ -1,22 +1,29 @@
-import { Button, ShowLottie } from '@/components';
-import { Layout } from '@/containers';
+import Link from 'next/link';
 
-const NotFound = () => {
+export default function NotFound() {
   return (
-    <Layout className="grid h-screen place-items-center">
-      <div className="w-full max-w-xl text-center">
-        <ShowLottie path="/lotties/404.json" className="mx-auto" />
-
-        <p className="mt-5 text-3xl capitalize md:text-4xl text-dark-2">
-          page not found
-        </p>
-
-        <Button type="link" href="/" size="lg" className="mt-20" sameTab center>
-          go home
-        </Button>
+    <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
+      <p className="eyebrow">404</p>
+      <h1 className="mt-4 max-w-xl font-display text-4xl font-semibold leading-tight">
+        This coordinate is outside the field of view
+      </h1>
+      <p className="prose-body mt-4 max-w-md">
+        The continuous field can be queried anywhere. This page, unfortunately, cannot.
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Link
+          href="/"
+          className="rounded bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+        >
+          Back home
+        </Link>
+        <Link
+          href="/research"
+          className="rounded border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
+        >
+          Read the research
+        </Link>
       </div>
-    </Layout>
+    </div>
   );
-};
-
-export default NotFound;
+}

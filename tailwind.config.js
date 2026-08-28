@@ -1,42 +1,75 @@
 /** @type {import('tailwindcss').Config} */
+const rgb = (v) => `rgb(var(${v}) / <alpha-value>)`;
+
 module.exports = {
-  content: ['./src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   darkMode: 'class',
-  plugins: [require('tailwind-scrollbar')],
   theme: {
     extend: {
-      cursor: {
-        fancy: 'url(hand.cur), pointer',
+      colors: {
+        bg: rgb('--bg'),
+        elev: rgb('--bg-elev'),
+        sunken: rgb('--bg-sunken'),
+        ink: rgb('--text'),
+        muted: rgb('--text-muted'),
+        faint: rgb('--text-faint'),
+        line: rgb('--border'),
+        'line-strong': rgb('--border-strong'),
+        accent: rgb('--accent'),
+        'accent-hover': rgb('--accent-hover'),
+        'accent-soft': rgb('--accent-soft'),
+        encode: rgb('--encode'),
+        correspond: rgb('--correspond'),
+        siren: rgb('--siren'),
+        svf: rgb('--svf'),
+        warp: rgb('--warp'),
       },
       fontFamily: {
-        signature: ['agustina', 'sans-serif'],
-        sans: ['Calibri', 'sans-serif'],
-        mono: ['Ubuntu Mono', 'monospace'],
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      maxWidth: {
+        page: 'var(--maxw)',
+        prose: '68ch',
+      },
+      boxShadow: {
+        sm: 'var(--shadow-sm)',
+        md: 'var(--shadow-md)',
+        lg: 'var(--shadow-lg)',
+      },
+      borderRadius: {
+        DEFAULT: 'var(--radius)',
       },
       screens: {
-        xs: '375px',
+        xs: '420px',
       },
-      colors: {
-        bg: 'var(--color-bg)',
-        'bg-secondary': 'var(--color-bg-secondary)',
-        accent: 'var(--color-accent)',
-        'accent-light': 'var(--color-accent-light)',
-        text: 'var(--color-text)',
-        'dark-1': 'var(--color-dark-1)',
-        'dark-2': 'var(--color-dark-2)',
-        'dark-3': 'var(--color-dark-3)',
+      keyframes: {
+        'fade-up': {
+          from: { opacity: '0', transform: 'translateY(12px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        blink: {
+          '0%, 49%': { opacity: '1' },
+          '50%, 100%': { opacity: '0' },
+        },
+        drift: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
       },
-      transitionTimingFunction: {
-        'in-scroll': 'cubic-bezier(0.645, 0.045, 0.355, 1)',
+      animation: {
+        'fade-up': 'fade-up 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both',
+        'fade-in': 'fade-in 0.5s ease both',
+        blink: 'blink 1.1s step-end infinite',
+        drift: 'drift 6s ease-in-out infinite',
       },
-      gridTemplateColumns: {
-        'auto-300': 'repeat(auto-fill, minmax(300px, 1fr))',
-        'auto-250': 'repeat(auto-fill, minmax(250px, 1fr))',
-      },
-      backgroundImage: {
-        torch:
-          'radial-gradient(525px at 50% 50%, var(--color-accent-torch), transparent 80%)',
-      },
+      typography: null,
     },
   },
+  plugins: [require('tailwind-scrollbar')],
 };

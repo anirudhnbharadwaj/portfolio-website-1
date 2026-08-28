@@ -1,88 +1,113 @@
-import { seoData } from '@/lib/content/portfolio';
-import ThemeProvider from '@/lib/hooks/use-theme';
-import fontVariables from '@/lib/utils/fonts';
-import { Analytics } from "@vercel/analytics/react"
+import type { Metadata, Viewport } from 'next';
+import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-import Cursor from '@/components/ui/Cursor';
+import Providers from '@/components/layout/Providers';
+import Nav from '@/components/layout/Nav';
+import Footer from '@/components/layout/Footer';
+import TerminalDock from '@/components/terminal/TerminalDock';
+import { seo, siteMeta } from '@/lib/content/site';
 
 import '../styles/globals.css';
-import type { Metadata } from 'next';
+
+const sans = Inter({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const display = Newsreader({
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+});
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: seoData.title,
-  authors: [
-    {
-      name: seoData.author,
-    },
-  ],
-  description: seoData.description,
-  keywords: seoData.keywords.join(','),
-  metadataBase: new URL(seoData.url),
-  alternates: {
-    canonical: seoData.url,
+  metadataBase: new URL(seo.url),
+  title: {
+    default: seo.title,
+    template: '%s | Anirudh N Bharadwaj',
   },
+  description: seo.description,
+  keywords: seo.keywords,
+  authors: [{ name: siteMeta.name, url: seo.url }],
+  creator: siteMeta.name,
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    url: seoData.url,
-    title: seoData.title,
-    description: seoData.description,
-    images: seoData.image,
-    siteName: seoData.title,
+    url: seo.url,
+    siteName: siteMeta.name,
+    title: seo.title,
+    description: seo.description,
+    images: [{ url: '/images/headshot-color.webp', width: 1000, height: 1250, alt: siteMeta.name }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: seoData.title,
-    description: seoData.description,
-    images: seoData.image,
-    site: seoData.url,
+    title: seo.title,
+    description: seo.description,
+    images: ['/images/headshot-color.webp'],
   },
+  robots: { index: true, follow: true },
   icons: [
-    {
-      rel: 'apple-touch-icon',
-      sizes: '120x120',
-      url: '/favicons/apple-touch-icon.png',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '512x512',
-      url: '/favicons/android-chrome-512x512.png',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '192x192',
-      url: '/favicons/android-chrome-192x192.png',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '32x32',
-      url: '/favicons/favicon-32x32.png',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '16x16',
-      url: '/favicons/favicon-16x16.png',
-    },
+    { rel: 'icon', type: 'image/png', sizes: '32x32', url: '/favicons/favicon-32x32.png' },
+    { rel: 'icon', type: 'image/png', sizes: '16x16', url: '/favicons/favicon-16x16.png' },
+    { rel: 'apple-touch-icon', sizes: '180x180', url: '/favicons/apple-touch-icon.png' },
   ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fbfaf8' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0f14' },
+  ],
+};
+
+/** Structured data so search engines read this as a person, not a blog. */
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteMeta.name,
+  url: seo.url,
+  email: siteMeta.email,
+  jobTitle: 'Medical image analysis researcher',
+  affiliation: { '@type': 'Organization', name: 'University of Central Florida' },
+  sameAs: [siteMeta.github, siteMeta.linkedin],
+  knowsAbout: seo.keywords,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <script src="/scripts/no-flash.js" async />
-      </head>
-      <body className={`text-text bg-bg ${fontVariables}`}>
-        <Cursor className="hidden dark:lg:block" />
-        <ThemeProvider>{children}</ThemeProvider>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${sans.variable} ${display.variable} ${mono.variable}`}
+    >
+      <body className="min-h-screen bg-bg font-sans text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+        />
+        <Providers>
+          <a
+            href="#main"
+            className="sr-only rounded bg-accent px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100]"
+          >
+            Skip to content
+          </a>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+          <TerminalDock />
+        </Providers>
         <Analytics />
         <SpeedInsights />
       </body>

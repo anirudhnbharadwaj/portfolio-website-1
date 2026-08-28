@@ -2,89 +2,240 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Design system.
+
+  The palette is lifted from the TikZ colours in the INR-Flow architecture
+  diagram, so the site and the paper speak the same visual language:
+    encode teal, correspond orange, SIREN blue, SVF purple, warp red.
+*/
+
+:root {
+  /* light theme, warm paper */
+  --bg: 251 250 248;
+  --bg-elev: 255 255 255;
+  --bg-sunken: 244 243 240;
+  --text: 27 39 51;
+  --text-muted: 92 107 120;
+  --text-faint: 138 150 160;
+  --border: 226 229 226;
+  --border-strong: 205 210 208;
+
+  --accent: 20 116 107;
+  --accent-hover: 15 92 85;
+  --accent-soft: 224 241 238;
+
+  --encode: 20 116 107;
+  --correspond: 194 85 31;
+  --siren: 11 95 165;
+  --svf: 92 63 148;
+  --warp: 176 58 52;
+
+  --shadow-sm: 0 1px 2px rgb(16 24 32 / 0.05);
+  --shadow-md: 0 4px 16px -4px rgb(16 24 32 / 0.1);
+  --shadow-lg: 0 18px 48px -18px rgb(16 24 32 / 0.28);
+
+  --radius: 10px;
+  --maxw: 1180px;
+}
+
+.dark {
+  /* dark theme, observatory */
+  --bg: 10 15 20;
+  --bg-elev: 17 26 34;
+  --bg-sunken: 7 11 15;
+  --text: 228 237 242;
+  --text-muted: 143 163 176;
+  --text-faint: 100 118 130;
+  --border: 30 42 52;
+  --border-strong: 45 60 72;
+
+  --accent: 63 191 174;
+  --accent-hover: 108 214 199;
+  --accent-soft: 16 46 43;
+
+  --encode: 63 191 174;
+  --correspond: 233 146 74;
+  --siren: 96 165 250;
+  --svf: 167 139 250;
+  --warp: 248 113 113;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 16px -4px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 18px 48px -18px rgb(0 0 0 / 0.75);
+}
+
 @layer base {
-  /* Color variables for future use */
-  :root {
-    /* --color-bg: #fcfaf8; */
-    /* --color-accent: #14cf93; */
-    /* --color-accent: ##64ffda; */
-    /* --color-accent: #61dafb); */
-    /* --color-text: #383838; */
-    /* --color-dark-2: #282828; */
-    /* --color-dark-3: #a2a2a2; */
-
-    /* Light Theme */
-    --color-bg: theme(colors.slate.100);
-    --color-bg-secondary: theme(colors.white);
-    --color-accent: theme(colors.sky.500);
-    --color-accent-light: theme(colors.sky.500/0.1);
-    --color-accent-torch: theme(colors.blue.700/0.15);
-    --color-text: theme(colors.slate.600);
-    --color-dark-1: theme(colors.slate.900);
-    --color-dark-2: theme(colors.slate.700);
-    --color-dark-3: theme(colors.slate.300);
-    --color-dark-4: theme(colors.slate.500);
-  }
-
-  /* Dark Theme */
-  .dark {
-    --color-bg: theme(colors.slate.900);
-    --color-bg-secondary: theme(colors.slate.800);
-    --color-accent: theme(colors.sky.400);
-    --color-accent-light: theme(colors.sky.400/0.1);
-    --color-text: theme(colors.slate.400);
-    --color-dark-1: theme(colors.slate.200);
-    --color-dark-2: theme(colors.slate.300);
-    --color-dark-3: theme(colors.slate.700);
-    --color-dark-4: theme(colors.slate.500);
-  }
-
-  @font-face {
-    font-family: 'agustina';
-    src: url('/fonts/Agustina-Signature.otf') format('opentype');
-  }
-
   * {
-    @apply focus:outline-dashed outline-[3px] outline-offset-4 outline-accent;
+    border-color: rgb(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--text));
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.24);
+  }
+
+  /* a quiet, readable focus ring that works on both themes */
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), Georgia, serif;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
-/* TYPOGRAPHY */
-
-.heading-secondary,
-.h2 {
-  @apply text-3xl sm:text-4xl capitalize font-medium mb-8 sm:mb-12 text-dark-2;
-}
-.heading-tertiary,
-.h3 {
-  @apply text-xl sm:text-2xl tracking-wide capitalize font-medium text-dark-2;
-}
-
-
-::selection {
-  color: black;
-  background: var(--color-dark-3);
-}
-
-
-/* * {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-dark-4) var(--color-dark-2);
-} */
-
-/* Custom scrollbar styles */
-@media (min-width: 640px) {
-  *::-webkit-scrollbar {
-    width: 5px; /* Adjust as needed */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: var(--maxw);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  *::-webkit-scrollbar-track {
-    background: var(--color-dark-2);
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
   }
 
-  *::-webkit-scrollbar-thumb {
-    background-color: var(--color-bg);
-    border-radius: 14px;
-    border: 3px solid var(--color-bg);
+  /* the eyebrow label used above every section heading */
+  .eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(var(--accent));
+  }
+
+  .prose-body {
+    color: rgb(var(--text-muted));
+    line-height: 1.75;
+  }
+
+  .prose-body strong {
+    color: rgb(var(--text));
+    font-weight: 600;
+  }
+
+  .card {
+    background-color: rgb(var(--bg-elev));
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius);
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  }
+
+  .card-hover:hover {
+    border-color: rgb(var(--accent) / 0.5);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  /* faint dotted graph paper, used behind the hero */
+  .grid-bg {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgb(var(--border-strong)) 1px,
+      transparent 0
+    );
+    background-size: 26px 26px;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent)));
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease;
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* the portrait: duotone at rest, true colour on hover */
+  .portrait {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portrait img {
+    transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .portrait .portrait-color {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .portrait:hover .portrait-color,
+  .portrait:focus-within .portrait-color {
+    opacity: 1;
+  }
+
+  .portrait:hover img,
+  .portrait:focus-within img {
+    transform: scale(1.03);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* keeps carousels snapping cleanly on touch */
+  .snap-row {
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .snap-item {
+    scroll-snap-align: start;
+  }
+}
+
+/* respect the reader who does not want motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

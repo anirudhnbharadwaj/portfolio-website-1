@@ -1,0 +1,127 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useTheme } from 'next-themes';
+import { useReducedMotion } from 'framer-motion';
+import { ArrowRight, FileText, Terminal as TerminalIcon } from 'lucide-react';
+
+import { hero, siteMeta } from '@/lib/content/site';
+import { nowStatus } from '@/lib/content/personal';
+
+// three.js has no business running during server rendering
+const DeformationField = dynamic(() => import('./DeformationField'), {
+  ssr: false,
+  loading: () => null,
+});
+
+export default function Hero() {
+  const { resolvedTheme } = useTheme();
+  const reduce = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
+  const showField = mounted && !reduce;
+
+  return (
+    <section className="relative overflow-hidden border-b border-line">
+      <div className="grid-bg pointer-events-none absolute inset-0 opacity-[0.35]" />
+
+      {/* the field sits behind the copy, bleeding off the right edge */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] lg:block"
+      >
+        {showField && <DeformationField dark={resolvedTheme === 'dark'} />}
+      </div>
+
+      <div className="container-page relative py-20 md:py-28 lg:py-36">
+        <div className="max-w-2xl">
+          <p className="eyebrow animate-fade-up">{hero.eyebrow}</p>
+
+          <h1
+            className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight animate-fade-up sm:text-5xl lg:text-6xl"
+            style={{ animationDelay: '60ms' }}
+          >
+            {hero.title}
+          </h1>
+
+          <p
+            className="mt-6 max-w-xl font-display text-xl italic leading-snug text-accent animate-fade-up"
+            style={{ animationDelay: '120ms' }}
+          >
+            {hero.tagline}
+          </p>
+
+          <div className="mt-6 max-w-xl space-y-4 animate-fade-up" style={{ animationDelay: '180ms' }}>
+            {hero.description.map((p) => (
+              <p key={p.slice(0, 24)} className="prose-body">
+                {p}
+              </p>
+            ))}
+          </div>
+
+          <div
+            className="mt-8 flex flex-wrap items-center gap-3 animate-fade-up"
+            style={{ animationDelay: '240ms' }}
+          >
+            <Link
+              href="/research"
+              className="group inline-flex items-center gap-2 rounded bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            >
+              Read the research
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href={siteMeta.cv}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-2 rounded border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              <FileText className="h-4 w-4" />
+              Curriculum vitae
+            </a>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-terminal'))}
+              className="inline-flex items-center gap-2 rounded border border-line px-5 py-2.5 font-mono text-[13px] text-muted transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              <TerminalIcon className="h-4 w-4" />
+              ask me anything
+            </button>
+          </div>
+
+          <div
+            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm animate-fade-up"
+            style={{ animationDelay: '300ms' }}
+          >
+            <span className="flex items-center gap-2 text-muted">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              {nowStatus.seeking}
+            </span>
+            <span className="text-faint">{siteMeta.location}</span>
+          </div>
+        </div>
+
+        {/* quick facts read as a small results table, which is the point */}
+        <dl
+          className="mt-14 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line animate-fade-up sm:grid-cols-4"
+          style={{ animationDelay: '360ms' }}
+        >
+          {hero.quickFacts.map((f) => (
+            <div key={f.label} className="bg-elev p-4">
+              <dt className="text-[11px] uppercase tracking-wide text-faint">{f.label}</dt>
+              <dd className="mt-1.5 font-display text-2xl font-semibold text-ink">{f.value}</dd>
+              <dd className="mt-1 text-xs leading-snug text-muted">{f.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}

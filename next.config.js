@@ -1,18 +1,20 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
   reactStrictMode: true,
+  poweredByHeader: false,
   images: {
-    remotePatterns: [
+    formats: ['image/avif', 'image/webp'],
+  },
+  async headers() {
+    return [
       {
-        protocol: 'https',
-        hostname: 'user-images.githubusercontent.com',
-        pathname: '/**',
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        ],
       },
-      {
-        protocol: 'https',
-        hostname: 'github-production-user-asset-6210df.s3.amazonaws.com',
-        pathname: '/**',
-      },
-    ],
+    ];
   },
 };
