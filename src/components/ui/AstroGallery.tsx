@@ -2,60 +2,37 @@
 
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { X, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 
 /**
- * The timelapse, with a still cover.
+ * The timelapse, with a still cover and the capture details.
  *
- * At rest it is a single frame, so scrolling past it costs one image and no
- * decoding. Hovering starts playback and reveals the control; leaving pauses
- * and returns to the cover. On touch, where there is no hover, the first tap
- * plays and the second pauses.
- *
- * Three stills sit below rather than five. They are frames of one fixed
- * framing, so they were chosen by scoring every candidate against every other
- * and keeping the most mutually distinct, instead of sampling evenly and
- * getting near duplicates.
+ * At rest it is one image, so scrolling past costs a single fetch and no
+ * decoding. Hovering starts playback and crossfades to it; leaving pauses,
+ * rewinds and returns to the cover. On touch, where there is no hover, the
+ * control stays visible and the first tap plays.
  */
 
-const FRAMES = [
-  { src: '/images/astro/frame1.webp', alt: 'Milky Way with cloud crossing the core' },
-  { src: '/images/astro/frame2.webp', alt: 'Milky Way core clearing the cloud' },
-  { src: '/images/astro/frame3.webp', alt: 'Milky Way core high in a clean sky' },
+const CAPTURE = [
+  { label: 'Camera', value: 'Nikon D5600' },
+  { label: 'Focal length', value: '17 mm' },
+  { label: 'Aperture', value: 'f/2.8' },
+  { label: 'Exposure', value: '30 sec' },
+  { label: 'ISO', value: '1000' },
+  { label: 'Mode', value: 'Manual' },
+  { label: 'Metering', value: 'Centre weighted average' },
+  { label: 'Exposure bias', value: '0 step' },
 ];
 
 export default function AstroGallery() {
-  const [active, setActive] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [wantPlay, setWantPlay] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  /* ------------------------------------------------------------- lightbox */
-
-  useEffect(() => {
-    if (active === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActive(null);
-      if (e.key === 'ArrowRight') setActive((a) => (a === null ? a : (a + 1) % FRAMES.length));
-      if (e.key === 'ArrowLeft')
-        setActive((a) => (a === null ? a : (a - 1 + FRAMES.length) % FRAMES.length));
-    };
-    document.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [active]);
-
-  /* -------------------------------------------------------------- playback */
-
-  // Two pieces of state, because the source element is only added to the DOM
-  // on the first request. Calling play() in the same tick would run against a
-  // video that still has no source and be rejected, so the intent is recorded
-  // and acted on once React has rendered the source and the media is ready.
+  // Intent is recorded rather than acted on immediately: the source element is
+  // only added on the first request, so calling play() in the same tick would
+  // run against a video that still has none.
   const start = useCallback(() => {
     setWantPlay(true);
     setLoaded(true);
@@ -86,10 +63,9 @@ export default function AstroGallery() {
 
     // With preload="none", attaching a source after mount does not by itself
     // start a fetch: the element has to be told to reconsider its sources.
-    // Without this the video sits at readyState 0 and never plays.
     if (v.readyState === 0) v.load();
-
     if (v.readyState >= 2) attempt();
+
     v.addEventListener('canplay', attempt);
     v.addEventListener('loadeddata', attempt);
     return () => {
@@ -108,11 +84,11 @@ export default function AstroGallery() {
         onBlur={stop}
       >
         <div className="relative aspect-[16/9] w-full bg-black">
-          {/* the cover: a real image, so it is sharp and cached like any other */}
           <Image
             src="/images/astro/cover.webp"
-            alt="The Milky Way core over a treeline, shot and processed by Anirudh Narasimha Bharadwaj"
+            alt="The Milky Way core over the treeline at Kissimmee Prairie Preserve State Park"
             fill
+            priority={false}
             sizes="(max-width: 1024px) 94vw, 1100px"
             className={`object-cover transition-opacity duration-500 ${
               playing ? 'opacity-0' : 'opacity-100'
@@ -133,7 +109,6 @@ export default function AstroGallery() {
             {loaded && <source src="/media/milkyway.webm" type="video/webm" />}
           </video>
 
-          {/* the control only appears on hover, and stays available to keyboards */}
           <button
             type="button"
             onClick={() => (playing ? stop() : start())}
@@ -152,61 +127,27 @@ export default function AstroGallery() {
           </button>
         </div>
 
-        <p className="border-t border-line px-4 py-3 text-[13px] text-muted">
-          A timelapse of the core rising, shot and processed by me. Nine seconds, and rather more
-          hours than that in post. Hover to play.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-3 gap-3">
-        {FRAMES.map((f, i) => (
-          <button
-            key={f.src}
-            type="button"
-            onClick={() => setActive(i)}
-            aria-label={`Expand: ${f.alt}`}
-            className="group/thumb relative aspect-[16/10] overflow-hidden rounded border border-line"
-          >
-            <Image
-              src={f.src}
-              alt={f.alt}
-              fill
-              sizes="(max-width: 640px) 31vw, 240px"
-              className="object-cover transition-transform duration-500 group-hover/thumb:scale-105"
-            />
-          </button>
-        ))}
-      </div>
-
-      {active !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={FRAMES[active].alt}
-          onClick={() => setActive(null)}
-          className="fixed inset-0 z-[95] grid place-items-center bg-black/92 p-4 animate-fade-in"
-        >
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={() => setActive(null)}
-            className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded border border-white/25 text-white/80 transition-colors hover:text-white"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          <Image
-            src={FRAMES[active].src}
-            alt={FRAMES[active].alt}
-            width={1600}
-            height={900}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[85vh] w-auto rounded object-contain"
-          />
-          <p className="absolute bottom-6 font-mono text-[11px] text-white/55">
-            {active + 1} of {FRAMES.length}. Arrow keys to move, escape to close.
+        <div className="border-t border-line px-4 py-3">
+          <p className="text-[13px] leading-relaxed text-muted">
+            The core rising over{' '}
+            <span className="text-ink">Kissimmee Prairie Preserve State Park</span>, Florida, the
+            only International Dark Sky Park in the state and about the darkest sky within driving
+            distance. Hover to play.
           </p>
         </div>
-      )}
+      </div>
+
+      {/* The settings, because they are the interesting part: a wide fast lens
+          held open for thirty seconds is the whole reason there is any signal
+          to work with. */}
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-4">
+        {CAPTURE.map((c) => (
+          <div key={c.label} className="bg-elev px-4 py-3">
+            <dt className="text-[10px] uppercase tracking-wide text-faint">{c.label}</dt>
+            <dd className="mt-1 font-mono text-[13px] text-ink">{c.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

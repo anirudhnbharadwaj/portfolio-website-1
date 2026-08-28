@@ -74,7 +74,7 @@ export const astro = {
   paragraphs: [
     'Astrophotography taught me things about my own field that no course did. A faint target rewards patience rather than force. You stack many exposures because signal adds coherently while noise adds in quadrature, which is the same reason a claim about registration accuracy needs a hundred paired cases rather than one striking example. You shoot calibration frames because your instrument has a systematic character you must measure and remove, which is the same reason a comparison needs a matched control rather than a published number.',
     'And you learn to be careful with a beautiful result. A Milky Way frame can be pushed until it looks spectacular and means nothing, in exactly the way a deformation field can be smoothed until it looks plausible and has stopped describing the patient. Knowing where that line sits, in both cases, is mostly a matter of having crossed it before.',
-    'It is also simply what I do when I want to think about something other than a loss curve. Driving somewhere genuinely dark, waiting for the core to clear the horizon, and being reminded that the interesting problems are not all inside a GPU.',
+    'It is also simply what I do when I want to think about something other than a loss curve. Driving out to Kissimmee Prairie Preserve, which is the only International Dark Sky Park in Florida, waiting for the core to clear the horizon, and being reminded that the interesting problems are not all inside a GPU.',
   ],
 };
 
