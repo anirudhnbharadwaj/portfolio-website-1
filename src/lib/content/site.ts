@@ -42,7 +42,7 @@ export const about = {
 
 export const experience = [
   {
-    role: 'Graduate Teaching Assistant, CAP 4453 Robot Vision',
+    role: 'Teaching Assistant, CAP 4453 Robot Vision',
     org: 'University of Central Florida',
     location: 'Orlando, Florida',
     period: 'Fall 2026',
@@ -56,7 +56,7 @@ export const experience = [
     tags: ['Teaching', 'Computer vision', 'Projective geometry', 'CNNs'],
   },
   {
-    role: 'Graduate Assistant, Medical Image Analysis',
+    role: 'Research Assistant, Medical Image Analysis',
     org: 'AI MIND Lab, University of Central Florida',
     location: 'Orlando, Florida',
     period: 'January 2026 to present',
@@ -73,7 +73,7 @@ export const experience = [
     tags: ['PyTorch', 'SIREN', 'Diffeomorphic registration', 'SLURM', 'H100', 'Optuna'],
   },
   {
-    role: 'Graduate Assistant, Vision Language Evaluation',
+    role: 'Research Assistant, Vision Language Evaluation',
     org: 'Center for Research in Computer Vision, UCF',
     location: 'Orlando, Florida',
     period: 'August 2025 to January 2026',

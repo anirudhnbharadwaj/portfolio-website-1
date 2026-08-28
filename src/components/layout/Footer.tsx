@@ -93,14 +93,17 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* The terminal button floats at bottom right, so this row stacks until
+          there is genuinely room for two columns, keeps clear of the button on
+          narrow screens, and lets the longer line wrap instead of running off
+          the edge. */}
       <div className="border-t border-line">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>
+        <div className="container-page flex flex-col gap-3 py-5 pb-24 text-xs text-faint lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:pb-5 lg:pr-56">
+          <p className="shrink-0">
             {year} {siteMeta.name}. Built with Next.js and Tailwind.
           </p>
-          <p className="font-mono">
-            Every number on this site comes from a real run, and is stated the way the manuscript
-            states it.
+          <p className="max-w-prose text-balance font-mono leading-relaxed lg:text-right">
+            Every number here comes from a real run, and is stated the way the manuscript states it.
           </p>
         </div>
       </div>
