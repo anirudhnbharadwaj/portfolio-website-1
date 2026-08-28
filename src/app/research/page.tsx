@@ -73,8 +73,8 @@ export default function ResearchPage() {
 
             {r.honesty && (
               <Reveal className="mt-12">
-                <div className="card border-correspond/35 bg-correspond/[0.05] p-6 md:p-8">
-                  <p className="eyebrow text-correspond">What went against me</p>
+                <div className="card p-6 md:p-8">
+                  <p className="eyebrow">Caveats and open questions</p>
                   <Prose blocks={r.honesty} className="mt-4 max-w-prose" />
                 </div>
               </Reveal>

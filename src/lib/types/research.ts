@@ -73,7 +73,12 @@ export type ProjectDetailType = {
   learning: string;
   metrics?: MetricType[];
   links: LinkType[];
+  /** cover art, always produced by this project and never borrowed */
   cover?: string;
+  /** further output from the same repository */
+  gallery?: FigureType[];
+  /** grouping used by the projects page filter */
+  family: 'medical' | 'vision' | 'signals';
 };
 
 export type NoteType = {

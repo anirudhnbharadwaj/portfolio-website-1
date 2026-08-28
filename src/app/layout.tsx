@@ -108,8 +108,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <TerminalDock />
         </Providers>
-        <Analytics />
-        <SpeedInsights />
+        {/* these scripts only exist on Vercel, so mounting them locally just
+            produces 404s in the console */}
+        {process.env.NODE_ENV === 'production' && process.env.VERCEL ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );

@@ -22,8 +22,8 @@ export const kb: KbEntry[] = [
     triggers: ['who are you', 'who is anirudh', 'about you', 'introduce yourself', 'tell me about anirudh', 'hi', 'hello', 'hey'],
     keywords: ['who', 'about', 'introduce', 'hello', 'hi'],
     answer:
-      "I am the assistant for Anirudh N Bharadwaj's site. He is a medical image analysis researcher finishing an M.S. in Computer Vision at the University of Central Florida, graduating December 2026, with a GPA of 3.91 out of 4.00.\n\nHis work is on continuous neural representations of anatomy and deformation. He is first author on QueryPhi, currently under review at NeurIPS 2026, and a co-author on the VISTA benchmark at the CVPR 2026 PVUW workshop.\n\nBefore graduate school he spent two years building medical device software under ISO 13485.",
-    followUps: ['What is QueryPhi?', 'What is he applying for?', 'What did he get wrong?'],
+      "I am the assistant for Anirudh N Bharadwaj's site. He is a medical image analysis researcher finishing an M.S. in Computer Vision at the University of Central Florida, graduating December 2026, with a GPA of 3.889 out of 4.00.\n\nHis work is on continuous neural representations of anatomy and deformation. He is first author on QueryPhi, currently under review at NeurIPS 2026, and a co-author on the VISTA benchmark at the CVPR 2026 PVUW workshop.\n\nBefore graduate school he spent two years building medical device software under ISO 13485.",
+    followUps: ['What is QueryPhi?', 'What are the results?', 'What is he applying for?'],
   },
   {
     id: 'queryphi-what',
@@ -31,7 +31,7 @@ export const kb: KbEntry[] = [
     keywords: ['queryphi', 'thesis', 'inrflow', 'paper'],
     answer:
       'QueryPhi is a deformable image registration model. Registration means finding the smooth spatial warp that carries one scan onto another, which is how you compare anatomy across different people.\n\nMost deep learning methods store that warp as a displacement vector at every voxel of a fixed grid. QueryPhi instead predicts a stationary velocity field as a continuous function of coordinates, so you can ask for the deformation anywhere, not just at grid nodes. A modulated SIREN decodes the field over a three level correlation pyramid, and scaling and squaring turns the velocity into a diffeomorphism.\n\nIt is 5.5M parameters, trained fully unsupervised, and is under review at NeurIPS 2026. It was previously called INR-Flow, so some figures still carry that name.',
-    followUps: ['What are the results?', 'How does the architecture work?', 'What went wrong?'],
+    followUps: ['What are the results?', 'How does the architecture work?', 'What is he working on now?'],
   },
   {
     id: 'results',
@@ -39,7 +39,7 @@ export const kb: KbEntry[] = [
     keywords: ['dice', 'results', 'accuracy', 'benchmark', 'performance', 'score'],
     answer:
       'On IXI atlas to subject registration, QueryPhi ranks first of nine methods with 0.7726 mean Dice over 30 FreeSurfer structures, against 0.7534 for TransMorph-bspl, at roughly 0.0001 percent folded voxels and 5.5M parameters against 46.8M.\n\nOn subject to subject registration it comes second at 0.7750, behind TransMorph-bspl at 0.7847 and ahead of everything else. That loss is stated plainly in the paper.\n\nAcross all nine methods the Friedman and Nemenyi critical difference rank is 1.77, statistically tied with bspl at 1.80, both far ahead of the remaining seven at p equals 4e-178. All of this is over 115 paired test cases.',
-    followUps: ['How does it generalise?', 'What about speed?', 'What did the control group show?'],
+    followUps: ['How does it generalise?', 'How does the architecture work?', 'What is he working on now?'],
   },
   {
     id: 'ood',
@@ -119,7 +119,7 @@ export const kb: KbEntry[] = [
     ],
     keywords: ['phd', 'applying', 'position', 'career', 'future', 'available'],
     answer:
-      'He is applying for PhD positions starting in 2027, graduating December 2026.\n\nHis interest is moving toward problems where the sampling is sparse and the physics is not optional. His own results pushed him there: the continuous representation helps least on well sampled isotropic brain MRI and most where sampling is poor. Cardiovascular imaging sits at the other end of that axis, and reconstructing a coronary artery from a handful of X-ray projections is a severely under determined inverse problem where the assumptions you add have to be physical.\n\nHe is explicit that he does not yet know cardiovascular physiology or computational fluid dynamics, and equally explicit that he wants to learn both.',
+      'He is applying for PhD positions starting in 2027, graduating December 2026.\n\nHis interest is moving toward problems where the sampling is sparse and the physics is not optional. His own results pushed him there: the continuous representation helps least on well sampled isotropic brain MRI and most where sampling is poor. That points at sparse view and limited angle reconstruction, undersampled acquisition, and anisotropic data generally, which is most of clinical imaging outside neuroimaging.\n\nThe three things he most wants to get good at are physically constrained modelling, calibrated uncertainty, and reconstruction from incomplete measurements. He is not attached to one organ or one modality.',
     followUps: ['Why medical imaging?', 'How do I contact him?'],
   },
   {
@@ -145,7 +145,7 @@ export const kb: KbEntry[] = [
     triggers: ['other projects', 'what else', 'brats', 'tumour', 'tumor', 'segmentation', 'puma', 'histopathology', 'sam', 'lora'],
     keywords: ['projects', 'brats', 'tumour', 'tumor', 'puma', 'sam', 'lora', 'segmentation'],
     answer:
-      'A few worth knowing about.\n\nOn BraTS-PED 2025 he diagnosed why the LION optimiser kept failing across four architectures. Hessian spectrum analysis showed a maximum eigenvalue around 501, an extremely sharp loss surface, and LION updates using only the sign of the gradient, which erases the magnitude information that rare tumour voxels carry under severe class imbalance.\n\nOn BraTS 2021 he trained 3D U-Net and Attention U-Net on dual H100 nodes, reaching about 0.89 Dice for whole tumour with HD95 of 10 mm.\n\nOn the PUMA challenge he built a panoptic pipeline coupling Mask R-CNN nuclei instance segmentation, at AJI 0.62 and F1 0.65, with DynUNet tissue segmentation.\n\nHe also adapted the Segment Anything Model to medical segmentation using LoRA, and has a set of from scratch MATLAB implementations of classical image processing: Fourier against Haar wavelets, Wiener deconvolution, median filtering.',
+      'A few worth knowing about, with the numbers taken from the logs in each repository.\n\nHe adapted the Segment Anything Model to nuclei segmentation on the PUMA melanoma dataset using LoRA, freezing a 643.7 million parameter backbone and training 6.69 million, just 1.04 percent of the weights. Dice 0.8233, Aggregated Jaccard Index 0.6197, Panoptic Quality 0.5724 across folds.\n\nOn volumetric brain tumour MRI he trained a 3D U-Net in MONAI with five fold cross validation, reaching 0.6181 average whole tumour Dice. Reporting per case rather than per fold revealed a bimodal distribution the mean concealed entirely, which is where he started reporting distributions instead of averages.\n\nOn chest radiographs a pretrained ResNet-34 reached 82 percent test accuracy, but per class recall showed both the pretrained and the from scratch model were effectively refusing to call anything normal.\n\nHe also has a set of from scratch MATLAB implementations of classical image processing: Fourier against Haar wavelet compression, Wiener deconvolution including a deliberate blur angle mismatch, a switching median filter, and colour transfer by distribution matching.',
     followUps: ['What is QueryPhi?', 'What are his skills?'],
   },
   {
@@ -177,18 +177,18 @@ export const kb: KbEntry[] = [
     triggers: ['education', 'degree', 'university', 'gpa', 'studied', 'ucf', 'masters'],
     keywords: ['education', 'degree', 'university', 'gpa', 'ucf', 'masters', 'studied'],
     answer:
-      'M.S. in Computer Vision at the University of Central Florida, 2024 to December 2026, GPA 3.91 out of 4.00. Coursework in Medical Image Computing, Advanced Computer Vision, Machine Learning and Mathematical Foundations of Deep Learning.\n\nBefore that, a B.E. in Electronics and Communication Engineering from Visvesvaraya Technological University in Bengaluru, 2019 to 2023, GPA 3.50 out of 4.00. Digital signal processing, digital image processing, signals and systems.\n\nHe describes that undergraduate background as the foundation for everything since, because sampling theory and reconstruction from incomplete measurements are the same mathematics whether the measurement is a projection or a slice.',
+      'M.S. in Computer Vision at the University of Central Florida, 2025 to December 2026, GPA 3.889 out of 4.00, advised by Dr. Niels Da Vitoria Lobo.\n\nCoursework: Medical Image Computing, Machine Learning, Image Processing, Computer Vision, 3D Computer Vision, Mathematical Introduction to Deep Learning, Advanced Computer Vision, Virtual Reality Engineering, Computer Vision Systems, and an Independent Study.\n\nHe is also a teaching assistant for CAP 4453 Robot Vision, the undergraduate computer vision course at UCF.\n\nBefore that, a B.E. in Electronics and Communication Engineering from Visvesvaraya Technological University in Bengaluru, 2019 to 2023, GPA 3.50 out of 4.00. Digital signal processing, digital image processing, signals and systems. He describes that undergraduate background as the foundation for everything since, because sampling theory and reconstruction from incomplete measurements are the same mathematics whether the measurement is a projection or a slice.',
     followUps: ['What is he applying for?', 'What is QueryPhi?'],
   },
 ];
 
 export const suggestedQuestions = [
   'What is QueryPhi?',
-  'What did he get wrong?',
   'What are the results?',
-  'Why medical imaging?',
   'How does the architecture work?',
+  'Why medical imaging?',
   'What is he applying for?',
+  'What is he working on now?',
 ];
 
 export const fallbackAnswer =
