@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { Terminal as TerminalIcon, X, Minus, CornerDownLeft } from 'lucide-react';
+import { Terminal as TerminalIcon, CornerDownLeft } from 'lucide-react';
 
 import { answerQuestion } from '@/lib/chat/engine';
 import { suggestedQuestions } from '@/lib/chat/kb';
@@ -44,6 +44,7 @@ Anything that is not a command is treated as a question.`;
 
 export default function TerminalDock() {
   const [open, setOpen] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [value, setValue] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -125,7 +126,7 @@ export default function TerminalDock() {
             kind: 'output',
             text: `Anirudh N Bharadwaj
 Medical image analysis, University of Central Florida.
-M.S. Computer Vision, GPA 3.91/4.00, graduating December 2026.
+M.S. Computer Vision, GPA 3.889/4.00, graduating December 2026.
 
 First author on QueryPhi, under review at NeurIPS 2026.
 Co-author on VISTA, CVPR 2026 PVUW workshop.
@@ -273,46 +274,79 @@ Full breakdown lives on the about page.`,
       )}
 
       {open && (
-        <div className="fixed inset-x-0 bottom-0 z-[80] flex justify-center p-0 sm:inset-auto sm:bottom-5 sm:right-5">
-          <div className="flex h-[78vh] w-full flex-col overflow-hidden border border-line bg-sunken shadow-lg sm:h-[560px] sm:w-[520px] sm:rounded">
-            <div className="flex items-center justify-between border-b border-line bg-elev px-3 py-2">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-warp/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-correspond/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-encode/70" />
-                <span className="ml-2 font-mono text-[11px] text-faint">terminal</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  aria-label="Clear"
-                  onClick={() => setLines([])}
-                  className="grid h-7 w-7 place-items-center rounded text-faint transition-colors hover:text-ink"
-                >
-                  <Minus className="h-3.5 w-3.5" />
-                </button>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Terminal"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
+          className="fixed inset-0 z-[80] grid place-items-center bg-black/45 p-0 backdrop-blur-sm animate-fade-in sm:p-6"
+        >
+          <div
+            onMouseDown={(e) => e.stopPropagation()}
+            className={cn(
+              'flex w-full flex-col overflow-hidden bg-[#11161f] shadow-2xl ring-1 ring-white/10 transition-all duration-200',
+              'sm:rounded-xl',
+              zoomed
+                ? 'h-full sm:h-[92vh] sm:w-[min(1100px,94vw)]'
+                : 'h-full sm:h-[600px] sm:w-[min(720px,92vw)]'
+            )}
+          >
+            {/* macOS style title bar: lights on the left, title centred */}
+            <div className="relative flex h-10 shrink-0 items-center border-b border-white/10 bg-gradient-to-b from-[#2b313d] to-[#232833] px-3">
+              <div className="group/lights flex items-center gap-2">
                 <button
                   type="button"
                   aria-label="Close terminal"
+                  title="Close"
                   onClick={() => setOpen(false)}
-                  className="grid h-7 w-7 place-items-center rounded text-faint transition-colors hover:text-ink"
+                  className="grid h-3 w-3 place-items-center rounded-full bg-[#ff5f57] text-[7px] font-bold leading-none text-black/60 ring-1 ring-black/20 transition hover:brightness-110"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <span className="opacity-0 transition-opacity group-hover/lights:opacity-100">
+                    &#10005;
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Clear the screen"
+                  title="Clear"
+                  onClick={() => setLines([])}
+                  className="grid h-3 w-3 place-items-center rounded-full bg-[#febc2e] text-[9px] font-bold leading-none text-black/60 ring-1 ring-black/20 transition hover:brightness-110"
+                >
+                  <span className="opacity-0 transition-opacity group-hover/lights:opacity-100">
+                    &minus;
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  aria-label={zoomed ? 'Restore size' : 'Zoom'}
+                  title={zoomed ? 'Restore' : 'Zoom'}
+                  onClick={() => setZoomed((z) => !z)}
+                  className="grid h-3 w-3 place-items-center rounded-full bg-[#28c840] text-[8px] font-bold leading-none text-black/60 ring-1 ring-black/20 transition hover:brightness-110"
+                >
+                  <span className="opacity-0 transition-opacity group-hover/lights:opacity-100">
+                    {zoomed ? '−' : '+'}
+                  </span>
                 </button>
               </div>
+
+              <span className="pointer-events-none absolute inset-x-0 text-center font-mono text-[12px] text-white/55">
+                anirudh — voxel — 80×24
+              </span>
             </div>
 
             <div
               ref={scrollRef}
               onClick={() => inputRef.current?.focus()}
-              className="flex-1 space-y-3 overflow-y-auto px-3 py-3 font-mono text-[12.5px] leading-relaxed scrollbar-thin scrollbar-track-transparent scrollbar-thumb-line"
+              className="flex-1 space-y-3 overflow-y-auto bg-[#11161f] px-4 py-4 font-mono text-[13px] leading-relaxed scrollbar-thin scrollbar-track-transparent scrollbar-thumb-white/15"
             >
               {lines.map((line, i) => {
                 if (line.kind === 'input') {
                   return (
                     <div key={i} className="flex gap-2">
-                      <span className="shrink-0 text-accent">{PROMPT}</span>
-                      <span className="text-ink">{line.text}</span>
+                      <span className="shrink-0 text-[#5fd7a7]">{PROMPT}</span>
+                      <span className="text-white/90">{line.text}</span>
                     </div>
                   );
                 }
@@ -324,7 +358,7 @@ Full breakdown lives on the about page.`,
                           key={q}
                           type="button"
                           onClick={() => void runCommand(q)}
-                          className="rounded-full border border-line px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-accent/50 hover:text-accent"
+                          className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] text-white/60 transition-colors hover:border-[#5fd7a7]/60 hover:text-[#5fd7a7]"
                         >
                           {q}
                         </button>
@@ -337,10 +371,10 @@ Full breakdown lives on the about page.`,
                     key={i}
                     className={cn(
                       'whitespace-pre-wrap break-words font-mono',
-                      line.tone === 'accent' && 'text-accent',
-                      line.tone === 'dim' && 'text-faint',
-                      line.tone === 'warn' && 'text-correspond',
-                      (!line.tone || line.tone === 'normal') && 'text-muted'
+                      line.tone === 'accent' && 'text-[#5fd7a7]',
+                      line.tone === 'dim' && 'text-white/40',
+                      line.tone === 'warn' && 'text-[#f0a35e]',
+                      (!line.tone || line.tone === 'normal') && 'text-white/70'
                     )}
                   >
                     {line.text}
@@ -349,15 +383,15 @@ Full breakdown lives on the about page.`,
               })}
 
               {busy && (
-                <div className="flex items-center gap-2 text-faint">
-                  <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-accent" />
+                <div className="flex items-center gap-2 text-white/40">
+                  <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#5fd7a7]" />
                   thinking
                 </div>
               )}
             </div>
 
-            <div className="flex items-center gap-2 border-t border-line bg-elev px-3 py-2.5">
-              <span className="shrink-0 font-mono text-[12.5px] text-accent">{PROMPT}</span>
+            <div className="flex shrink-0 items-center gap-2 border-t border-white/10 bg-[#11161f] px-4 py-3">
+              <span className="shrink-0 font-mono text-[13px] text-[#5fd7a7]">{PROMPT}</span>
               <input
                 ref={inputRef}
                 value={value}
@@ -368,9 +402,9 @@ Full breakdown lives on the about page.`,
                 autoComplete="off"
                 aria-label="Terminal input"
                 placeholder="ask a question, or type help"
-                className="min-w-0 flex-1 bg-transparent font-mono text-[12.5px] text-ink outline-none placeholder:text-faint disabled:opacity-50"
+                className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-white/90 caret-[#5fd7a7] outline-none placeholder:text-white/30 disabled:opacity-50"
               />
-              <CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-faint" />
+              <CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-white/30" />
             </div>
           </div>
         </div>

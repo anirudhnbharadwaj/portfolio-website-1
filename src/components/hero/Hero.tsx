@@ -27,7 +27,9 @@ export default function Hero() {
   const showField = mounted && !reduce;
 
   return (
-    <section className="relative overflow-hidden border-b border-line">
+    // overflow-x only: the expanded wordmark is allowed to run wide, but the
+    // page must never gain a horizontal scrollbar because of it
+    <section className="relative overflow-x-clip border-b border-line">
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-[0.35]" />
 
       {/* The field sits behind the copy and bleeds off the right edge. It is
@@ -50,18 +52,15 @@ export default function Hero() {
         <div className="max-w-2xl">
           <p className="eyebrow animate-fade-up">{hero.eyebrow}</p>
 
-          {/* The hero carries the full name outright. Expanding it here made
-              the line reflow, because Anirudh Narasimha Bharadwaj does not fit
-              on one line at this size. The nav and footer keep the reveal,
-              where the type is small enough for it to sit on one line. */}
-          <h1
-            className="mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-tight animate-fade-up sm:text-5xl lg:text-[3.4rem]"
-            style={{ animationDelay: '60ms' }}
-          >
-            Anirudh Narasimha
-            <br />
-            Bharadwaj
-          </h1>
+          {/* Held on one line and allowed to run past the text column when it
+              expands, so the reveal never reflows the paragraph below it. The
+              field behind is decoration, so overlapping it costs nothing. */}
+          <div className="animate-fade-up" style={{ animationDelay: '60ms' }}>
+            <FullName
+              as="h1"
+              className="mt-5 block cursor-default whitespace-nowrap font-display text-[2rem] font-semibold leading-[1.06] tracking-tight sm:text-[2.6rem] lg:text-[3.15rem]"
+            />
+          </div>
 
           <p
             className="mt-6 max-w-xl font-display text-xl italic leading-snug text-accent animate-fade-up"

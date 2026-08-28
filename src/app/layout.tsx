@@ -8,6 +8,7 @@ import Nav from '@/components/layout/Nav';
 import Footer from '@/components/layout/Footer';
 import TerminalDock from '@/components/terminal/TerminalDock';
 import Insights from '@/components/layout/Insights';
+import SectionRail from '@/components/layout/SectionRail';
 import { seo, siteMeta } from '@/lib/content/site';
 
 import '../styles/globals.css';
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <main id="main">{children}</main>
           <Footer />
+          <SectionRail />
           <TerminalDock />
           <Insights />
         </Providers>

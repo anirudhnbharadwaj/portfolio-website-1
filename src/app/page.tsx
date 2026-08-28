@@ -52,6 +52,7 @@ export default function HomePage() {
       {/* ------------------------------------------------ QueryPhi, the answer */}
       <div className="border-y border-line bg-sunken">
         <Section
+          id="queryphi"
           eyebrow={`${queryphi.venue} · ${queryphi.status.toLowerCase()} · first author`}
           title={queryphi.title}
           lead={queryphi.oneLiner}
@@ -112,7 +113,7 @@ export default function HomePage() {
       </div>
 
       {/* ------------------------------------------------- the open direction */}
-      <Section eyebrow={nextDirection.eyebrow} title={nextDirection.title}>
+      <Section id="next" eyebrow={nextDirection.eyebrow} title={nextDirection.title}>
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
           <Reveal>
             <Prose blocks={nextDirection.paragraphs} className="max-w-prose" />
@@ -144,6 +145,7 @@ export default function HomePage() {
       {/* ------------------------------------------------------------- VISTA */}
       <div className="border-y border-line bg-sunken">
         <Section
+          id="vista"
           eyebrow={`${vista.venue} · co-author`}
           title={vista.title}
           lead={vista.oneLiner}
@@ -179,6 +181,7 @@ export default function HomePage() {
 
       {/* ---------------------------------------------------------- projects */}
       <Section
+        id="projects"
         eyebrow="Projects"
         title="Things I built along the way"
         lead="Course work, challenge entries and implementations written from scratch. Each one is here because it taught me something that shows up in the work above."
@@ -262,6 +265,7 @@ export default function HomePage() {
 
       {/* ------------------------------------------------------------ writing */}
       <Section
+        id="writing"
         eyebrow="Writing"
         title="Notes on the work"
         lead="Longer pieces on how the method came together, what the measurements said, and the experimental habits I picked up on the way."
@@ -288,7 +292,7 @@ export default function HomePage() {
 
       {/* ------------------------------------------------------------- person */}
       <div className="border-y border-line bg-sunken">
-        <Section eyebrow={originTeaser.eyebrow} title={originTeaser.title}>
+        <Section id="about" eyebrow={originTeaser.eyebrow} title={originTeaser.title}>
           <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr]">
             <Reveal>
               <Prose blocks={originTeaser.paragraphs} className="max-w-prose" />
@@ -325,7 +329,7 @@ export default function HomePage() {
       </div>
 
       {/* ---------------------------------------------------------- currently */}
-      <Section eyebrow="Currently" title="Where things stand">
+      <Section id="currently" eyebrow="Currently" title="Where things stand">
         <ul className="grid gap-4 md:grid-cols-3">
           {currentlyDoing.map((c, i) => (
             <Reveal key={c.slice(0, 24)} delay={i * 0.07}>

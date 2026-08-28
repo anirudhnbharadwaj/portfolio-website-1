@@ -54,7 +54,22 @@
   --shadow-lg: 0 18px 48px -18px rgb(15 23 42 / 0.3);
 
   --radius: 10px;
+  /* Content width scales with the display. At a fixed 1180 a 1440p or 4K
+     monitor leaves so much empty margin that sections read as starting
+     abruptly, so the measure grows a little rather than staying pinned. */
   --maxw: 1180px;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --maxw: 1320px;
+  }
+}
+
+@media (min-width: 2000px) {
+  :root {
+    --maxw: 1440px;
+  }
 }
 
 .dark {
