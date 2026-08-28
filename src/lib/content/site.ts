@@ -221,6 +221,8 @@ export const skillGroups = [
       'NumPy, SciPy, Pandas',
       'Matplotlib, Seaborn, Plotly',
       'OpenCV, scikit-image, Pillow',
+      'Adobe Lightroom, Photoshop, Premiere Pro',
+      'FFmpeg',
     ],
   },
   {

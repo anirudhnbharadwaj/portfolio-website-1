@@ -217,6 +217,7 @@ Statistics        subject level bootstrap, paired Wilcoxon, Holm,
                   Wilson intervals, trend and interaction tests
 Infrastructure    Linux, SLURM job arrays, Docker, H100 and A100
 Toolkits          FreeSurfer, ANTs, NiftyReg, SimpleITK
+Imaging           Adobe Lightroom, Photoshop, Premiere Pro, FFmpeg
 Languages         Python, MATLAB, C and C++, TypeScript, Bash
 
 Type 'skills' to open the full toolkit.`,

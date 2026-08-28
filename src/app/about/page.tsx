@@ -213,11 +213,16 @@ export default function AboutPage() {
                   a claim about registration accuracy rests on 115 paired cases rather than one
                   striking example.
                 </p>
-                <div className="mt-5 flex flex-wrap gap-1.5">
+                <p className="eyebrow mt-6">Processed in</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  <Tag tone="accent">Adobe Lightroom</Tag>
+                  <Tag tone="accent">Photoshop</Tag>
+                  <Tag tone="accent">Premiere Pro</Tag>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5">
                   <Tag>Milky Way</Tag>
                   <Tag>Stacking</Tag>
                   <Tag>Calibration frames</Tag>
-                  <Tag>Post processing</Tag>
                 </div>
               </div>
             </Reveal>
