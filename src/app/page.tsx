@@ -12,7 +12,7 @@ import { research, nextDirection } from '@/lib/content/research';
 import { projectDetails } from '@/lib/content/project-details';
 import { notes } from '@/lib/content/notes';
 import { about, experience, skillGroups } from '@/lib/content/site';
-import { originStory, currentlyDoing } from '@/lib/content/personal';
+import { originTeaser, currentlyDoing } from '@/lib/content/personal';
 
 export default function HomePage() {
   const [queryphi, vista] = research;
@@ -25,10 +25,10 @@ export default function HomePage() {
       <Hero />
 
       {/* ---------------------------------------------- the problem, first */}
-      <Section eyebrow="The problem" title={about.title}>
+      <Section id="overview" eyebrow="The question" title={about.title}>
         <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr]">
           <Reveal>
-            <Prose blocks={about.paragraphs.slice(0, 2)} className="max-w-prose" />
+            <Prose blocks={about.paragraphs} className="max-w-prose" />
           </Reveal>
           <Reveal delay={0.08}>
             <div className="card overflow-hidden bg-white">
@@ -62,7 +62,7 @@ export default function HomePage() {
 
           <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1fr]">
             <Reveal>
-              <Prose blocks={about.paragraphs.slice(2, 3)} className="max-w-prose" />
+              <Prose blocks={[about.method]} className="max-w-prose" />
               <div className="mt-6 flex flex-wrap gap-1.5">
                 {queryphi.tags.map((t) => (
                   <Tag key={t}>{t}</Tag>
@@ -90,13 +90,20 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          <Reveal className="mt-14">
-            <h3 className="mb-5 font-display text-xl font-semibold">Results</h3>
+          {/* four figures here, the full set on the work page, so the two
+              pages do not restate each other */}
+          <Reveal className="mt-14" variant="fade">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+              <h3 className="font-display text-xl font-semibold">Results at a glance</h3>
+              <ArrowLink href="/work#queryphi" className="text-[13px]">
+                All {queryphi.figures.length} figures
+              </ArrowLink>
+            </div>
             <Carousel
-              ariaLabel="Figures from the QueryPhi paper"
+              ariaLabel="Selected figures from the QueryPhi paper"
               itemClassName="w-[86vw] sm:w-[440px]"
             >
-              {queryphi.figures.map((f) => (
+              {queryphi.figures.slice(1, 5).map((f) => (
                 <FigureCard key={f.src} figure={f} />
               ))}
             </Carousel>
@@ -208,17 +215,16 @@ export default function HomePage() {
                       {p.name}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{p.blurb}</p>
-                    <p className="mt-4 border-l-2 border-accent/60 bg-accent-soft/25 py-2.5 pl-3.5 pr-3 text-[13px] leading-relaxed text-ink">
-                      <span className="font-semibold">What it taught me. </span>
-                      {p.learning}
-                    </p>
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {p.tags.slice(0, 4).map((t) => (
                         <Tag key={t}>{t}</Tag>
                       ))}
                     </div>
                     <div className="mt-auto flex flex-wrap gap-4 pt-5">
-                      {p.links.slice(0, 2).map((l) => (
+                      <ArrowLink href={`/projects#${p.id}`} className="text-[13px]">
+                        Read the full account
+                      </ArrowLink>
+                      {p.links.slice(0, 1).map((l) => (
                         <ArrowLink key={l.url} href={l.url} external className="text-[13px]">
                           {l.label}
                         </ArrowLink>
@@ -249,7 +255,7 @@ export default function HomePage() {
         </div>
         <div className="container-page mt-6">
           <Reveal>
-            <ArrowLink href="/about">The full toolkit</ArrowLink>
+            <ArrowLink href="/about#skills">The full toolkit</ArrowLink>
           </Reveal>
         </div>
       </div>
@@ -282,11 +288,11 @@ export default function HomePage() {
 
       {/* ------------------------------------------------------------- person */}
       <div className="border-y border-line bg-sunken">
-        <Section eyebrow={originStory.eyebrow} title={originStory.title}>
+        <Section eyebrow={originTeaser.eyebrow} title={originTeaser.title}>
           <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr]">
             <Reveal>
-              <Prose blocks={originStory.paragraphs.slice(1, 4)} className="max-w-prose" />
-              <ArrowLink href="/about" className="mt-7">
+              <Prose blocks={originTeaser.paragraphs} className="max-w-prose" />
+              <ArrowLink href="/about#origin" className="mt-7">
                 More about me
               </ArrowLink>
             </Reveal>
@@ -341,7 +347,7 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-          <ArrowLink href="/about" className="mt-6">
+          <ArrowLink href="/about#experience" className="mt-6">
             Full history
           </ArrowLink>
         </Reveal>

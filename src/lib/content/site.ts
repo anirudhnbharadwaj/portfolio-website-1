@@ -14,25 +14,30 @@ export const hero = {
   title: 'Anirudh N Bharadwaj',
   tagline: 'Anatomy as a continuous function, not a grid of numbers.',
   description: [
-    'I am finishing an M.S. in Computer Vision at the University of Central Florida, where I work on how to represent the deformation between two human bodies. My first author paper, QueryPhi, replaces the fixed voxel lattice that almost every method uses to store that deformation with a field you can query at any coordinate.',
-    'It ranks first of nine methods on the IXI brain benchmark while using a fraction of their parameters, stays diffeomorphic, and carries its advantage to a cohort it was never trained on.',
+    'I am finishing an M.S. in Computer Vision at the University of Central Florida, where I work on how to represent the deformation between two human bodies. My first author paper, QueryPhi, replaces the fixed voxel lattice that almost every method uses to store that deformation with a field you can evaluate at any coordinate.',
+    'It reaches the highest mean Dice of all ten methods on the IXI brain benchmark using a fraction of the parameters, keeps the warp near fold free, and carries the best boundary accuracy to a cohort it never trained on.',
   ],
   quickFacts: [
-    { label: 'IXI atlas benchmark', value: '1 of 9', detail: 'first place, 30 anatomical structures' },
-    { label: 'Mean Dice', value: '0.7726', detail: 'against 0.7534 for the closest method' },
-    { label: 'Model size', value: '5.5M', detail: '8.5 times smaller than the transformers' },
-    { label: 'Folded voxels', value: '~0.0001%', detail: 'the deformation stays invertible' },
+    { label: 'IXI atlas benchmark', value: '1 of 10', detail: 'highest mean Dice, 30 structures' },
+    { label: 'Mean Dice', value: '0.7726', detail: '95% CI 0.769 to 0.776' },
+    { label: 'Model size', value: '5.51M', detail: '8.5 times smaller than the transformers' },
+    { label: 'Folded voxels', value: '0.0001%', detail: 'near fold free, measured' },
   ],
 };
 
+/**
+ * The short framing used on the home page. The full technical account lives
+ * once, on the work page, so these two never restate each other.
+ */
 export const about = {
-  title: 'What I work on',
+  title: 'Putting two anatomies into correspondence',
   paragraphs: [
-    'Deformable registration is the problem of putting two anatomies into correspondence. Given two scans of different people, you want the smooth, invertible map that carries one onto the other. Get it right and you can compare anatomy across a whole population, build atlases, follow a disease over years, or move a hand drawn segmentation from a labelled scan onto an unlabelled one.',
-    'Almost every deep learning method answers it the same way: predict a displacement vector at every voxel of a fixed grid. That choice is so standard it is rarely argued for, and it quietly costs three things. The field only exists where the grid has nodes. Its spatial derivatives are piecewise constant, which matters because the Jacobian determinant is how you judge whether a deformation is physically possible. And the discretisation itself can produce warps that fold, meaning tissue passes through itself.',
-    'QueryPhi does it differently. A modulated SIREN decodes the velocity field as a continuous function of coordinates, so you can ask what the deformation is anywhere, including between voxels, and differentiate it analytically. Scaling and squaring turns that velocity into a diffeomorphism. The whole model is 5.5 million parameters and trains without ever seeing a segmentation label.',
-    'The follow up study asks where that continuity actually buys you something. The answer turns out to be sharp and testable: when voxels are strongly anisotropic, which is most of clinical MRI outside neuroimaging, a continuous parameterisation stays invertible where a lattice does not.',
+    'Given two scans of different people, deformable registration finds the smooth, invertible map that carries one onto the other. What that map has to do in order to succeed is precisely the difference between those two bodies. Atlases, morphometry, longitudinal studies and label transfer all rest on it.',
+    'The convention is to store that map as a displacement vector at every voxel of a fixed grid. QueryPhi stores it as a function instead, so the deformation has a value at every coordinate rather than only at the grid nodes, and its derivatives come out analytically.',
   ],
+  /** the one line that belongs beside the architecture figure, and nowhere else */
+  method:
+    'A modulated SIREN decodes the velocity field as a continuous function of coordinates, over a coarse to fine correlation pyramid. Scaling and squaring integrates that velocity into the deformation. The whole model is 5.51 million parameters and trains without ever seeing a segmentation label.',
 };
 
 export const experience = [
@@ -60,7 +65,7 @@ export const experience = [
     points: [
       'Designed and implemented QueryPhi end to end: a 5.5M parameter model that decodes a coordinate continuous stationary velocity field with a modulated SIREN over a three level correlation pyramid, integrated by scaling and squaring.',
       'Trained fully unsupervised on dual H100 nodes, with MIND-SSC, multi window local cross correlation and a confidence weighted correspondence objective. Segmentation labels are used only for scoring.',
-      'Placed first of nine methods on IXI atlas registration at 0.7726 mean Dice, and transferred zero shot to OASIS with the best surface distance error in the comparison.',
+      'Reached the highest mean Dice of all ten evaluated methods on IXI atlas registration at 0.7726, and transferred zero shot to OASIS with the best boundary accuracy in that comparison.',
       'Built the first quantitative instruments for continuity in neural deformation fields, since every paper in this line asserts continuity and none of them measure it.',
       'Wrote a benchmark harness placing thirteen competing methods behind one interface with identical metrics, splits and output schema, so the comparison is genuinely like for like.',
       'Automated a 150 run experiment matrix with deterministic job generation, SLURM arrays and resumability, plus four parallel Optuna studies of 160 trials across 16 concurrent workers.',
@@ -77,7 +82,7 @@ export const experience = [
     points: [
       'Curated roughly 12,000 video and query pairs into one taxonomy that decomposes a clip into entities, their actions, and the relations between them.',
       'Built the harness that runs 11 state of the art vision language models end to end, normalises their free form generative output, and scores it automatically.',
-      'Ran the diagnostic breakdown that exposed spatio-temporal biases which aggregate accuracy had completely concealed.',
+      'Ran the diagnostic breakdown that surfaced spatio-temporal patterns which aggregate accuracy had averaged away.',
     ],
     tags: ['Vision language models', 'Benchmark design', 'Evaluation'],
   },

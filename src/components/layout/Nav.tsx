@@ -37,11 +37,22 @@ export default function Nav() {
       )}
     >
       <nav className="container-page flex h-16 items-center justify-between gap-4">
+        {/* The N expands to Narasimha on hover: it is part of the surname, not
+            a middle initial, so the full form should always be reachable. */}
         <Link
           href="/"
-          className="font-display text-lg font-semibold tracking-tight transition-colors hover:text-accent"
+          title="Anirudh Narasimha Bharadwaj"
+          aria-label="Anirudh Narasimha Bharadwaj, home"
+          className="group font-display text-lg font-semibold tracking-tight transition-colors hover:text-accent"
         >
-          Anirudh N Bharadwaj
+          Anirudh N
+          <span
+            aria-hidden
+            className="inline-block max-w-0 overflow-hidden whitespace-nowrap align-bottom opacity-0 transition-all duration-300 ease-out group-hover:max-w-[8ch] group-hover:opacity-100 group-focus-visible:max-w-[8ch] group-focus-visible:opacity-100"
+          >
+            arasimha
+          </span>{' '}
+          Bharadwaj
         </Link>
 
         <div className="flex items-center gap-1">

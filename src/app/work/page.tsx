@@ -54,7 +54,7 @@ export default function WorkPage() {
 
             <div className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
               <Reveal>
-                <h3 className="font-display text-xl font-semibold">The problem</h3>
+                <h3 className="font-display text-xl font-semibold">The question</h3>
                 <Prose blocks={r.problem} className="mt-3" />
               </Reveal>
               <Reveal delay={0.06}>
@@ -74,7 +74,7 @@ export default function WorkPage() {
             {r.honesty && (
               <Reveal className="mt-12">
                 <div className="card p-6 md:p-8">
-                  <p className="eyebrow">Caveats and open questions</p>
+                  <p className="eyebrow">Scope, and what is still open</p>
                   <Prose blocks={r.honesty} className="mt-4 max-w-prose" />
                 </div>
               </Reveal>

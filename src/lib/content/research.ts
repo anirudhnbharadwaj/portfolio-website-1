@@ -78,7 +78,7 @@ export const research: ResearchType[] = [
       { src: '/images/figures/dice-violin.webp', caption: 'Per case Dice distributions rather than means alone. QueryPhi is both the highest and the tightest.', alt: 'Violin plot of per case Dice' },
       { src: '/images/figures/ood-pareto.webp', caption: 'Zero shot transfer to OASIS. Accuracy against folding, with QueryPhi in the near fold free region.', alt: 'Out of distribution Pareto plot' },
       { src: '/images/figures/continuity-proof.webp', caption: 'The continuity certificate. The native derivative is a smooth curve; resampling the same field onto a grid produces a per voxel staircase.', alt: 'Continuity proof, derivative comparison' },
-      { src: '/images/figures/perstructure-dice.webp', caption: 'Dice broken out per anatomical structure, so a method that fails on small subcortical regions cannot hide behind large ones.', alt: 'Per structure Dice bar chart' },
+      { src: '/images/figures/perstructure-dice.webp', caption: 'Dice broken out per anatomical structure, so performance on small subcortical regions is visible next to the large ones.', alt: 'Per structure Dice bar chart' },
       { src: '/images/figures/dice-vs-hd95.webp', caption: 'Two axes of quality at once: region overlap and boundary distance.', alt: 'Dice against HD95' },
       { src: '/images/figures/deform-grids.webp', caption: 'Deformation grids. Smooth, non self intersecting warps across the volume.', alt: 'Deformation grid visualisation' },
       { src: '/images/figures/jacobian-hist.webp', caption: 'Jacobian determinant distribution across the volume.', alt: 'Jacobian determinant histogram' },
@@ -104,7 +104,7 @@ export const research: ResearchType[] = [
     oneLiner:
       'A benchmark asking whether vision language models actually understand interactions in video, or recognise objects and guess the rest.',
     summary:
-      'About 12,000 curated video and query pairs organised into an interaction aware taxonomy, an evaluation harness spanning 11 models, and a diagnostic breakdown showing what a single accuracy number conceals.',
+      'About 12,000 curated video and query pairs organised into an interaction aware taxonomy, an evaluation harness spanning 11 models, and a diagnostic breakdown showing what a single accuracy number averages away.',
     cover: '/images/projects/vista-teaser.webp',
     tags: ['Vision language models', 'Benchmark design', 'Evaluation harness', 'Diagnostics'],
     metrics: [
@@ -115,7 +115,7 @@ export const research: ResearchType[] = [
     ],
     problem: [
       'Existing benchmarks evaluate spatio-temporal understanding on simple single action videos with closed attribute sets and restricted entity types. Real video is not like that: it is freeform, multi entity and multi action, and the relationships between entities change as the clip runs.',
-      'A high aggregate score can hide a model that never reasons about time at all. If a question is answerable from one frame, or from object co-occurrence statistics, the benchmark is measuring recognition rather than understanding. And without a systematic way to break failures down across complementary axes, you cannot tell which it was.',
+      'A high aggregate score can hide a model that never reasons about time at all. If a question is answerable from one frame, or from object co-occurrence statistics, the benchmark is measuring recognition rather than understanding. And without a systematic way to separate the axes, there is no way to tell which of the two it was.',
     ],
     approach: [
       'VISTA decomposes videos into interpretable entities, the actions associated with them, and the relational dynamics between them. That decomposition is what makes multi axis diagnostics possible: relational, spatial and temporal understanding can be assessed separately and then reassembled.',
@@ -123,13 +123,13 @@ export const research: ResearchType[] = [
       'I contributed to benchmark construction and built evaluation infrastructure: running models end to end, normalising free form generative output into something comparable, and scoring it automatically. Anyone who has tried to compare open ended text across model families knows this is most of the actual work.',
     ],
     findings: [
-      'Across 11 state of the art models, breaking aggregate performance down along the taxonomy revealed pronounced spatio-temporal biases that traditional metrics obscure completely. Models that looked comparable in aggregate were failing on entirely different things.',
+      'Across 11 state of the art models, breaking aggregate performance down along the taxonomy revealed pronounced spatio-temporal biases that traditional metrics obscure completely. Models that looked comparable in aggregate turned out to behave very differently once the axes were separated.',
       'VISTA is the first large scale interaction aware diagnostic benchmark for spatio-temporal understanding in vision language models.',
-      'The diagnostic framing carried directly into my imaging work. Reporting a single mean Dice over 30 anatomical structures hides exactly the same kind of structure, which is why the registration work reports per structure and per case distributions rather than a mean alone.',
+      'The diagnostic framing carried directly into my imaging work. A single mean Dice over 30 anatomical structures averages away the same kind of detail, which is why the registration work reports per structure and per case distributions alongside it.',
     ],
     learnings: [
       'A benchmark is a measurement instrument, and instruments need validating as much as models do.',
-      'Normalising free form output is where evaluation harnesses actually break. Get it wrong and every number downstream is quietly meaningless.',
+      'Normalising free form output is the load bearing part of an evaluation harness. Get it right and every number downstream means something.',
       'Aggregate metrics are a compression, and compression discards precisely the information you need for diagnosis.',
     ],
     figures: [

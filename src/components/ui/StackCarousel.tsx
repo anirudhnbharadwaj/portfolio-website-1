@@ -85,12 +85,31 @@ export default function StackCarousel({
         </AnimatePresence>
       </div>
 
+      {/* arrows sit beside the card rather than under it, so the eye stays on
+          the content and nothing looks clipped */}
+      <button
+        type="button"
+        onClick={() => go(-1)}
+        aria-label="Previous"
+        className="absolute top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-elev/95 text-muted shadow-md backdrop-blur transition hover:border-accent/60 hover:text-accent md:grid lg:-left-5 -left-4"
+      >
+        <ChevronLeft className="h-5 w-5" />
+      </button>
+      <button
+        type="button"
+        onClick={() => go(1)}
+        aria-label="Next"
+        className="absolute top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-elev/95 text-muted shadow-md backdrop-blur transition hover:border-accent/60 hover:text-accent md:grid lg:-right-5 -right-4"
+      >
+        <ChevronRight className="h-5 w-5" />
+      </button>
+
       <div className="mt-5 flex items-center gap-3">
         <button
           type="button"
           onClick={() => go(-1)}
           aria-label="Previous"
-          className="grid h-9 w-9 place-items-center rounded border border-line text-muted transition-colors hover:border-accent/50 hover:text-accent"
+          className="grid h-9 w-9 place-items-center rounded border border-line text-muted transition-colors hover:border-accent/50 hover:text-accent md:hidden"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -98,7 +117,7 @@ export default function StackCarousel({
           type="button"
           onClick={() => go(1)}
           aria-label="Next"
-          className="grid h-9 w-9 place-items-center rounded border border-line text-muted transition-colors hover:border-accent/50 hover:text-accent"
+          className="grid h-9 w-9 place-items-center rounded border border-line text-muted transition-colors hover:border-accent/50 hover:text-accent md:hidden"
         >
           <ChevronRight className="h-4 w-4" />
         </button>

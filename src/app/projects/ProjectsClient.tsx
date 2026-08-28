@@ -104,7 +104,7 @@ export default function ProjectsClient() {
 
                 <div className="mt-7 grid gap-6 md:grid-cols-3">
                   <div>
-                    <p className="eyebrow">Problem</p>
+                    <p className="eyebrow">The question</p>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{p.problem}</p>
                   </div>
                   <div>

@@ -9,13 +9,31 @@ import type { MetricType } from '@/lib/types/research';
 
 /* ------------------------------------------------------------------ reveal */
 
+/** The entrances available to sections and cards. */
+const VARIANTS = {
+  up: { hidden: { opacity: 0, y: 18 }, shown: { opacity: 1, y: 0 } },
+  left: { hidden: { opacity: 0, x: -26 }, shown: { opacity: 1, x: 0 } },
+  right: { hidden: { opacity: 0, x: 26 }, shown: { opacity: 1, x: 0 } },
+  scale: { hidden: { opacity: 0, scale: 0.955 }, shown: { opacity: 1, scale: 1 } },
+  /** a slight lift and unrotate, which suits cards in a grid */
+  tilt: {
+    hidden: { opacity: 0, y: 22, rotateX: 7 },
+    shown: { opacity: 1, y: 0, rotateX: 0 },
+  },
+  fade: { hidden: { opacity: 0 }, shown: { opacity: 1 } },
+} as const;
+
+export type RevealVariant = keyof typeof VARIANTS;
+
 export function Reveal({
   children,
   delay = 0,
+  variant = 'up',
   className,
 }: {
   children: React.ReactNode;
   delay?: number;
+  variant?: RevealVariant;
   className?: string;
 }) {
   const reduce = useReducedMotion();
@@ -24,12 +42,53 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      style={variant === 'tilt' ? { perspective: 900 } : undefined}
+      initial="hidden"
+      whileInView="shown"
+      variants={VARIANTS[variant]}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.55, delay, ease: [0.2, 0.7, 0.3, 1] }}
     >
       {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Staggered children. Each child animates in a beat after the last, which
+ * reads far better than every card in a grid appearing at once.
+ */
+export function RevealGroup({
+  children,
+  className,
+  stagger = 0.07,
+  variant = 'tilt',
+}: {
+  children: React.ReactNode[];
+  className?: string;
+  stagger?: number;
+  variant?: RevealVariant;
+}) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, margin: '-50px' }}
+      variants={{ shown: { transition: { staggerChildren: stagger } } }}
+    >
+      {children.map((child, i) => (
+        <motion.div
+          key={i}
+          variants={VARIANTS[variant]}
+          transition={{ duration: 0.5, ease: [0.2, 0.7, 0.3, 1] }}
+        >
+          {child}
+        </motion.div>
+      ))}
     </motion.div>
   );
 }
@@ -52,7 +111,8 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={cn('container-page py-16 md:py-24', className)}>
+    // scroll-mt keeps an anchored section clear of the sticky header
+    <section id={id} className={cn('container-page scroll-mt-20 py-16 md:py-24', className)}>
       {(eyebrow || title || lead) && (
         <Reveal className="mb-10 max-w-3xl">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}

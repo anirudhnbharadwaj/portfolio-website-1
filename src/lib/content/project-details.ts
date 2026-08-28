@@ -22,11 +22,11 @@ export const projectDetails: ProjectDetailType[] = [
     problem:
       'SAM is trained on 11 million natural images and generalises remarkably well, but H&E stained tissue does not look like anything in that distribution. Nuclei are small, densely packed, and touch each other, which is exactly the case where a promptable segmenter tends to merge instances. Fully fine tuning 643 million parameters on a few hundred histopathology tiles would overfit immediately.',
     approach:
-      'I froze the entire backbone and injected low rank adapters into the attention projections, so gradients only ever reach 6.69 million parameters, just over one percent of the model. Training ran with five fold cross validation on the PUMA melanoma dataset, scored with Dice, Aggregated Jaccard Index and Panoptic Quality, since Dice alone cannot tell you whether two touching nuclei were separated or merged into one blob.',
+      'I froze the entire backbone and injected low rank adapters into the attention projections, so gradients only ever reach 6.69 million parameters, just over one percent of the model. Training ran with five fold cross validation on the PUMA melanoma dataset, scored with Dice, Aggregated Jaccard Index and Panoptic Quality, since Dice alone leaves open whether two touching nuclei were separated or merged into one region.',
     outcome:
       'Average Dice 0.8233, AJI 0.6197 and Panoptic Quality 0.5724 across folds, with the best fold reaching 0.8512 Dice and 0.6743 AJI. The gap between the Dice and the AJI is the interesting part: the model finds nuclei reliably and separates adjacent ones less reliably.',
     learning:
-      'Instance level metrics tell a different story from pixel level ones, and if you only report the pixel level number you will not notice the failure that matters clinically. It also made adaptation feel much less mysterious: most of what a foundation model needs in a new domain is a small correction, not a retraining.',
+      'Instance level metrics tell a different story from pixel level ones, and the pixel level number on its own leaves out the distinction that matters clinically. It also made adaptation feel much less mysterious: most of what a foundation model needs in a new domain is a small correction, not a retraining.',
     metrics: [
       { label: 'Dice', value: '0.8233', highlight: true },
       { label: 'AJI', value: '0.6197', detail: 'instance separation' },
@@ -47,22 +47,22 @@ export const projectDetails: ProjectDetailType[] = [
   },
   {
     id: 'unet3d-brats',
-    name: 'Volumetric tumour segmentation, and what a mean score hides',
+    name: 'Volumetric tumour segmentation, and why the spread matters',
     blurb:
-      'A 3D U-Net trained with five fold cross validation on brain tumour MRI, where the average number turned out to be much less informative than the spread behind it.',
+      'A 3D U-Net trained with five fold cross validation on brain tumour MRI, where the spread of per case scores turned out to carry far more information than the average.',
     year: '2025',
     context: 'CAP 5516 Medical Image Computing',
     family: 'medical',
     cover: '/images/projects/unet3d-prediction.webp',
     tags: ['3D U-Net', 'MONAI', 'BraTS', 'Cross validation', 'SLURM'],
     problem:
-      'Tumour subregions occupy a tiny fraction of a brain volume, and the three targets are nested: enhancing tumour inside tumour core inside whole tumour. A model can post a respectable average while failing completely on the smallest and most clinically important region.',
+      'Tumour subregions occupy a tiny fraction of a brain volume, and the three targets are nested: enhancing tumour inside tumour core inside whole tumour. A model can post a respectable average while the smallest and most clinically important region goes unrecovered.',
     approach:
       'A 3D U-Net implemented in MONAI, trained with five fold cross validation on GPU nodes through SLURM, with augmentation covering rotations, flips and additive noise, and a cyclic learning rate schedule. I logged per case scores rather than only per fold means, which is what made the next part visible.',
     outcome:
-      'Average best whole tumour Dice of 0.6181 across folds. Per case, whole tumour averaged 0.6340 while enhancing tumour averaged 0.4524, and individual cases ranged from 0.08 to 0.84. The distribution is bimodal rather than tight, which a single mean completely conceals.',
+      'Average best whole tumour Dice of 0.6181 across folds. Per case, whole tumour averaged 0.6340 while enhancing tumour averaged 0.4524, and individual cases ranged from 0.08 to 0.84. The distribution is bimodal rather than tight, which is precisely what a single mean averages away.',
     learning:
-      'This is where I started reporting distributions instead of averages, and it is the habit that carried straight into my thesis work. A model with a 0.63 mean that is really a mixture of confident successes and outright failures needs a different fix from one that is uniformly mediocre.',
+      'This is where I started reporting distributions instead of averages, and it is the habit that carried straight into my thesis work. A 0.63 mean that is really a mixture of confident successes and near misses calls for a different fix from one that is uniformly middling.',
     metrics: [
       { label: 'Whole tumour Dice', value: '0.6181', detail: '5 fold average', highlight: true },
       { label: 'Tumour core Dice', value: '0.4472' },
@@ -126,26 +126,26 @@ export const projectDetails: ProjectDetailType[] = [
   },
   {
     id: 'pneumonia',
-    name: 'Pneumonia from chest radiographs, and the recall problem',
+    name: 'Pneumonia from chest radiographs, and what recall reveals',
     blurb:
-      'Transfer learning against training from scratch on chest X-rays, where the headline accuracy hides which class the model is willing to be wrong about.',
+      'Transfer learning against training from scratch on chest X-rays, where per class recall shows which way the model leans.',
     year: '2025',
     context: 'CAP 5516 Medical Image Computing',
     family: 'medical',
     cover: '/images/projects/pneumonia-predictions.webp',
     tags: ['ResNet-34', 'Transfer learning', 'Class imbalance', 'Chest X-ray'],
     problem:
-      'The dataset is heavily skewed toward pneumonia cases, so a model can score well by leaning on the majority class. In a screening setting the asymmetry matters enormously: a missed pneumonia is a very different failure from a false alarm.',
+      'The dataset is heavily skewed toward pneumonia cases, so a model can score well by leaning on the majority class. In a screening setting the asymmetry matters enormously: a missed pneumonia carries very different weight from a false alarm.',
     approach:
       'ResNet-34 trained two ways, once initialised from ImageNet weights and once from scratch, with everything else held constant. I reported per class precision and recall alongside accuracy, plus confusion matrices and a gallery of the misclassified images.',
     outcome:
-      'The pretrained model reached 82 percent test accuracy, with precision 0.96 and recall 0.55 on normal cases and precision 0.78 with recall 0.99 on pneumonia. Trained from scratch, recall on normal collapsed to 0.21 while pneumonia recall hit 1.00. Both models were essentially refusing to call anything normal, and the scratch model was worse about it.',
+      'The pretrained model reached 82 percent test accuracy, with precision 0.96 and recall 0.55 on normal cases and precision 0.78 with recall 0.99 on pneumonia. Trained from scratch, recall on normal fell to 0.21 while pneumonia recall reached 1.00. Both models leaned heavily toward calling a case pneumonia, and the scratch model leaned further.',
     learning:
-      'Looking at the misclassified images was worth more than any metric. Reading the failures directly is how you find out whether the model has learned the pathology or the acquisition protocol.',
+      'Looking at the misclassified images was worth more than any metric. Reading the individual mistakes is how you find out whether the model learned the pathology or the acquisition protocol.',
     metrics: [
       { label: 'Test accuracy', value: '82%', detail: 'pretrained', highlight: true },
       { label: 'Pneumonia recall', value: '0.99' },
-      { label: 'Normal recall', value: '0.55', detail: 'the real weakness' },
+      { label: 'Normal recall', value: '0.55', detail: 'where the model leans' },
       { label: 'Normal precision', value: '0.96' },
     ],
     gallery: [
@@ -185,9 +185,9 @@ export const projectDetails: ProjectDetailType[] = [
   },
   {
     id: 'wiener',
-    name: 'Wiener deconvolution and the cost of a wrong assumption',
+    name: 'Wiener deconvolution, and how much the assumption matters',
     blurb:
-      'Restoring blurred images from scratch, then deliberately feeding the filter the wrong blur angle to see how gracefully it fails.',
+      'Restoring blurred images from scratch, then shifting the assumed blur angle by two degrees to measure how much that assumption is worth.',
     year: '2025',
     context: 'EEL 5820 Image Processing',
     family: 'signals',
@@ -211,7 +211,7 @@ export const projectDetails: ProjectDetailType[] = [
     id: 'compression',
     name: 'Fourier against Haar wavelets for compression',
     blurb:
-      'Two transforms, the same images, compression ratios from 2 to 50. A direct look at what a basis choice actually costs you.',
+      'Two transforms, the same images, compression ratios from 2 to 50. A direct look at what a basis choice actually buys you.',
     year: '2025',
     context: 'EEL 5820 Image Processing',
     family: 'signals',
@@ -247,7 +247,7 @@ export const projectDetails: ProjectDetailType[] = [
     approach:
       'Convert to a colour space where the axes are close to decorrelated, match the mean and standard deviation of each axis between source and target, then convert back. Implemented over reshaped pixel matrices in double precision.',
     outcome:
-      'Clean palette transfer across seven source and target pairs, with the characteristic failure cases visible where the two images have very different tonal structure.',
+      'Clean palette transfer across seven source and target pairs, with the characteristic edge cases visible where the two images have very different tonal structure.',
     learning:
       'Choosing the right space to work in does most of the work, and a simple operation in a good basis beats an elaborate one in a bad basis. A recurring theme.',
     gallery: [

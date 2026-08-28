@@ -25,13 +25,26 @@ export const originStory = {
   ],
 };
 
+/**
+ * The home page teaser. Deliberately not a slice of originStory, so the two
+ * pages never print the same sentences.
+ */
+export const originTeaser = {
+  eyebrow: 'How I got here',
+  title: 'I came looking for consciousness and stayed for the anatomy',
+  paragraphs: [
+    'I went toward brain imaging for reasons that were more philosophical than technical, and the interest moved once I got there. What holds me now is the body rather than the mind it carries.',
+    'A human body is the same in everyone and different in everyone at once, and that is a measurable claim rather than a paradox. Registration is that sentence written as mathematics, which is most of why I find it worth doing.',
+  ],
+};
+
 export const phdMotivation = {
   eyebrow: 'Why a doctorate',
   title: 'I want the time to do this properly',
   paragraphs: [
     'Before graduate school I spent two years building medical device software, including a real time engine processing 100 Hz sensor streams and the ISO 13485 calibration and quality control tooling around it. That work taught me something no paper had. The distance between a method that works on curated data and a method somebody can use on a patient is enormous, and it is almost entirely invisible from inside a lab.',
     'I want to spend the next decade closing parts of that distance. The specific thing I want to get good at is building models of anatomy that are continuous, physically constrained, and honest about their own uncertainty, then establishing where those properties actually matter rather than where they merely sound impressive.',
-    'The reason is concrete. Someone reading a longitudinal study deserves to know which part of a measured change is real and which part is the algorithm being confidently wrong. A deformation field that could report where it should not be trusted would change how these methods get used, because the failure nobody catches is the warp that is smooth, plausible and incorrect.',
+    'The reason is concrete. Someone reading a longitudinal study deserves to know which part of a measured change is real and which part is the algorithm being confidently wrong. A deformation field that could report where it should not be trusted would change how these methods get used, because the case nobody catches is the warp that is smooth, plausible and quietly incorrect.',
     'I am not attached to one organ or one modality. The problems I find interesting are the ones where the measurement is incomplete and the physics is not optional, and those show up nearly everywhere in medical imaging.',
   ],
   wantToLearn: [
@@ -59,9 +72,9 @@ export const astro = {
   title: 'Long integrations, faint signal',
   lead: 'I photograph the night sky. It is the same problem as my day job wearing a different hat: pull a faint signal out of noise using long integrations, careful calibration, and a great deal of patience in post.',
   paragraphs: [
-    'Astrophotography taught me things about my own field that no course did. You cannot brute force a faint target. You stack many exposures because signal adds coherently while noise adds in quadrature, which is the same reason a claim about registration accuracy needs a hundred paired cases rather than one striking example. You shoot calibration frames because your instrument has a systematic character you must measure and remove, which is the same reason a comparison needs a matched control rather than a published number.',
-    'And you learn to distrust a beautiful result. A Milky Way frame can be pushed until it looks spectacular and means nothing, in exactly the way a deformation field can be smoothed until it looks plausible and has stopped describing the patient. Knowing where that line sits, in both cases, is mostly a matter of having crossed it before.',
-    'It is also just the thing I do when I need to stop thinking about a loss curve. Driving somewhere genuinely dark, waiting for the core to clear the horizon, and being reminded that the interesting problems are not all inside a GPU.',
+    'Astrophotography taught me things about my own field that no course did. A faint target rewards patience rather than force. You stack many exposures because signal adds coherently while noise adds in quadrature, which is the same reason a claim about registration accuracy needs a hundred paired cases rather than one striking example. You shoot calibration frames because your instrument has a systematic character you must measure and remove, which is the same reason a comparison needs a matched control rather than a published number.',
+    'And you learn to be careful with a beautiful result. A Milky Way frame can be pushed until it looks spectacular and means nothing, in exactly the way a deformation field can be smoothed until it looks plausible and has stopped describing the patient. Knowing where that line sits, in both cases, is mostly a matter of having crossed it before.',
+    'It is also simply what I do when I want to think about something other than a loss curve. Driving somewhere genuinely dark, waiting for the core to clear the horizon, and being reminded that the interesting problems are not all inside a GPU.',
   ],
 };
 
@@ -75,7 +88,7 @@ export const gaming = {
 };
 
 export const currentlyDoing = [
-  'Finishing the anisotropy study on CHAOS, where the question is whether a continuous field keeps a deformation invertible in the regime where a lattice cannot.',
+  'Running the anisotropy study on CHAOS, which asks where a continuous field earns its keep once voxel spacing stops being uniform.',
   'Teaching assistant for CAP 4453 Robot Vision at UCF, which has been an unexpectedly good way to find the gaps in my own foundations.',
   'Applying for doctoral positions starting 2027.',
 ];
