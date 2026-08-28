@@ -26,19 +26,26 @@ export default function FullName({
       aria-label="Anirudh Narasimha Bharadwaj"
       className={cn('group/name', className)}
     >
+      {/* Narasimha Bharadwaj is kept as one unbreakable unit, so when the line
+          does have to wrap it breaks after Anirudh rather than splitting the
+          surname across two lines. */}
       <span aria-hidden>
-        Anirudh N
-        <span
-          className={cn(
-            'inline-block max-w-0 overflow-hidden whitespace-nowrap align-bottom opacity-0',
-            'transition-all duration-300 ease-out',
-            'group-hover/name:opacity-100 group-focus-visible/name:opacity-100',
-            expandedClassName ?? 'group-hover/name:max-w-[8ch] group-focus-visible/name:max-w-[8ch]'
-          )}
-        >
-          arasimha
-        </span>{' '}
-        Bharadwaj
+        Anirudh{' '}
+        <span className="whitespace-nowrap">
+          N
+          <span
+            className={cn(
+              'inline-block max-w-0 overflow-hidden align-bottom opacity-0',
+              'transition-all duration-300 ease-out',
+              'group-hover/name:opacity-100 group-focus-visible/name:opacity-100',
+              expandedClassName ??
+                'group-hover/name:max-w-[8ch] group-focus-visible/name:max-w-[8ch]'
+            )}
+          >
+            arasimha
+          </span>{' '}
+          Bharadwaj
+        </span>
       </span>
     </Tag>
   );

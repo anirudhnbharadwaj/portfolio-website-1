@@ -22,8 +22,20 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  // Three.js is roughly 470 KB of chunk. Holding it back until the browser is
+  // idle means it never competes with text, images or fonts for the first
+  // paint; the hero simply gains its backdrop a moment later.
+  useEffect(() => {
+    const idle =
+      (window as Window & { requestIdleCallback?: (cb: () => void) => number })
+        .requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 900));
+    const id = idle(() => setMounted(true));
+    return () => {
+      if (typeof id === 'number') window.clearTimeout(id);
+    };
+  }, []);
 
+  // and never on a small screen, where it is hidden anyway
   const showField = mounted && !reduce;
 
   return (
@@ -61,7 +73,11 @@ export default function Hero() {
           <div className="animate-fade-up" style={{ animationDelay: '60ms' }}>
             <FullName
               as="h1"
-              className="mt-5 block cursor-default whitespace-nowrap font-display text-[2rem] font-semibold leading-[1.06] tracking-tight sm:text-[2.6rem] lg:text-[3.15rem]"
+              // Wraps below lg, where the expanded name cannot fit on one line.
+              // "Anirudh N" is a single text node so the break lands after
+              // Anirudh, and the expanding part is inline-block so Narasimha
+              // never splits: the result is Anirudh, then Narasimha Bharadwaj.
+              className="mt-5 block cursor-default whitespace-normal font-display text-[2rem] font-semibold leading-[1.06] tracking-tight sm:text-[2.6rem] lg:whitespace-nowrap lg:text-[3.15rem]"
             />
           </div>
 

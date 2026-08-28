@@ -9,6 +9,7 @@ import Footer from '@/components/layout/Footer';
 import TerminalDock from '@/components/terminal/TerminalDock';
 import Insights from '@/components/layout/Insights';
 import SectionRail from '@/components/layout/SectionRail';
+import Preloader from '@/components/layout/Preloader';
 import { seo, siteMeta } from '@/lib/content/site';
 
 import '../styles/globals.css';
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
         />
         <Providers>
+          <Preloader />
           <a
             href="#main"
             className="sr-only rounded bg-accent-solid px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100]"
