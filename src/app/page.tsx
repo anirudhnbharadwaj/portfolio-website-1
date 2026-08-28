@@ -8,14 +8,14 @@ import Carousel from '@/components/ui/Carousel';
 import StackCarousel from '@/components/ui/StackCarousel';
 import Marquee from '@/components/ui/Marquee';
 import FigureCard from '@/components/ui/FigureCard';
-import { research } from '@/lib/content/research';
+import { research, nextDirection } from '@/lib/content/research';
 import { projectDetails } from '@/lib/content/project-details';
 import { notes } from '@/lib/content/notes';
 import { about, experience, skillGroups } from '@/lib/content/site';
 import { originStory, currentlyDoing } from '@/lib/content/personal';
 
 export default function HomePage() {
-  const [queryphi, anisotropy, vista] = research;
+  const [queryphi, vista] = research;
 
   // one flat list of everything I actually use, for the ticker
   const toolbelt = skillGroups.flatMap((g) => g.items).filter((s) => s.length < 42);
@@ -68,7 +68,7 @@ export default function HomePage() {
                   <Tag key={t}>{t}</Tag>
                 ))}
               </div>
-              <ArrowLink href="/research#queryphi" className="mt-7">
+              <ArrowLink href="/work#queryphi" className="mt-7">
                 The full account
               </ArrowLink>
             </Reveal>
@@ -104,43 +104,32 @@ export default function HomePage() {
         </Section>
       </div>
 
-      {/* --------------------------------------------- where continuity pays */}
-      <Section
-        eyebrow="The follow up"
-        title="Where a continuous field actually beats a grid"
-        lead={anisotropy.oneLiner}
-      >
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+      {/* ------------------------------------------------- the open direction */}
+      <Section eyebrow={nextDirection.eyebrow} title={nextDirection.title}>
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
           <Reveal>
-            <Prose blocks={anisotropy.findings.slice(0, 3)} className="max-w-prose" />
-            <ArrowLink href="/research#anisotropy" className="mt-7">
-              How the study is designed
+            <Prose blocks={nextDirection.paragraphs} className="max-w-prose" />
+            <ArrowLink href="/work#queryphi" className="mt-7">
+              The caveats in full
             </ArrowLink>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="grid grid-cols-2 gap-3">
-              {anisotropy.metrics.slice(0, 4).map((m) => (
-                <div key={m.label} className="card p-5">
-                  <p
-                    className={
-                      m.highlight
-                        ? 'font-display text-3xl font-semibold text-accent'
-                        : 'font-display text-3xl font-semibold text-ink'
-                    }
-                  >
-                    {m.value}
-                  </p>
-                  <p className="mt-2 text-[13px] font-medium text-ink">{m.label}</p>
-                  {m.detail && <p className="mt-1 text-xs text-faint">{m.detail}</p>}
-                </div>
-              ))}
+            <div className="card overflow-hidden bg-white">
+              <Image
+                src="/images/figures/resolution-agnostic.webp"
+                alt="Re-querying the trained field across output resolutions"
+                width={1400}
+                height={914}
+                sizes="(max-width: 1024px) 90vw, 460px"
+                className="h-auto w-full object-contain"
+              />
+              <p className="border-t border-line bg-elev px-4 py-3 text-[13px] leading-relaxed text-muted">
+                The field can be re-queried at any output resolution once trained. Whether that
+                also holds for anisotropic input sampling is the open question, and the paper
+                says so rather than implying otherwise.
+              </p>
             </div>
-            <p className="mt-4 border-l-2 border-accent bg-accent-soft/30 py-3 pl-4 pr-3 text-sm leading-relaxed text-ink">
-              The null result on CT is doing as much work as the positive result on MR. An effect
-              that appears exactly where the mechanism predicts it should, and vanishes where it
-              predicts it should not, is a much stronger claim than a win on one benchmark.
-            </p>
           </Reveal>
         </div>
       </Section>
@@ -174,7 +163,7 @@ export default function HomePage() {
                 <ArrowLink href="https://aaparcedo.github.io/VISTA/" external>
                   Project page
                 </ArrowLink>
-                <ArrowLink href="/research#vista">My contribution</ArrowLink>
+                <ArrowLink href="/work#vista">My contribution</ArrowLink>
               </div>
             </Reveal>
           </div>
@@ -370,7 +359,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/contact"
-              className="group inline-flex shrink-0 items-center gap-2 rounded bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+              className="group inline-flex shrink-0 items-center gap-2 rounded bg-accent-solid px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-solid-hover"
             >
               Get in touch
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

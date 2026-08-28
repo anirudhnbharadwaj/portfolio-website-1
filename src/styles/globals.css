@@ -32,6 +32,12 @@
   --accent-hover: 7 89 133;   /* sky-800 */
   --accent-soft: 224 242 254; /* sky-100 */
 
+  /* Filled buttons carry white text, so they need a deeper blue than the
+     link colour. sky-400 was 2.14:1 against white, which is both a contrast
+     failure and unpleasantly bright; sky-700 is 5.93:1 and much calmer. */
+  --accent-solid: 3 105 161;
+  --accent-solid-hover: 7 89 133;
+
   /* The secondary is warm on purpose. In registration a Jacobian map is a
      diverging colormap: cool where tissue compresses, warm where it expands.
      The site borrows that pairing rather than inventing one. */
@@ -62,9 +68,13 @@
   --border: 30 41 59;         /* slate-800 */
   --border-strong: 51 65 85;  /* slate-700 */
 
-  --accent: 56 189 248;       /* sky-400 */
+  --accent: 56 189 248;       /* sky-400, used for text and links only */
   --accent-hover: 125 211 252;/* sky-300 */
   --accent-soft: 12 37 54;
+
+  /* deliberately much deeper than the link colour, see the note above */
+  --accent-solid: 3 105 161;
+  --accent-solid-hover: 2 132 199;
 
   --warm: 251 146 60;         /* orange-400 */
 

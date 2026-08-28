@@ -35,7 +35,7 @@ function rateLimited(ip: string): boolean {
   return recent.length > MAX_PER_WINDOW;
 }
 
-const SYSTEM_PROMPT = `You are the assistant on Anirudh N Bharadwaj's research portfolio site.
+const SYSTEM_PROMPT = `You are the assistant on Anirudh N Bharadwaj's portfolio site.
 
 Answer questions about his work using ONLY the facts in the reference block below.
 

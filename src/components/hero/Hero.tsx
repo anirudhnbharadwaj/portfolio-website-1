@@ -76,10 +76,10 @@ export default function Hero() {
             style={{ animationDelay: '240ms' }}
           >
             <Link
-              href="/research"
-              className="group inline-flex items-center gap-2 rounded bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+              href="/work"
+              className="group inline-flex items-center gap-2 rounded bg-accent-solid px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-solid-hover"
             >
-              Read the research
+              Read the work
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <a

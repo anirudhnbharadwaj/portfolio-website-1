@@ -6,16 +6,16 @@ import FigureCard from '@/components/ui/FigureCard';
 import { research, researchSectionMeta } from '@/lib/content/research';
 
 export const metadata: Metadata = {
-  title: 'Research',
+  title: 'Work',
   description:
     'Continuous diffeomorphic registration, anisotropy and topology, and the VISTA benchmark. Full accounts including the results that went against the hypothesis.',
 };
 
-export default function ResearchPage() {
+export default function WorkPage() {
   return (
     <>
       <Section
-        eyebrow="Research"
+        eyebrow="Work"
         title={researchSectionMeta.title}
         lead={researchSectionMeta.subtitle}
         className="pb-4"

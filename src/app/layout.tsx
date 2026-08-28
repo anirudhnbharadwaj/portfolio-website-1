@@ -78,7 +78,7 @@ const personLd = {
   name: siteMeta.name,
   url: seo.url,
   email: siteMeta.email,
-  jobTitle: 'Medical image analysis researcher',
+  jobTitle: 'Medical image analysis and computer vision',
   affiliation: { '@type': 'Organization', name: 'University of Central Florida' },
   sameAs: [siteMeta.github, siteMeta.linkedin],
   knowsAbout: seo.keywords,
@@ -99,7 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <a
             href="#main"
-            className="sr-only rounded bg-accent px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100]"
+            className="sr-only rounded bg-accent-solid px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100]"
           >
             Skip to content
           </a>

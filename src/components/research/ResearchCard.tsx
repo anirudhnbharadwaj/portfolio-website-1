@@ -8,7 +8,7 @@ import { Tag } from '@/components/ui/Primitives';
 export default function ResearchCard({ item }: { item: ResearchType }) {
   return (
     <Link
-      href={`/research#${item.id}`}
+      href={`/work#${item.id}`}
       className="card card-hover group flex h-full flex-col overflow-hidden"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">

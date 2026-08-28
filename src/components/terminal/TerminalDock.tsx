@@ -14,9 +14,9 @@ type Line =
   | { kind: 'output'; text: string; tone?: 'normal' | 'accent' | 'dim' | 'warn' }
   | { kind: 'suggestions'; items: string[] };
 
-const PROMPT = 'anirudh@research:~$';
+const PROMPT = 'anirudh@queryphi:~$';
 
-const BANNER = `Anirudh N Bharadwaj, research terminal
+const BANNER = `Anirudh N Bharadwaj, terminal
 
 Ask a question in plain English, or run a command.
 Type 'help' for commands. Type 'exit' to close.`;
@@ -25,7 +25,7 @@ const HELP = `COMMANDS
 
   help              this list
   whoami            the short version
-  research          current research
+  work              papers and results
   projects          selected projects
   notes             written pieces
   skills            what I work with
@@ -33,7 +33,7 @@ const HELP = `COMMANDS
   contact           how to reach me
   astro             astrophotography
   gaming            the off switch
-  open <page>       navigate, e.g. open research
+  open <page>       navigate, e.g. open work
   theme             toggle light and dark
   clear             clear the screen
   exit              close the terminal
@@ -122,7 +122,7 @@ export default function TerminalDock() {
           return push({
             kind: 'output',
             text: `Anirudh N Bharadwaj
-Medical image analysis researcher, University of Central Florida.
+Medical image analysis, University of Central Florida.
 M.S. Computer Vision, GPA 3.91/4.00, graduating December 2026.
 
 First author on QueryPhi, under review at NeurIPS 2026.
@@ -145,8 +145,10 @@ Toolkits          FreeSurfer, ANTs, NiftyReg, SimpleITK
 
 Full breakdown lives on the about page.`,
           });
+        case 'work':
+        case 'papers':
         case 'research':
-          return go('/research', 'research');
+          return go('/work', 'work');
         case 'projects':
           return go('/projects', 'projects');
         case 'notes':
@@ -164,7 +166,8 @@ Full breakdown lives on the about page.`,
           return;
         case 'open': {
           const map: Record<string, string> = {
-            research: '/research',
+            work: '/work',
+            research: '/work',
             projects: '/projects',
             notes: '/notes',
             about: '/about',
@@ -174,7 +177,7 @@ Full breakdown lives on the about page.`,
           if (map[arg]) return go(map[arg], arg);
           return push({
             kind: 'output',
-            text: `no page called "${arg}". try: research, projects, notes, about, contact`,
+            text: `no page called "${arg}". try: work, projects, notes, about, contact`,
             tone: 'warn',
           });
         }
@@ -187,7 +190,7 @@ Full breakdown lives on the about page.`,
         case 'ls':
           return push({
             kind: 'output',
-            text: 'research/  projects/  notes/  about/  contact/  cv.pdf',
+            text: 'work/  projects/  notes/  about/  contact/  cv.pdf',
           });
         default:
           break;
@@ -254,7 +257,7 @@ Full breakdown lives on the about page.`,
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open the research terminal"
+          aria-label="Open the terminal"
           className="group fixed bottom-5 right-5 z-[70] flex items-center gap-2 rounded-full border border-line bg-elev px-4 py-3 shadow-lg transition-colors hover:border-accent/60"
         >
           <TerminalIcon className="h-4 w-4 text-accent" />
@@ -275,7 +278,7 @@ Full breakdown lives on the about page.`,
                 <span className="h-2.5 w-2.5 rounded-full bg-warp/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-correspond/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-encode/70" />
-                <span className="ml-2 font-mono text-[11px] text-faint">research terminal</span>
+                <span className="ml-2 font-mono text-[11px] text-faint">terminal</span>
               </div>
               <div className="flex items-center gap-1">
                 <button

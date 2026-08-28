@@ -6,7 +6,7 @@ import { notes } from '@/lib/content/notes';
 export const metadata: Metadata = {
   title: 'Notes',
   description:
-    'Short written pieces on research practice: falsifying your own claim, measuring what everyone else asserts, and reading a result honestly.',
+    'Short written pieces on how the work actually gets done: testing your own claim, measuring what everyone else asserts, and reading a result honestly.',
 };
 
 export default function NotesPage() {
@@ -15,7 +15,7 @@ export default function NotesPage() {
       <Section
         eyebrow="Notes"
         title="Writing"
-        lead="Mostly about research practice, and mostly about being wrong in a way that turns out to be useful."
+        lead="Mostly about how the work actually gets done, and about the habits that make a result worth trusting."
         className="pb-2"
       >
         <nav aria-label="All notes" className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

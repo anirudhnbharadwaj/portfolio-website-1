@@ -8,7 +8,7 @@ import { nowStatus } from '@/lib/content/personal';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Get in touch about PhD positions, research collaboration, or the QueryPhi manuscript.',
+    'Get in touch about PhD positions, collaboration, or the QueryPhi manuscript.',
 };
 
 const channels = [

@@ -13,15 +13,15 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="rounded bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+          className="rounded bg-accent-solid px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-solid-hover"
         >
           Back home
         </Link>
         <Link
-          href="/research"
+          href="/work"
           className="rounded border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
         >
-          Read the research
+          See the work
         </Link>
       </div>
     </div>
