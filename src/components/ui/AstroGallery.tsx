@@ -1,18 +1,37 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
-import { X, Play, Pause } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { X, Play } from 'lucide-react';
 
-const FRAMES = [1, 2, 3, 4, 5].map((i) => ({
-  src: `/images/astro/frame${i}.webp`,
-  alt: `Milky Way frame ${i}, shot and processed by Anirudh N Bharadwaj`,
-}));
+/**
+ * The timelapse, with a still cover.
+ *
+ * At rest it is a single frame, so scrolling past it costs one image and no
+ * decoding. Hovering starts playback and reveals the control; leaving pauses
+ * and returns to the cover. On touch, where there is no hover, the first tap
+ * plays and the second pauses.
+ *
+ * Three stills sit below rather than five. They are frames of one fixed
+ * framing, so they were chosen by scoring every candidate against every other
+ * and keeping the most mutually distinct, instead of sampling evenly and
+ * getting near duplicates.
+ */
+
+const FRAMES = [
+  { src: '/images/astro/frame1.webp', alt: 'Milky Way with cloud crossing the core' },
+  { src: '/images/astro/frame2.webp', alt: 'Milky Way core clearing the cloud' },
+  { src: '/images/astro/frame3.webp', alt: 'Milky Way core high in a clean sky' },
+];
 
 export default function AstroGallery() {
   const [active, setActive] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [wantPlay, setWantPlay] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  /* ------------------------------------------------------------- lightbox */
 
   useEffect(() => {
     if (active === null) return;
@@ -31,69 +50,129 @@ export default function AstroGallery() {
     };
   }, [active]);
 
-  const toggle = () => {
+  /* -------------------------------------------------------------- playback */
+
+  // Two pieces of state, because the source element is only added to the DOM
+  // on the first request. Calling play() in the same tick would run against a
+  // video that still has no source and be rejected, so the intent is recorded
+  // and acted on once React has rendered the source and the media is ready.
+  const start = useCallback(() => {
+    setWantPlay(true);
+    setLoaded(true);
+  }, []);
+
+  const stop = useCallback(() => {
+    setWantPlay(false);
     const v = videoRef.current;
     if (!v) return;
-    if (v.paused) {
-      void v.play();
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  };
+    v.pause();
+    v.currentTime = 0;
+    setPlaying(false);
+  }, []);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !wantPlay || !loaded) return;
+
+    const attempt = () => {
+      if (!wantPlay) return;
+      void v
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => {
+          /* autoplay refused, the cover simply stays */
+        });
+    };
+
+    // With preload="none", attaching a source after mount does not by itself
+    // start a fetch: the element has to be told to reconsider its sources.
+    // Without this the video sits at readyState 0 and never plays.
+    if (v.readyState === 0) v.load();
+
+    if (v.readyState >= 2) attempt();
+    v.addEventListener('canplay', attempt);
+    v.addEventListener('loadeddata', attempt);
+    return () => {
+      v.removeEventListener('canplay', attempt);
+      v.removeEventListener('loadeddata', attempt);
+    };
+  }, [wantPlay, loaded]);
 
   return (
     <div className="space-y-4">
-      {/* the timelapse, nothing loads until it is asked for */}
-      <div className="card relative overflow-hidden">
-        <video
-          ref={videoRef}
-          poster="/images/astro/poster.webp"
-          preload="none"
-          muted
-          loop
-          playsInline
-          className="h-auto w-full"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-        >
-          <source src="/media/milkyway.webm" type="video/webm" />
-        </video>
+      <div
+        className="card group relative overflow-hidden"
+        onMouseEnter={start}
+        onMouseLeave={stop}
+        onFocus={start}
+        onBlur={stop}
+      >
+        <div className="relative aspect-[16/9] w-full bg-black">
+          {/* the cover: a real image, so it is sharp and cached like any other */}
+          <Image
+            src="/images/astro/cover.webp"
+            alt="The Milky Way core over a treeline, shot and processed by Anirudh Narasimha Bharadwaj"
+            fill
+            sizes="(max-width: 1024px) 94vw, 1100px"
+            className={`object-cover transition-opacity duration-500 ${
+              playing ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
 
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={playing ? 'Pause the timelapse' : 'Play the timelapse'}
-          className="absolute inset-0 grid place-items-center bg-black/10 transition-colors hover:bg-black/25"
-        >
-          <span className="grid h-14 w-14 place-items-center rounded-full border border-white/40 bg-black/45 text-white backdrop-blur-sm">
-            {playing ? <Pause className="h-5 w-5" /> : <Play className="ml-0.5 h-5 w-5" />}
-          </span>
-        </button>
+          <video
+            ref={videoRef}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-label="Milky Way timelapse"
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+              playing ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            {loaded && <source src="/media/milkyway.webm" type="video/webm" />}
+          </video>
+
+          {/* the control only appears on hover, and stays available to keyboards */}
+          <button
+            type="button"
+            onClick={() => (playing ? stop() : start())}
+            aria-label={playing ? 'Pause the timelapse' : 'Play the timelapse'}
+            className="absolute inset-0 grid place-items-center outline-none"
+          >
+            <span
+              className={`grid h-14 w-14 place-items-center rounded-full border border-white/40 bg-black/45 text-white backdrop-blur-sm transition-all duration-300 ${
+                playing
+                  ? 'scale-90 opacity-0'
+                  : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 max-md:opacity-100'
+              }`}
+            >
+              <Play className="ml-0.5 h-5 w-5" />
+            </span>
+          </button>
+        </div>
 
         <p className="border-t border-line px-4 py-3 text-[13px] text-muted">
           A timelapse of the core rising, shot and processed by me. Nine seconds, and rather more
-          hours than that in post.
+          hours than that in post. Hover to play.
         </p>
       </div>
 
-      {/* stills pulled from the same sequence */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-3 gap-3">
         {FRAMES.map((f, i) => (
           <button
             key={f.src}
             type="button"
             onClick={() => setActive(i)}
-            aria-label={`Expand ${f.alt}`}
-            className="group relative aspect-[16/10] overflow-hidden rounded border border-line"
+            aria-label={`Expand: ${f.alt}`}
+            className="group/thumb relative aspect-[16/10] overflow-hidden rounded border border-line"
           >
             <Image
               src={f.src}
               alt={f.alt}
               fill
-              sizes="(max-width: 640px) 45vw, 180px"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              sizes="(max-width: 640px) 31vw, 240px"
+              className="object-cover transition-transform duration-500 group-hover/thumb:scale-105"
             />
           </button>
         ))}
