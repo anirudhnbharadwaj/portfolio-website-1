@@ -112,6 +112,18 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* The section rail takes over the job of showing position, so the browser
+       scrollbar is hidden. Scrolling itself is untouched: wheel, trackpad,
+       keyboard and touch all behave normally. */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
   }
 
   body {

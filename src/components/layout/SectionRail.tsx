@@ -80,21 +80,16 @@ export default function SectionRail() {
           const isPast = index > -1 && i < index;
           return (
             <li key={m.id}>
+              {/* The name is the accessible label and the native tooltip only.
+                  Painting it beside the rail put a line of text over the
+                  artwork, which is exactly what the rail exists to avoid. */}
               <a
                 href={`#${m.id}`}
+                title={m.label}
+                aria-label={m.label}
                 aria-current={isActive ? 'true' : undefined}
-                className="group flex items-center justify-end gap-2.5"
+                className="group flex items-center justify-end gap-2.5 py-1"
               >
-                <span
-                  className={cn(
-                    'whitespace-nowrap rounded border border-line bg-elev px-2 py-1 font-mono text-[10px] leading-none shadow-sm transition-all duration-200',
-                    isActive
-                      ? 'text-accent opacity-100'
-                      : 'text-muted opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100'
-                  )}
-                >
-                  {m.label}
-                </span>
                 <span
                   className={cn(
                     'block rounded-full transition-all duration-300',

@@ -25,22 +25,77 @@ Type 'help' for commands. Type 'exit' to close.`;
 
 const HELP = `COMMANDS
 
-  help              this list
-  whoami            the short version
-  work              papers and results
-  projects          selected projects
-  notes             written pieces
-  skills            what I work with
-  cv                open the curriculum vitae
-  contact           how to reach me
-  astro             astrophotography
-  gaming            the off switch
-  open <page>       navigate, e.g. open work
-  theme             toggle light and dark
-  clear             clear the screen
-  exit              close the terminal
+  NAVIGATION            every one lands on the exact section
+    work                the papers
+    queryphi            QueryPhi in full
+    vista               the VISTA benchmark
+    next                where the work goes next
+    projects            everything built along the way
+    notes               writing
+    about               how I got here
+    doctorate           why a doctorate
+    learning            what I am learning next
+    education           degrees and coursework
+    experience          roles
+    skills              the toolkit
+    astro               astrophotography
+    gaming              the off switch
+    contact             how to reach me
+    home                back to the top
+
+  INFORMATION
+    whoami              the short version
+    papers              publications with venues
+    results             the headline numbers
+    stack               languages, frameworks, tooling
+    now                 what I am doing at the moment
+
+  ACTIONS
+    cv                  open the curriculum vitae
+    email               copy the address
+    github              open the profile
+    open <name>         navigate, e.g. open gaming
+    theme               toggle light and dark
+    clear               clear the screen
+    exit                close the terminal
 
 Anything that is not a command is treated as a question.`;
+
+/**
+ * Where each name goes. Several land on a fragment rather than a page top, so
+ * "gaming" arrives at the gaming section instead of the start of about.
+ */
+const DESTINATIONS: Record<string, { path: string; label: string }> = {
+  home: { path: '/', label: 'home' },
+  work: { path: '/work', label: 'the papers' },
+  papers: { path: '/work', label: 'the papers' },
+  research: { path: '/work', label: 'the papers' },
+  queryphi: { path: '/work#queryphi', label: 'QueryPhi' },
+  inrflow: { path: '/work#queryphi', label: 'QueryPhi' },
+  vista: { path: '/work#vista', label: 'VISTA' },
+  next: { path: '/#next', label: 'where this goes next' },
+  projects: { path: '/projects', label: 'projects' },
+  notes: { path: '/notes', label: 'writing' },
+  writing: { path: '/notes', label: 'writing' },
+  blog: { path: '/notes', label: 'writing' },
+  about: { path: '/about#origin', label: 'about' },
+  origin: { path: '/about#origin', label: 'how I got here' },
+  doctorate: { path: '/about#doctorate', label: 'why a doctorate' },
+  phd: { path: '/about#doctorate', label: 'why a doctorate' },
+  learning: { path: '/about#learning', label: 'what I am learning next' },
+  education: { path: '/about#education', label: 'education' },
+  courses: { path: '/about#education', label: 'coursework' },
+  experience: { path: '/about#experience', label: 'experience' },
+  skills: { path: '/about#skills', label: 'the toolkit' },
+  stack: { path: '/about#skills', label: 'the toolkit' },
+  toolkit: { path: '/about#skills', label: 'the toolkit' },
+  astro: { path: '/about#astrophotography', label: 'astrophotography' },
+  astrophotography: { path: '/about#astrophotography', label: 'astrophotography' },
+  stars: { path: '/about#astrophotography', label: 'astrophotography' },
+  gaming: { path: '/about#gaming', label: 'gaming' },
+  games: { path: '/about#gaming', label: 'gaming' },
+  contact: { path: '/contact', label: 'contact' },
+};
 
 export default function TerminalDock() {
   const [open, setOpen] = useState(false);
@@ -104,7 +159,24 @@ export default function TerminalDock() {
 
       const go = (path: string, label: string) => {
         push({ kind: 'output', text: `opening ${label}`, tone: 'accent' });
-        router.push(path);
+        const [route, hash] = path.split('#');
+        const here = window.location.pathname;
+
+        if (hash && route === here) {
+          // already on the page, so scroll rather than re-navigate, and keep the
+          // address bar in step so the location is still shareable
+          document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
+          window.history.replaceState(null, '', `#${hash}`);
+        } else {
+          router.push(path);
+          // the router does not always honour a fragment on a fresh route
+          if (hash) {
+            setTimeout(
+              () => document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' }),
+              420
+            );
+          }
+        }
         setTimeout(() => setOpen(false), 320);
       };
 
@@ -134,7 +206,7 @@ Two years building ISO 13485 medical device software before graduate school.
 
 Applying for PhD positions starting 2027.`,
           });
-        case 'skills':
+        case 'stack':
           return push({
             kind: 'output',
             text: `Registration      SVF, scaling and squaring, LDDMM, B-splines
@@ -145,42 +217,82 @@ Statistics        subject level bootstrap, paired Wilcoxon, Holm,
                   Wilson intervals, trend and interaction tests
 Infrastructure    Linux, SLURM job arrays, Docker, H100 and A100
 Toolkits          FreeSurfer, ANTs, NiftyReg, SimpleITK
+Languages         Python, MATLAB, C and C++, TypeScript, Bash
 
-Full breakdown lives on the about page.`,
+Type 'skills' to open the full toolkit.`,
           });
-        case 'work':
+
+        case 'results':
+          return push({
+            kind: 'output',
+            text: `QueryPhi, IXI atlas to subject, 115 paired cases
+
+  Mean Dice           0.7726   highest of all ten methods
+                               95% CI 0.769 to 0.776
+  Nearest method      0.7534   TransMorph-bspl, p = 1.5e-8
+  Boundary, HD95      1.653 mm
+  Average rank        1.77     Friedman and Nemenyi, ten methods
+  Parameters          5.51M    against 46.8M for the transformers
+  Folded voxels       under 0.001 percent, near fold free
+
+Zero shot on OASIS, no retraining
+  Boundary, HD95      1.502 mm  best of the nine compared
+  Retention           91 percent of the published in domain ceiling
+
+Type 'queryphi' for the full account.`,
+          });
+
         case 'papers':
-        case 'research':
-          return go('/work', 'work');
-        case 'projects':
-          return go('/projects', 'projects');
-        case 'notes':
-          return go('/notes', 'notes');
-        case 'contact':
-          return go('/contact', 'contact');
-        case 'astro':
-        case 'gaming':
-        case 'about':
-          return go('/about', 'about');
+          return push({
+            kind: 'output',
+            text: `QueryPhi: A Compact Pair-Conditioned Continuous-Query Model
+for Diffeomorphic 3D Registration
+  NeurIPS 2026, under review. First author.
+
+VISTA: Video Interaction Spatio-Temporal Analysis Benchmark
+  CVPR 2026, PVUW Workshop. Co-author.
+  arXiv:2605.01391
+
+Type 'work' for both in full, or 'results' for the numbers.`,
+          });
+
+        case 'now':
+          return push({
+            kind: 'output',
+            text: `Finishing an M.S. in Computer Vision, graduating December 2026.
+Teaching assistant for CAP 4453 Robot Vision at UCF.
+Running the anisotropy study that follows QueryPhi.
+Applying for PhD positions starting 2027.`,
+          });
+
+        case 'email':
+        case 'mail': {
+          const addr = 'anirudhbharadwaj13@gmail.com';
+          void navigator.clipboard?.writeText(addr).catch(() => {});
+          return push({
+            kind: 'output',
+            text: `${addr}\ncopied to the clipboard. 'contact' opens the page.`,
+            tone: 'accent',
+          });
+        }
+
+        case 'github':
+          push({ kind: 'output', text: 'opening github.com/anirudhnbharadwaj', tone: 'accent' });
+          window.open('https://github.com/anirudhnbharadwaj', '_blank', 'noopener');
+          return;
+
         case 'cv':
         case 'resume':
           push({ kind: 'output', text: 'opening the curriculum vitae in a new tab', tone: 'accent' });
           window.open('/Anirudh_Bharadwaj_CV.pdf', '_blank', 'noopener');
           return;
+
         case 'open': {
-          const map: Record<string, string> = {
-            work: '/work',
-            research: '/work',
-            projects: '/projects',
-            notes: '/notes',
-            about: '/about',
-            contact: '/contact',
-            home: '/',
-          };
-          if (map[arg]) return go(map[arg], arg);
+          const dest = DESTINATIONS[arg];
+          if (dest) return go(dest.path, dest.label);
           return push({
             kind: 'output',
-            text: `no page called "${arg}". try: work, projects, notes, about, contact`,
+            text: `no section called "${arg}". type 'help' for the list.`,
             tone: 'warn',
           });
         }
@@ -193,10 +305,30 @@ Full breakdown lives on the about page.`,
         case 'ls':
           return push({
             kind: 'output',
-            text: 'work/  projects/  notes/  about/  contact/  cv.pdf',
+            text: `work/        queryphi  vista  next
+projects/    nine of them, filterable
+notes/       six pieces
+about/       origin  doctorate  learning  education
+             experience  skills  astro  gaming
+contact/     email  github  linkedin
+cv.pdf`,
           });
+
+        case 'pwd':
+          return push({ kind: 'output', text: window.location.pathname, tone: 'dim' });
+
+        case 'date':
+          return push({ kind: 'output', text: new Date().toString(), tone: 'dim' });
+
         default:
           break;
+      }
+
+      // a bare section name navigates, so 'gaming' lands on the gaming section
+      // rather than being sent off to the answer engine
+      {
+        const dest = DESTINATIONS[cmd];
+        if (dest) return go(dest.path, dest.label);
       }
 
       // not a command, so treat it as a question

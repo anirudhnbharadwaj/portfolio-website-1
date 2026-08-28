@@ -48,7 +48,10 @@ export default function Hero() {
         {showField && <DeformationPlanes dark={resolvedTheme === 'dark'} />}
       </div>
 
-      <div className="container-page relative z-10 py-20 md:py-28 lg:py-36">
+      {/* Fills the viewport minus the header, with the content centred, so the
+          first screen is one composition rather than a block of copy followed
+          by an empty band before the next section. */}
+      <div className="container-page relative z-10 flex min-h-[calc(100svh-4rem)] flex-col justify-center py-14 md:py-16">
         <div className="max-w-2xl">
           <p className="eyebrow animate-fade-up">{hero.eyebrow}</p>
 
@@ -124,7 +127,7 @@ export default function Hero() {
 
         {/* quick facts read as a small results table, which is the point */}
         <dl
-          className="mt-14 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line animate-fade-up sm:grid-cols-4"
+          className="mt-10 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line animate-fade-up sm:grid-cols-4"
           style={{ animationDelay: '360ms' }}
         >
           {hero.quickFacts.map((f) => (
