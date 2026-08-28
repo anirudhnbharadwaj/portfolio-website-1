@@ -93,17 +93,20 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* The terminal button floats at bottom right, so this row stacks until
-          there is genuinely room for two columns, keeps clear of the button on
-          narrow screens, and lets the longer line wrap instead of running off
-          the edge. */}
+      {/* Both halves on one unbroken line. The terminal launcher is pinned to
+          the bottom right corner, so instead of reserving a column of right
+          padding for it the row simply sits above it: the launcher stands 68
+          pixels tall from the bottom edge and this padding clears that, which
+          hands the full width back to the text. The switch point is the measured
+          width at which both halves fit, not a stock breakpoint. Below that the two halves stack,
+          each still on its own single line. */}
       <div className="border-t border-line">
-        <div className="container-page flex flex-col gap-3 py-5 pb-24 text-xs text-faint lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:pb-5 lg:pr-56">
-          <p className="shrink-0">
+        <div className="container-page flex flex-col gap-2 py-5 pb-24 text-[11px] text-faint min-[1140px]:flex-row min-[1140px]:items-center min-[1140px]:justify-between min-[1140px]:gap-6">
+          <p className="min-[1140px]:whitespace-nowrap">
             {year} {siteMeta.name}. Built with Next.js and Tailwind.
           </p>
-          <p className="max-w-prose text-balance font-mono leading-relaxed lg:text-right">
-            Every number here comes from a real run, and is stated the way the manuscript states it.
+          <p className="font-mono leading-relaxed min-[1140px]:whitespace-nowrap min-[1140px]:text-right">
+            Every number comes from a real run, stated the way the manuscripts and reports state it.
           </p>
         </div>
       </div>
