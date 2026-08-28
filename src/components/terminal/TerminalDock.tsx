@@ -14,7 +14,9 @@ type Line =
   | { kind: 'output'; text: string; tone?: 'normal' | 'accent' | 'dim' | 'warn' }
   | { kind: 'suggestions'; items: string[] };
 
-const PROMPT = 'anirudh@queryphi:~$';
+// A hostname from the domain rather than from one project: a voxel is the unit
+// everything here is ultimately measured in.
+const PROMPT = 'anirudh@voxel:~$';
 
 const BANNER = `Anirudh N Bharadwaj, terminal
 
