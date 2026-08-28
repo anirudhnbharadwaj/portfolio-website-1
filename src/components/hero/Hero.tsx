@@ -8,6 +8,7 @@ import { useReducedMotion } from 'framer-motion';
 import { ArrowRight, FileText, Terminal as TerminalIcon } from 'lucide-react';
 
 import { hero, siteMeta } from '@/lib/content/site';
+import FullName from '@/components/ui/FullName';
 import { nowStatus } from '@/lib/content/personal';
 
 // three.js has no business running during server rendering
@@ -49,11 +50,17 @@ export default function Hero() {
         <div className="max-w-2xl">
           <p className="eyebrow animate-fade-up">{hero.eyebrow}</p>
 
+          {/* The hero carries the full name outright. Expanding it here made
+              the line reflow, because Anirudh Narasimha Bharadwaj does not fit
+              on one line at this size. The nav and footer keep the reveal,
+              where the type is small enough for it to sit on one line. */}
           <h1
-            className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight animate-fade-up sm:text-5xl lg:text-6xl"
+            className="mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-tight animate-fade-up sm:text-5xl lg:text-[3.4rem]"
             style={{ animationDelay: '60ms' }}
           >
-            {hero.title}
+            Anirudh Narasimha
+            <br />
+            Bharadwaj
           </h1>
 
           <p

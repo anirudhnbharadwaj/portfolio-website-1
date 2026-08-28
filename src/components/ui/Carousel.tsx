@@ -105,6 +105,7 @@ export default function Carousel({
   const arrow =
     'absolute top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-elev/95 text-muted shadow-md backdrop-blur transition enabled:hover:border-accent/60 enabled:hover:text-accent disabled:pointer-events-none disabled:opacity-0 md:grid';
 
+
   return (
     <div className={cn('relative', className)}>
       <button
@@ -126,22 +127,6 @@ export default function Carousel({
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      {/* the edges fade instead of chopping a card in half */}
-      <div
-        aria-hidden
-        className={cn(
-          'pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-bg to-transparent transition-opacity duration-300',
-          atStart && 'opacity-0'
-        )}
-      />
-      <div
-        aria-hidden
-        className={cn(
-          'pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-bg to-transparent transition-opacity duration-300',
-          atEnd && 'opacity-0'
-        )}
-      />
-
       <div
         ref={railRef}
         role="region"
@@ -152,6 +137,10 @@ export default function Carousel({
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
+        // No edge fade. A gradient overlay had to guess the colour behind it,
+        // and a mask dimmed the card content itself; both read as a smudge over
+        // the artwork. A partly visible next card is a clearer affordance than
+        // either, and the arrows say the rest.
         className={cn(
           'snap-row no-scrollbar -mx-1 flex gap-5 overflow-x-auto px-1 pb-2',
           dragging ? 'cursor-grabbing select-none [scroll-snap-type:none]' : 'cursor-grab'

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 import ThemeToggle from './ThemeToggle';
+import FullName from '@/components/ui/FullName';
 import { navigation } from '@/lib/content/personal';
 import { cn } from '@/lib/utils/cn';
 
@@ -37,22 +38,8 @@ export default function Nav() {
       )}
     >
       <nav className="container-page flex h-16 items-center justify-between gap-4">
-        {/* The N expands to Narasimha on hover: it is part of the surname, not
-            a middle initial, so the full form should always be reachable. */}
-        <Link
-          href="/"
-          title="Anirudh Narasimha Bharadwaj"
-          aria-label="Anirudh Narasimha Bharadwaj, home"
-          className="group font-display text-lg font-semibold tracking-tight transition-colors hover:text-accent"
-        >
-          Anirudh N
-          <span
-            aria-hidden
-            className="inline-block max-w-0 overflow-hidden whitespace-nowrap align-bottom opacity-0 transition-all duration-300 ease-out group-hover:max-w-[8ch] group-hover:opacity-100 group-focus-visible:max-w-[8ch] group-focus-visible:opacity-100"
-          >
-            arasimha
-          </span>{' '}
-          Bharadwaj
+        <Link href="/" className="rounded transition-colors hover:text-accent">
+          <FullName className="font-display text-lg font-semibold tracking-tight" />
         </Link>
 
         <div className="flex items-center gap-1">

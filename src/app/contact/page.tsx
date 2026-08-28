@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Github, Linkedin, Mail, FileText, MapPin } from 'lucide-react';
 
 import { Section, Reveal, Tag } from '@/components/ui/Primitives';
+import EmailLink from '@/components/ui/EmailLink';
 import { siteMeta } from '@/lib/content/site';
 import { nowStatus } from '@/lib/content/personal';
 
@@ -11,21 +12,20 @@ export const metadata: Metadata = {
     'Get in touch about PhD positions, collaboration, or the QueryPhi manuscript.',
 };
 
-const channels = [
+const emails = [
   {
-    icon: Mail,
     label: 'Email',
-    value: siteMeta.email,
-    href: `mailto:${siteMeta.email}`,
+    address: siteMeta.email,
     note: 'The fastest way to reach me. I reply to everything that is not automated.',
   },
   {
-    icon: Mail,
     label: 'Academic email',
-    value: siteMeta.academicEmail,
-    href: `mailto:${siteMeta.academicEmail}`,
+    address: siteMeta.academicEmail,
     note: 'University of Central Florida.',
   },
+];
+
+const profiles = [
   {
     icon: Github,
     label: 'GitHub',
@@ -51,12 +51,37 @@ export default function ContactPage() {
     >
       <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
-          {channels.map((c, i) => (
-            <Reveal key={c.label} delay={i * 0.05}>
+          {emails.map((e, i) => (
+            <Reveal key={e.label} delay={i * 0.05}>
+              <div className="card flex items-start gap-4 p-5">
+                <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded border border-line text-accent">
+                  <Mail className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-[11px] uppercase tracking-wide text-faint">
+                    {e.label}
+                  </span>
+                  <EmailLink
+                    address={e.address}
+                    subject={
+                      e.address === siteMeta.email ? 'Hello from your site' : undefined
+                    }
+                    className="mt-1 break-words"
+                  />
+                  <span className="mt-1.5 block text-[13px] leading-relaxed text-muted">
+                    {e.note}
+                  </span>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+
+          {profiles.map((c, i) => (
+            <Reveal key={c.label} delay={(i + 2) * 0.05}>
               <a
                 href={c.href}
-                target={c.href.startsWith('http') ? '_blank' : undefined}
-                rel={c.href.startsWith('http') ? 'noreferrer noopener' : undefined}
+                target="_blank"
+                rel="noreferrer noopener"
                 className="card card-hover flex items-start gap-4 p-5"
               >
                 <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded border border-line text-accent">

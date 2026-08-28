@@ -7,6 +7,7 @@ import Providers from '@/components/layout/Providers';
 import Nav from '@/components/layout/Nav';
 import Footer from '@/components/layout/Footer';
 import TerminalDock from '@/components/terminal/TerminalDock';
+import Insights from '@/components/layout/Insights';
 import { seo, siteMeta } from '@/lib/content/site';
 
 import '../styles/globals.css';
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
           <TerminalDock />
+          <Insights />
         </Providers>
         {/* these scripts only exist on Vercel, so mounting them locally just
             produces 404s in the console */}

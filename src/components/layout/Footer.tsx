@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { Github, Linkedin, Mail, FileText } from 'lucide-react';
 
 import { siteMeta } from '@/lib/content/site';
+import FullName from '@/components/ui/FullName';
+import EmailLink from '@/components/ui/EmailLink';
 import { navigation } from '@/lib/content/personal';
 
 export default function Footer() {
@@ -11,7 +13,7 @@ export default function Footer() {
     <footer className="mt-24 border-t border-line bg-sunken">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-display text-lg font-semibold">{siteMeta.name}</p>
+          <FullName className="block font-display text-lg font-semibold" />
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
             Medical image analysis, implicit neural representations, and deformable registration.
             Currently finishing an M.S. at the University of Central Florida and applying for PhD
@@ -82,14 +84,10 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a className="transition-colors hover:text-accent" href={`mailto:${siteMeta.email}`}>
-                {siteMeta.email}
-              </a>
+              <EmailLink address={siteMeta.email} showActions={false} />
             </li>
             <li>
-              <a className="transition-colors hover:text-accent" href={`mailto:${siteMeta.academicEmail}`}>
-                {siteMeta.academicEmail}
-              </a>
+              <EmailLink address={siteMeta.academicEmail} showActions={false} />
             </li>
           </ul>
         </div>
@@ -101,8 +99,8 @@ export default function Footer() {
             {year} {siteMeta.name}. Built with Next.js and Tailwind.
           </p>
           <p className="font-mono">
-            Every number on this site comes from a real run. Where a result went against the
-            hypothesis, it says so.
+            Every number on this site comes from a real run, and is stated the way the manuscript
+            states it.
           </p>
         </div>
       </div>
