@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Sparkles, Gamepad2, Telescope } from 'lucide-react';
 
 import { Section, Reveal, Tag, Prose } from '@/components/ui/Primitives';
+import AstroGallery from '@/components/ui/AstroGallery';
 import { about, education, skillGroups, experience } from '@/lib/content/site';
 import { originStory, phdMotivation, astro, gaming } from '@/lib/content/personal';
 
@@ -96,7 +97,11 @@ export default function AboutPage() {
       <div className="relative overflow-hidden border-y border-line bg-sunken">
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-25" />
         <Section eyebrow={astro.eyebrow} title={astro.title} lead={astro.lead} className="relative">
-          <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <Reveal>
+            <AstroGallery />
+          </Reveal>
+
+          <div className="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <Reveal>
               <Prose blocks={astro.paragraphs} className="max-w-prose" />
             </Reveal>
@@ -117,9 +122,6 @@ export default function AboutPage() {
                   <Tag>Calibration frames</Tag>
                   <Tag>Post processing</Tag>
                 </div>
-                <p className="mt-5 font-mono text-[11px] leading-relaxed text-faint">
-                  {astro.note}
-                </p>
               </div>
             </Reveal>
           </div>

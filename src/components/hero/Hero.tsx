@@ -29,15 +29,23 @@ export default function Hero() {
     <section className="relative overflow-hidden border-b border-line">
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-[0.35]" />
 
-      {/* the field sits behind the copy, bleeding off the right edge */}
+      {/* The field sits behind the copy and bleeds off the right edge. It is
+          masked so it dissolves before it reaches the text column: the render
+          is atmosphere, and the words have to stay first. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] lg:block"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] opacity-70 lg:block"
+        style={{
+          maskImage:
+            'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 22%, rgba(0,0,0,0.9) 55%, black 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 22%, rgba(0,0,0,0.9) 55%, black 100%)',
+        }}
       >
         {showField && <DeformationField dark={resolvedTheme === 'dark'} />}
       </div>
 
-      <div className="container-page relative py-20 md:py-28 lg:py-36">
+      <div className="container-page relative z-10 py-20 md:py-28 lg:py-36">
         <div className="max-w-2xl">
           <p className="eyebrow animate-fade-up">{hero.eyebrow}</p>
 

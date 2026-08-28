@@ -44,7 +44,15 @@ export const projectDetails: ProjectDetailType[] = [
       { label: 'Whole tumour Dice', value: '~0.89', highlight: true },
       { label: 'HD95', value: '10 mm' },
     ],
-    links: [{ label: 'BraTS 2021', url: 'https://www.synapse.org/brats', kind: 'dataset' }],
+    links: [
+      { label: 'Code', url: 'https://github.com/anirudhnbharadwaj/BraTS-2021', kind: 'repo' },
+      {
+        label: '3D U-Net implementation',
+        url: 'https://github.com/anirudhnbharadwaj/3D-U-Net-for-Brain-Tumor-Segmentation',
+        kind: 'repo',
+      },
+      { label: 'BraTS 2021', url: 'https://www.synapse.org/brats', kind: 'dataset' },
+    ],
   },
   {
     id: 'puma',

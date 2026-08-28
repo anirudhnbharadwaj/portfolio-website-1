@@ -14,7 +14,7 @@ import * as THREE from 'three';
  * doing work.
  */
 
-const N = 22; // lattice resolution per axis on the visible shell
+const N = 30; // lattice resolution per axis on the visible shell
 const SPAN = 2.6;
 
 function smoothField(x: number, y: number, z: number, t: number) {
@@ -103,10 +103,10 @@ function FieldPoints({ accent, warm }: { accent: THREE.Color; warm: THREE.Color 
   return (
     <points ref={ref} geometry={geom}>
       <pointsMaterial
-        size={0.032}
+        size={0.021}
         vertexColors
         transparent
-        opacity={0.92}
+        opacity={0.85}
         sizeAttenuation
         depthWrite={false}
         blending={THREE.AdditiveBlending}
