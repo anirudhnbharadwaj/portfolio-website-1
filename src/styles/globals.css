@@ -290,38 +290,56 @@
 
 /* The cursor light.
 
-   The stops matter more than the colour. A radial gradient that ends on a hard
-   boundary between two nearly equal alphas bands into visible rings on an 8 bit
-   display, which is what made the previous version look like a target. Running
-   it out through several progressively fainter stops to fully transparent gives
-   a falloff with nothing for the eye to catch on. It sits above the background
-   and below every piece of content, so it lights the page without touching
-   contrast on any text. */
+   Not a gradient. A multi stop radial ramp bands into visible rings because the
+   slope of the ramp changes at every stop and the eye reads that discontinuity
+   as an edge, and because 8 bit alpha cannot hold a long smooth ramp without
+   contouring. More stops makes finer rings, not fewer.
+
+   Instead: a solid disc put through a large blur. That is a real Gaussian
+   convolution, it contains no stops to band, and it is close to what a diffuse
+   source actually does to light. The disc is a fixed size, so the compositor
+   blurs it once and afterwards only translates it, which is why following the
+   pointer costs a transform and not a repaint.
+
+   The noise layer on top dithers whatever quantisation is left. Scattering the
+   steps stochastically is what stops the eye from finding a contour in them. */
 .torch {
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-  transition: opacity 400ms ease-out;
-  background: radial-gradient(
-    circle 380px at var(--tx, -1000px) var(--ty, -1000px),
-    rgb(var(--accent) / 0.1) 0%,
-    rgb(var(--accent) / 0.06) 26%,
-    rgb(var(--accent) / 0.03) 46%,
-    rgb(var(--accent) / 0.012) 66%,
-    transparent 82%
-  );
+  /* isolate the blend so the noise works against the light, not the page */
+  isolation: isolate;
 }
 
-.dark .torch {
-  background: radial-gradient(
-    circle 420px at var(--tx, -1000px) var(--ty, -1000px),
-    rgb(var(--accent) / 0.12) 0%,
-    rgb(var(--accent) / 0.07) 26%,
-    rgb(var(--accent) / 0.035) 46%,
-    rgb(var(--accent) / 0.014) 66%,
-    transparent 82%
-  );
+.torch-core {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 620px;
+  height: 620px;
+  margin: -310px 0 0 -310px;
+  border-radius: 50%;
+  background: rgb(var(--accent) / 0.1);
+  filter: blur(110px);
+  transition: opacity 500ms ease-out;
+  will-change: transform;
+}
+
+.dark .torch-core {
+  background: rgb(var(--accent) / 0.14);
+}
+
+/* the dither, sized so one tile is small enough to read as grain */
+.torch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.028;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  background-size: 140px 140px;
 }
 
 /* Text selection, carried over from the previous site, which used slate-700.

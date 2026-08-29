@@ -5,21 +5,31 @@ import { useEffect, useRef, useState } from 'react';
 /**
  * A soft light that follows the cursor.
  *
- * Two things keep it from looking like the banded version it replaces. The
- * gradient runs to `transparent` through several low opacity stops rather than
- * stopping abruptly, which is what produces visible rings: a hard edge between
- * two nearly equal alphas bands badly on 8 bit displays. And the position is
- * written to CSS custom properties inside a requestAnimationFrame rather than
- * through React state, so a pointer move never triggers a render.
+ * The earlier version painted a multi stop radial gradient and it ringed. Stops
+ * are the problem: at every stop the *slope* of the ramp changes, and the eye
+ * picks up that discontinuity as a band even though the colour values are
+ * continuous. Adding more stops moves the rings closer together, it does not
+ * remove them, and 8 bit alpha quantisation puts its own contours on top.
  *
- * It is off for coarse pointers, where there is no cursor to follow, and off
- * when the reader has asked for reduced motion.
+ * So this does not approximate light with stops. It blurs a solid disc, which
+ * is a real Gaussian convolution and has no stops in it at all, which is also
+ * roughly what a diffuse source physically does. The disc is a fixed size
+ * element blurred once by the compositor and then only translated, so following
+ * the pointer costs a transform rather than a repaint.
+ *
+ * A faint noise layer sits on top to dither what is left. Any smooth ramp on an
+ * 8 bit display eventually steps; scattering those steps stochastically is what
+ * makes the transition read as continuous.
+ *
+ * Off for coarse pointers, where there is no cursor to follow, and off when the
+ * reader has asked for reduced motion.
  */
 export default function Torch() {
-  const ref = useRef<HTMLDivElement>(null);
-  const target = useRef({ x: -1000, y: -1000 });
-  const at = useRef({ x: -1000, y: -1000 });
+  const core = useRef<HTMLDivElement>(null);
+  const target = useRef({ x: -9999, y: -9999 });
+  const at = useRef({ x: -9999, y: -9999 });
   const frame = useRef(0);
+  const seen = useRef(false);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -31,32 +41,41 @@ export default function Torch() {
   useEffect(() => {
     if (!enabled) return;
 
+    const tick = () => {
+      frame.current = 0;
+      // a little lag behind the cursor reads as light rather than as a sticker
+      at.current.x += (target.current.x - at.current.x) * 0.16;
+      at.current.y += (target.current.y - at.current.y) * 0.16;
+
+      const el = core.current;
+      if (el) {
+        el.style.transform = `translate3d(${at.current.x.toFixed(1)}px, ${at.current.y.toFixed(1)}px, 0)`;
+        if (seen.current) el.style.opacity = '1';
+      }
+
+      if (
+        Math.abs(target.current.x - at.current.x) > 0.4 ||
+        Math.abs(target.current.y - at.current.y) > 0.4
+      ) {
+        frame.current = requestAnimationFrame(tick);
+      }
+    };
+
     const onMove = (e: PointerEvent) => {
+      // first sighting: put the light under the cursor rather than sliding it
+      // in from the corner
+      if (!seen.current) {
+        seen.current = true;
+        at.current.x = e.clientX;
+        at.current.y = e.clientY;
+      }
       target.current.x = e.clientX;
       target.current.y = e.clientY;
       if (!frame.current) frame.current = requestAnimationFrame(tick);
     };
 
-    const tick = () => {
-      frame.current = 0;
-      // a little lag behind the cursor reads as light rather than as a sticker
-      at.current.x += (target.current.x - at.current.x) * 0.18;
-      at.current.y += (target.current.y - at.current.y) * 0.18;
-
-      const el = ref.current;
-      if (el) {
-        el.style.setProperty('--tx', `${at.current.x.toFixed(1)}px`);
-        el.style.setProperty('--ty', `${at.current.y.toFixed(1)}px`);
-        el.style.opacity = '1';
-      }
-
-      const dx = Math.abs(target.current.x - at.current.x);
-      const dy = Math.abs(target.current.y - at.current.y);
-      if (dx > 0.5 || dy > 0.5) frame.current = requestAnimationFrame(tick);
-    };
-
     const onLeave = () => {
-      if (ref.current) ref.current.style.opacity = '0';
+      if (core.current) core.current.style.opacity = '0';
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -70,5 +89,9 @@ export default function Torch() {
 
   if (!enabled) return null;
 
-  return <div ref={ref} aria-hidden className="torch" style={{ opacity: 0 }} />;
+  return (
+    <div aria-hidden className="torch">
+      <div ref={core} className="torch-core" style={{ opacity: 0 }} />
+    </div>
+  );
 }
