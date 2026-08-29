@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Gamepad2, Telescope, Check } from 'lucide-react';
+import { Gamepad2, Telescope, Check, Clapperboard, Mountain } from 'lucide-react';
 
 import { Section, Reveal, RevealGroup, Tag, Prose } from '@/components/ui/Primitives';
 import AstroGallery from '@/components/ui/AstroGallery';
 import { education, skillGroups, experience } from '@/lib/content/site';
-import { originStory, phdMotivation, astro, gaming } from '@/lib/content/personal';
+import { originStory, phdMotivation, astro, gaming, anime, travel } from '@/lib/content/personal';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -230,20 +230,35 @@ export default function AboutPage() {
         </Section>
       </div>
 
-      {/* ----------------------------------------------------------- gaming */}
-      <Section id="gaming" eyebrow={gaming.eyebrow} title={gaming.title}>
-        <Reveal variant="scale">
-          <div className="card flex max-w-3xl items-start gap-4 p-6">
-            <Gamepad2 className="mt-1 h-5 w-5 shrink-0 text-accent" />
-            <div className="space-y-3">
-              {gaming.body.map((b) => (
-                <p key={b.slice(0, 20)} className="prose-body">
-                  {b}
-                </p>
-              ))}
+      {/* ------------------------------------------------------ off the clock
+          Three things rather than one, side by side rather than stacked, so
+          this reads as a person with a life instead of a single apologetic
+          paragraph about video games. */}
+      <Section
+        id="gaming"
+        eyebrow="Also true"
+        title="Away from the desk"
+        lead="Where the thinking happens when nothing is being graded."
+      >
+        <RevealGroup className="grid gap-5 lg:grid-cols-3" variant="up" stagger={0.06}>
+          {[
+            { icon: Gamepad2, ...gaming },
+            { icon: Clapperboard, ...anime },
+            { icon: Mountain, ...travel },
+          ].map(({ icon: Icon, title, body }) => (
+            <div key={title} className="card card-hover flex h-full flex-col p-6">
+              <Icon className="h-5 w-5 shrink-0 text-accent" />
+              <h3 className="mt-4 font-display text-lg font-semibold leading-snug">{title}</h3>
+              <div className="mt-3 space-y-3">
+                {body.map((b) => (
+                  <p key={b.slice(0, 24)} className="text-sm leading-relaxed text-muted">
+                    {b}
+                  </p>
+                ))}
+              </div>
             </div>
-          </div>
-        </Reveal>
+          ))}
+        </RevealGroup>
       </Section>
     </>
   );

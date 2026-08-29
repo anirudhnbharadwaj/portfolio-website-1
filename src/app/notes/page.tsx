@@ -1,59 +1,47 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 
-import { Section, Reveal, Tag, Prose } from '@/components/ui/Primitives';
+import { Section, RevealGroup, Tag } from '@/components/ui/Primitives';
 import { notes } from '@/lib/content/notes';
 
 export const metadata: Metadata = {
-  title: 'Notes',
+  title: 'Writing',
   description:
     'Short written pieces on how the work actually gets done: testing your own claim, measuring what everyone else asserts, and reading a result honestly.',
 };
 
+/**
+ * An index, not a stack.
+ *
+ * Every piece used to be printed in full on this page, one after another, so
+ * arriving meant a very long scroll past six essays to find the one you wanted.
+ * Each now has its own page and this lists them, which makes reading a choice
+ * rather than the default.
+ */
 export default function NotesPage() {
   return (
-    <>
-      <Section
-        eyebrow="Notes"
-        title="Writing"
-        lead="Mostly about how the work actually gets done, and about the habits that make a result worth trusting."
-        className="pb-2"
-      >
-        <nav aria-label="All notes" className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {notes.map((n) => (
-            <a
-              key={n.id}
-              href={`#${n.id}`}
-              className="card card-hover p-4"
-            >
+    <Section
+      eyebrow="Notes"
+      title="Writing"
+      lead="Mostly about how the work actually gets done, and about the habits that make a result worth trusting."
+    >
+      <RevealGroup className="grid gap-5 md:grid-cols-2" variant="up" stagger={0.05}>
+        {notes.map((n) => {
+          const external = Boolean(n.externalUrl);
+          const inner = (
+            <>
               <div className="flex items-center gap-3 font-mono text-[11px] text-faint">
                 <span>{n.date}</span>
-                <span>{n.readingTime}</span>
-              </div>
-              <p className="mt-2 font-display text-[15px] font-semibold leading-snug">{n.title}</p>
-            </a>
-          ))}
-        </nav>
-      </Section>
-
-      {notes.map((n, idx) => (
-        <article
-          key={n.id}
-          id={n.id}
-          className={idx % 2 === 1 ? 'border-y border-line bg-sunken' : ''}
-        >
-          <div className="container-page scroll-mt-24 py-14 md:py-20">
-            <Reveal className="mx-auto max-w-prose">
-              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-faint">
-                <span>{n.date}</span>
+                <span aria-hidden>·</span>
                 <span>{n.readingTime}</span>
               </div>
 
-              <h2 className="mt-3 font-display text-3xl font-semibold leading-tight md:text-4xl">
+              <h2 className="mt-2.5 font-display text-xl font-semibold leading-snug transition-colors group-hover/note:text-accent">
                 {n.title}
               </h2>
-              <p className="mt-4 font-display text-lg italic leading-relaxed text-accent">
-                {n.hook}
-              </p>
+
+              <p className="prose-body mt-2.5 text-[15px]">{n.hook}</p>
 
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {n.tags.map((t) => (
@@ -61,13 +49,37 @@ export default function NotesPage() {
                 ))}
               </div>
 
-              <div className="mt-8 border-t border-line pt-8">
-                <Prose blocks={n.body} />
-              </div>
-            </Reveal>
-          </div>
-        </article>
-      ))}
-    </>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+                {external ? (n.externalLabel ?? 'Read it') : 'Read it'}
+                {external ? (
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                ) : (
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/note:translate-x-0.5" />
+                )}
+              </span>
+            </>
+          );
+
+          const cls =
+            'card card-hover group/note flex h-full flex-col p-6 md:p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60';
+
+          return external ? (
+            <a
+              key={n.id}
+              href={n.externalUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={cls}
+            >
+              {inner}
+            </a>
+          ) : (
+            <Link key={n.id} href={`/notes/${n.id}`} className={cls}>
+              {inner}
+            </Link>
+          );
+        })}
+      </RevealGroup>
+    </Section>
   );
 }

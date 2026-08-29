@@ -8,6 +8,22 @@ import { NoteType } from '@/lib/types/research';
 
 export const notes: NoteType[] = [
   {
+    id: 'threads-of-the-infinite',
+    title: 'Threads of the infinite',
+    hook:
+      'An essay I wrote away from the lab, about the questions that do not resolve. Hosted on Medium.',
+    date: 'May 2025',
+    readingTime: '10 min',
+    tags: ['Essay', 'Elsewhere'],
+    externalUrl:
+      'https://medium.com/@anirudhbharadwaj13/threads-of-the-infinite-a-seekers-web-from-avidya-to-vidya-48d2843cf247',
+    externalLabel: 'Read on Medium',
+    body: [
+      'This one is not about imaging and does not belong to my research. I wrote it over a long stretch of late nights, trying to hold two ways of explaining the world next to each other without forcing either to give way, and to be honest about where my own reasoning ran out.',
+      'It is an experiment rather than a finished argument, and parts of it are almost certainly wrong. I have left it that way on purpose. It is the closest record I have of how I think when nothing is being graded, and the habit it comes from is the same one that makes me want to know which part of a result is doing the work.',
+    ],
+  },
+  {
     id: 'grid-to-function',
     title: 'From a grid of numbers to a function',
     hook:
@@ -123,6 +139,10 @@ export const notes: NoteType[] = [
       '## What I do differently now',
       'I design the attribution experiment at the same time as the method, not after. If I cannot describe the control that would isolate my contribution, I do not yet understand what my contribution is.',
       'I also run removal studies on my own components rather than only on the baselines. A component that does nothing is not neutral. It is cost, complexity, and one more thing a reader has to take on trust.',
+      '## The baseline I did not run, and why',
+      'The comparison covers ten methods. A reader who knows this area will notice that NePhi is not among them, and the reason is worth stating rather than leaving as an omission for someone to find.',
+      'NePhi is a neural deformation field with a deliberately similar motivation to mine, so it is the single most informative comparison available and I would rather have it than not. The obstacle is practical. The authors publish code but no trained weights for brain MRI, and the released work is developed and evaluated on lung CT. Putting it in the table honestly would mean training it from scratch on IXI, then tuning it with the same budget and the same protocol every other method here received, because a baseline given less care than the proposed method is not evidence of anything.',
+      'That is a real piece of work rather than an afternoon, and doing it badly would be worse than not doing it. So it sits in the queue as a stated gap with a plan attached, not as a silence. Until it is run, the fair reading of my comparison is that it covers the published lattice based methods with public brain weights, which is a narrower claim than beating everything in the literature.',
     ],
   },
   {

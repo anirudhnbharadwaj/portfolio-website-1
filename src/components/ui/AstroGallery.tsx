@@ -106,7 +106,12 @@ export default function AstroGallery() {
               playing ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            {loaded && <source src="/media/milkyway.webm" type="video/webm" />}
+            {loaded && (
+              <>
+                <source src="/media/milkyway-hq.webm" type="video/webm" />
+                <source src="/media/milkyway-hq.mp4" type="video/mp4" />
+              </>
+            )}
           </video>
 
           <button

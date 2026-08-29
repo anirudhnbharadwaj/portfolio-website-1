@@ -91,4 +91,7 @@ export type NoteType = {
   tags: string[];
   /** paragraphs; a leading '> ' marks a pull quote, a leading '## ' marks a heading */
   body: string[];
+  /** set when the piece lives somewhere else and the card should link out */
+  externalUrl?: string;
+  externalLabel?: string;
 };

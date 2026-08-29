@@ -273,7 +273,7 @@ export default function HomePage() {
         <div className="grid gap-5 md:grid-cols-3">
           {notes.slice(0, 3).map((n, i) => (
             <Reveal key={n.id} delay={i * 0.07}>
-              <Link href={`/notes#${n.id}`} className="card card-hover flex h-full flex-col p-6">
+              <Link href={n.externalUrl ?? `/notes/${n.id}`} className="card card-hover flex h-full flex-col p-6">
                 <div className="flex items-center gap-3 font-mono text-[11px] text-faint">
                   <span>{n.date}</span>
                   <span>{n.readingTime}</span>
