@@ -287,6 +287,43 @@
 /* respect the reader who does not want motion */
 
 
+
+/* The cursor light.
+
+   The stops matter more than the colour. A radial gradient that ends on a hard
+   boundary between two nearly equal alphas bands into visible rings on an 8 bit
+   display, which is what made the previous version look like a target. Running
+   it out through several progressively fainter stops to fully transparent gives
+   a falloff with nothing for the eye to catch on. It sits above the background
+   and below every piece of content, so it lights the page without touching
+   contrast on any text. */
+.torch {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease-out;
+  background: radial-gradient(
+    circle 380px at var(--tx, -1000px) var(--ty, -1000px),
+    rgb(var(--accent) / 0.1) 0%,
+    rgb(var(--accent) / 0.06) 26%,
+    rgb(var(--accent) / 0.03) 46%,
+    rgb(var(--accent) / 0.012) 66%,
+    transparent 82%
+  );
+}
+
+.dark .torch {
+  background: radial-gradient(
+    circle 420px at var(--tx, -1000px) var(--ty, -1000px),
+    rgb(var(--accent) / 0.12) 0%,
+    rgb(var(--accent) / 0.07) 26%,
+    rgb(var(--accent) / 0.035) 46%,
+    rgb(var(--accent) / 0.014) 66%,
+    transparent 82%
+  );
+}
+
 /* Text selection, carried over from the previous site, which used slate-700.
    The foreground is set per theme rather than left to the browser: the old site
    put black on slate-700 and it was hard to read. */

@@ -25,6 +25,27 @@ export default function HomePage() {
       <Hero />
 
       {/* ---------------------------------------------- the problem, first */}
+      {/* ---------------------------------------------------------- toolbelt
+          Directly under the landing section rather than three quarters of the
+          way down the page. It is the fastest answer to what this person
+          actually works with, and it belongs before the argument, not after. */}
+      <div className="border-y border-line bg-sunken py-14">
+        <div className="container-page">
+          <Reveal>
+            <p className="eyebrow mb-5">What I work with</p>
+          </Reveal>
+        </div>
+        <div className="space-y-3">
+          <Marquee items={toolbelt.slice(0, Math.ceil(toolbelt.length / 2))} speed={62} />
+          <Marquee items={toolbelt.slice(Math.ceil(toolbelt.length / 2))} speed={70} reverse />
+        </div>
+        <div className="container-page mt-6">
+          <Reveal>
+            <ArrowLink href="/about#skills">The full toolkit</ArrowLink>
+          </Reveal>
+        </div>
+      </div>
+
       <Section id="overview" eyebrow="The question" title={about.title}>
         <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr]">
           <Reveal>
@@ -244,24 +265,6 @@ export default function HomePage() {
           <ArrowLink href="/projects">All {projectDetails.length} projects</ArrowLink>
         </Reveal>
       </Section>
-
-      {/* ------------------------------------------------------------ toolbelt */}
-      <div className="border-y border-line bg-sunken py-14">
-        <div className="container-page">
-          <Reveal>
-            <p className="eyebrow mb-5">What I work with</p>
-          </Reveal>
-        </div>
-        <div className="space-y-3">
-          <Marquee items={toolbelt.slice(0, Math.ceil(toolbelt.length / 2))} speed={62} />
-          <Marquee items={toolbelt.slice(Math.ceil(toolbelt.length / 2))} speed={70} reverse />
-        </div>
-        <div className="container-page mt-6">
-          <Reveal>
-            <ArrowLink href="/about#skills">The full toolkit</ArrowLink>
-          </Reveal>
-        </div>
-      </div>
 
       {/* ------------------------------------------------------------ writing */}
       <Section

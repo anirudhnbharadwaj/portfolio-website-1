@@ -178,13 +178,26 @@ function Scene({ dark }: { dark: boolean }) {
     [cool, warm, dark]
   );
 
-  useFrame((state) => {
+  // The pointer sets a target the field eases toward, rather than driving the
+  // rotation directly. Reading `pointer` straight into rotation each frame made
+  // the field snap rigidly to the cursor while its own drift kept pulling the
+  // other way, so it read as half attached to the mouse and half not. Smoothing
+  // is exponential on the frame delta, which keeps the feel identical whether
+  // the display runs at 60 or 120 Hz.
+  const follow = useRef({ x: 0, y: 0 });
+
+  useFrame((state, dt) => {
     const t = state.clock.elapsedTime;
     lineMat.uniforms.uTime.value = t;
     nodeMat.uniforms.uTime.value = t;
+
+    const k = 1 - Math.exp(-2.6 * Math.min(dt, 0.1));
+    follow.current.x += (pointer.x - follow.current.x) * k;
+    follow.current.y += (pointer.y - follow.current.y) * k;
+
     if (group.current) {
-      group.current.rotation.y = t * 0.13 + pointer.x * 0.38;
-      group.current.rotation.x = -0.30 + Math.sin(t * 0.19) * 0.09 + pointer.y * 0.16;
+      group.current.rotation.y = t * 0.13 + follow.current.x * 0.55;
+      group.current.rotation.x = -0.3 + Math.sin(t * 0.19) * 0.09 + follow.current.y * 0.26;
     }
   });
 
