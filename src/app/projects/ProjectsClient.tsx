@@ -1,13 +1,14 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
-import { Reveal, Tag, ArrowLink, Metric } from '@/components/ui/Primitives';
-import Carousel from '@/components/ui/Carousel';
-import FigureCard from '@/components/ui/FigureCard';
+import { Reveal, Tag } from '@/components/ui/Primitives';
 import { projectDetails } from '@/lib/content/project-details';
+import { sizeOf } from '@/lib/content/image-sizes';
 import { cn } from '@/lib/utils/cn';
 
 const FAMILIES = [
@@ -18,6 +19,14 @@ const FAMILIES = [
 
 type Family = (typeof FAMILIES)[number]['id'];
 
+/**
+ * An index of the projects rather than all eleven of them printed in full.
+ *
+ * Each card carries the cover, the one line and the single number worth
+ * leading with, and the rest lives on the project's own page. The page used to
+ * run to about 3,400 words of body copy before a reader could reach the last
+ * card, which made finding a specific project an act of endurance.
+ */
 export default function ProjectsClient() {
   const [family, setFamily] = useState<Family>('all');
   const reduce = useReducedMotion();
@@ -35,7 +44,7 @@ export default function ProjectsClient() {
 
   return (
     <>
-      <Reveal className="mb-10 flex flex-wrap gap-2">
+      <Reveal className="mb-8 flex flex-wrap gap-2">
         {FAMILIES.map((f) => (
           <button
             key={f.id}
@@ -43,115 +52,93 @@ export default function ProjectsClient() {
             onClick={() => setFamily(f.id)}
             aria-pressed={family === f.id}
             className={cn(
-              'rounded-full border px-4 py-1.5 text-sm transition-colors',
+              'rounded-full border px-3.5 py-1.5 text-[13px] transition-colors',
               family === f.id
-                ? 'border-accent bg-accent-soft text-accent'
+                ? 'border-accent/60 bg-accent-soft text-accent'
                 : 'border-line text-muted hover:border-accent/40 hover:text-ink'
             )}
           >
             {f.label}
-            <span className="ml-2 font-mono text-[11px] text-faint">{counts[f.id] ?? 0}</span>
+            <span className="ml-1.5 font-mono text-[10px] text-faint">{counts[f.id] ?? 0}</span>
           </button>
         ))}
       </Reveal>
 
-      <div className="space-y-8">
+      <div className="grid gap-6 lg:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
-          {shown.map((p, i) => (
-            <motion.article
-              key={p.id}
-              id={p.id}
-              layout={!reduce}
-              initial={reduce ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.2), ease: [0.2, 0.7, 0.3, 1] }}
-              className="card scroll-mt-24 overflow-hidden"
-            >
-              {p.cover && (
-                <div className="border-b border-line bg-white">
-                  <Image
-                    src={p.cover}
-                    alt={`${p.name} output`}
-                    width={1500}
-                    height={800}
-                    sizes="(max-width: 1024px) 94vw, 1100px"
-                    className="mx-auto h-auto max-h-[340px] w-auto max-w-full object-contain p-3"
-                  />
-                </div>
-              )}
+          {shown.map((p, i) => {
+            const lead = p.metrics?.find((m) => m.highlight) ?? p.metrics?.[0];
+            const cover = p.cover ? sizeOf(p.cover) : null;
 
-              <div className="p-6 md:p-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <div>
-                    <span className="font-mono text-[11px] text-accent">{p.context}</span>
-                    <h2 className="mt-1.5 font-display text-2xl font-semibold leading-snug">
+            return (
+              <motion.article
+                key={p.id}
+                layout={!reduce}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? undefined : { opacity: 0, y: -8 }}
+                transition={{
+                  duration: 0.36,
+                  delay: Math.min(i * 0.03, 0.18),
+                  ease: [0.2, 0.7, 0.3, 1],
+                }}
+              >
+                <Link
+                  href={`/projects/${p.id}`}
+                  className="card card-hover group/proj flex h-full flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+                >
+                  {p.cover && cover && (
+                    <div className="flex items-center justify-center border-b border-line bg-white p-3">
+                      <Image
+                        src={p.cover}
+                        alt={`${p.name} output`}
+                        width={cover.width}
+                        height={cover.height}
+                        sizes="(max-width: 1024px) 94vw, 540px"
+                        className="max-h-[220px] w-auto max-w-full object-contain"
+                      />
+                    </div>
+                  )}
+
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex flex-wrap items-baseline justify-between gap-3">
+                      <span className="font-mono text-[11px] text-accent">{p.context}</span>
+                      <span className="font-mono text-[11px] text-faint">{p.year}</span>
+                    </div>
+
+                    <h2 className="mt-2 font-display text-xl font-semibold leading-snug transition-colors group-hover/proj:text-accent">
                       {p.name}
                     </h2>
-                  </div>
-                  <span className="font-mono text-[11px] text-faint">{p.year}</span>
-                </div>
 
-                <p className="prose-body mt-3 max-w-prose">{p.blurb}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">{p.blurb}</p>
 
-                {p.metrics && p.metrics.length > 0 && (
-                  <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {p.metrics.map((m) => (
-                      <Metric key={m.label} metric={m} />
-                    ))}
-                  </div>
-                )}
+                    {lead && (
+                      <p className="mt-4 font-mono text-sm text-ink">
+                        <span className="text-accent">{lead.value}</span>{' '}
+                        <span className="text-faint">{lead.label.toLowerCase()}</span>
+                      </p>
+                    )}
 
-                <div className="mt-7 grid gap-6 md:grid-cols-3">
-                  <div>
-                    <p className="eyebrow">The question</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{p.problem}</p>
-                  </div>
-                  <div>
-                    <p className="eyebrow">Approach</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{p.approach}</p>
-                  </div>
-                  <div>
-                    <p className="eyebrow">Outcome</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{p.outcome}</p>
-                  </div>
-                </div>
-
-                <p className="mt-6 max-w-prose border-l-2 border-accent/60 bg-accent-soft/25 py-3 pl-4 pr-3 text-sm leading-relaxed text-ink">
-                  <span className="font-semibold">What it taught me. </span>
-                  {p.learning}
-                </p>
-
-                {p.gallery && p.gallery.length > 0 && (
-                  <div className="mt-8">
-                    <Carousel
-                      ariaLabel={`Output from ${p.name}`}
-                      itemClassName="w-[80vw] sm:w-[380px]"
-                    >
-                      {p.gallery.map((f) => (
-                        <FigureCard key={f.src} figure={f} />
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {p.tags.slice(0, 4).map((t) => (
+                        <Tag key={t}>{t}</Tag>
                       ))}
-                    </Carousel>
-                  </div>
-                )}
+                      {p.tags.length > 4 && (
+                        <span className="self-center font-mono text-[10px] text-faint">
+                          +{p.tags.length - 4}
+                        </span>
+                      )}
+                    </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
-                  <div className="flex flex-wrap gap-1.5">
-                    {p.tags.map((t) => (
-                      <Tag key={t}>{t}</Tag>
-                    ))}
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+                      Read the full account
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/proj:translate-x-0.5" />
+                    </span>
                   </div>
-                  <div className="flex flex-wrap gap-5">
-                    {p.links.map((l) => (
-                      <ArrowLink key={l.url} href={l.url} external={l.url.startsWith('http')}>
-                        {l.label}
-                      </ArrowLink>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+                </Link>
+              </motion.article>
+            );
+          })}
         </AnimatePresence>
       </div>
     </>

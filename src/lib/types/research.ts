@@ -55,6 +55,14 @@ export type ResearchType = {
   honesty?: string[];
   learnings: string[];
   figures: FigureType[];
+  /** figure src shown beside the approach, if one belongs there */
+  approachFigure?: string;
+  /**
+   * Evidence for each finding, aligned to `findings` by index. A null means the
+   * claim stands on the numbers in the sentence and needs no picture. Figures
+   * named here are not repeated in the closing grid.
+   */
+  findingFigures?: (string | null)[];
   links: LinkType[];
   /** shown as a pill on the card */
   role?: string;

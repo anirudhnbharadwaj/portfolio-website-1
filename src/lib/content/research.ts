@@ -50,6 +50,17 @@ export const research: ResearchType[] = [
       'Scaling and squaring, with ten squarings, turns the velocity into the deformation through its exponential map. Because the field is a function rather than an array, its Jacobian is available analytically through automatic differentiation at any continuous coordinate, not merely at grid nodes.',
       'Training is fully unsupervised. Similarity comes from MIND-SSC, multi window local normalised cross correlation, and an edge based normalised gradient field. Above them sits a confidence weighted correspondence objective: a softmax matching distribution over the MIND cost volume with a Charbonnier penalty and a learned precision that discounts coordinates where the image evidence is ambiguous. Regularisation is a log barrier on the Jacobian determinant, which is the term actually preventing folds, plus diffusion, bending and masked kinetic energy. Segmentation labels are used only to score the result; the training Dice weight is exactly zero.',
     ],
+    approachFigure: '/images/figures/architecture.webp',
+    // each finding paired with the figure that actually evidences it
+    findingFigures: [
+      '/images/figures/perstructure-dice.webp',
+      '/images/figures/dice-violin.webp',
+      '/images/figures/rank-cd.webp',
+      '/images/figures/teaser-pareto.webp',
+      '/images/figures/jacobian-hist.webp',
+      '/images/figures/ood-pareto.webp',
+      '/images/figures/continuity-proof.webp',
+    ],
     findings: [
       'On IXI atlas to subject registration it attains the highest mean Dice of all ten evaluated methods at 0.7726, with a 95 percent confidence interval of 0.769 to 0.776, and it is best on every anatomy group: subcortical 0.794, cortical 0.710, ventricular 0.814. It also leads on boundary distance at 1.653 mm.',
       'The margin is consistent case by case rather than an average effect. Two sided paired Wilcoxon tests place it above every baseline, including the strongest near fold free one, TransMorph-bspl at 0.7534 with p = 1.5e-8, and the flagship TransMorph at 0.7419 with p = 5.9e-13. All nine comparisons hold at p below 3e-8 after Holm correction.',
@@ -121,6 +132,15 @@ export const research: ResearchType[] = [
       'VISTA decomposes videos into interpretable entities, the actions associated with them, and the relational dynamics between them. That decomposition is what makes multi axis diagnostics possible: relational, spatial and temporal understanding can be assessed separately and then reassembled.',
       'Multiple existing datasets are integrated into a single interaction aware taxonomy, giving roughly 12,000 curated video and query pairs across a wide range of scenes and complexities.',
       'I contributed to benchmark construction and built evaluation infrastructure: running models end to end, normalising free form generative output into something comparable, and scoring it automatically. Anyone who has tried to compare open ended text across model families knows this is most of the actual work.',
+    ],
+    approachFigure: '/images/projects/vista-taxonomy.webp',
+    findingFigures: [
+      '/images/projects/vista-teaser.webp',
+      null,
+      '/images/projects/vista-distribution.webp',
+      null,
+      null,
+      '/images/projects/vista-qualitative.webp',
     ],
     findings: [
       'Across 11 state of the art models, breaking aggregate performance down along the taxonomy revealed pronounced spatio-temporal biases that traditional metrics obscure completely. Models that looked comparable in aggregate turned out to behave very differently once the axes were separated.',

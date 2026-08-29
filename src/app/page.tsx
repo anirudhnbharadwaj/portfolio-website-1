@@ -245,7 +245,7 @@ export default function HomePage() {
                       ))}
                     </div>
                     <div className="mt-auto flex flex-wrap gap-4 pt-5">
-                      <ArrowLink href={`/projects#${p.id}`} className="text-[13px]">
+                      <ArrowLink href={`/projects/${p.id}`} className="text-[13px]">
                         Read the full account
                       </ArrowLink>
                       {p.links.slice(0, 1).map((l) => (
