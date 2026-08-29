@@ -13,6 +13,9 @@ import { cn } from '@/lib/utils/cn';
  * library: pointer capture means the gesture survives leaving the element, and
  * a small movement threshold keeps a click on a card from being swallowed.
  */
+/** How far a press may travel and still count as a click rather than a drag. */
+const DRAG_SLOP = 6;
+
 export default function Carousel({
   children,
   ariaLabel,
@@ -30,7 +33,7 @@ export default function Carousel({
   const [dragging, setDragging] = useState(false);
 
   // gesture bookkeeping, kept in a ref so it never triggers a render
-  const drag = useRef({ active: false, startX: 0, startScroll: 0, moved: 0 });
+  const drag = useRef({ active: false, startX: 0, startScroll: 0, moved: 0, captured: false });
 
   const sync = useCallback(() => {
     const el = railRef.current;
@@ -67,14 +70,24 @@ export default function Carousel({
 
   /* ------------------------------------------------------------ dragging */
 
+  // Capture is taken only once a press has actually travelled, never on the
+  // press itself. Capturing on pointerdown retargets the following click to the
+  // capturing element, so every click that began inside a card was delivered to
+  // this rail instead of to the card: the figures in here could be dragged but
+  // never opened, which is why expanding an image did nothing anywhere on the
+  // site. Waiting for movement keeps the drag and gives clicks back.
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     // let touch use the browser's own momentum scrolling, which is better
     if (e.pointerType === 'touch') return;
     const el = railRef.current;
     if (!el) return;
-    drag.current = { active: true, startX: e.clientX, startScroll: el.scrollLeft, moved: 0 };
-    setDragging(true);
-    el.setPointerCapture(e.pointerId);
+    drag.current = {
+      active: true,
+      startX: e.clientX,
+      startScroll: el.scrollLeft,
+      moved: 0,
+      captured: false,
+    };
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -82,6 +95,14 @@ export default function Carousel({
     if (!el || !drag.current.active) return;
     const dx = e.clientX - drag.current.startX;
     drag.current.moved = Math.max(drag.current.moved, Math.abs(dx));
+
+    if (!drag.current.captured) {
+      if (drag.current.moved <= DRAG_SLOP) return;
+      drag.current.captured = true;
+      setDragging(true);
+      el.setPointerCapture(e.pointerId);
+    }
+
     el.scrollLeft = drag.current.startScroll - dx;
   };
 
@@ -89,13 +110,15 @@ export default function Carousel({
     const el = railRef.current;
     if (!el || !drag.current.active) return;
     drag.current.active = false;
-    setDragging(false);
-    if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    if (drag.current.captured) {
+      setDragging(false);
+      if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    }
   };
 
   // a real drag should not also open the card it finished on
   const onClickCapture = (e: React.MouseEvent) => {
-    if (drag.current.moved > 6) {
+    if (drag.current.moved > DRAG_SLOP) {
       e.preventDefault();
       e.stopPropagation();
     }
