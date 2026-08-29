@@ -128,7 +128,7 @@ export default function ContactPage() {
                 className="mt-3 inline-flex items-center gap-2 rounded border border-line px-4 py-2.5 text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
               >
                 <FileText className="h-4 w-4" />
-                Curriculum vitae
+                Curriculum Vitae
               </a>
               <p className="mt-4 text-[13px] leading-relaxed text-muted">
                 The QueryPhi preprint has been submitted to arXiv and is still being processed, so

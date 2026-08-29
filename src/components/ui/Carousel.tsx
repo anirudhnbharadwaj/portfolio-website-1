@@ -142,7 +142,7 @@ export default function Carousel({
         // the artwork. A partly visible next card is a clearer affordance than
         // either, and the arrows say the rest.
         className={cn(
-          'snap-row no-scrollbar -mx-1 flex gap-5 overflow-x-auto px-1 pb-2',
+          'snap-row no-scrollbar -mx-1 flex items-start gap-5 overflow-x-auto px-1 pb-2',
           dragging ? 'cursor-grabbing select-none [scroll-snap-type:none]' : 'cursor-grab'
         )}
       >

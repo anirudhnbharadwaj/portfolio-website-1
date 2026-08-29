@@ -1,17 +1,15 @@
-import Link from 'next/link';
 import { Github, Linkedin, Mail, FileText } from 'lucide-react';
 
 import { siteMeta } from '@/lib/content/site';
 import FullName from '@/components/ui/FullName';
 import EmailLink from '@/components/ui/EmailLink';
-import { navigation } from '@/lib/content/personal';
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="mt-24 border-t border-line bg-sunken">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-[1.6fr_1fr]">
         <div>
           <FullName className="block font-display text-lg font-semibold" />
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
@@ -49,7 +47,7 @@ export default function Footer() {
               href={siteMeta.cv}
               target="_blank"
               rel="noreferrer noopener"
-              aria-label="Curriculum vitae"
+              aria-label="Curriculum Vitae"
               className="grid h-9 w-9 place-items-center rounded border border-line text-muted transition-colors hover:border-accent/50 hover:text-accent"
             >
               <FileText className="h-4 w-4" />
@@ -57,32 +55,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Footer">
-          <p className="eyebrow">Pages</p>
-          <ul className="mt-3 space-y-2">
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-sm text-muted transition-colors hover:text-accent">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <p className="eyebrow">Elsewhere</p>
+        {/* The navigation lives in the header and in the section rail, so a
+            third copy of it here was only taking up room. What is left is the
+            one thing a footer is genuinely useful for: how to reach me. */}
+        <div className="md:justify-self-end">
+          <p className="eyebrow">Reach me</p>
           <ul className="mt-3 space-y-2 text-sm text-muted">
-            <li>
-              <a className="transition-colors hover:text-accent" href={siteMeta.github} target="_blank" rel="noreferrer noopener">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a className="transition-colors hover:text-accent" href={siteMeta.linkedin} target="_blank" rel="noreferrer noopener">
-                LinkedIn
-              </a>
-            </li>
             <li>
               <EmailLink address={siteMeta.email} showActions={false} />
             </li>

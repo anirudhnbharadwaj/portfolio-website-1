@@ -15,13 +15,15 @@ export const navigation = [
 
 export const originStory = {
   eyebrow: 'How I got here',
-  title: 'I came looking for consciousness and stayed for the anatomy',
+  title: 'I came for the mind and stayed for the body carrying it',
   paragraphs: [
     'My undergraduate degree was in electronics and communication engineering, which meant sampling theory, reconstruction, and the question of what you are allowed to conclude from an incomplete measurement. At the time I filed that under the dry part of the syllabus.',
-    'What I actually cared about was consciousness. I wanted to know how something built out of tissue produces an interior life, and MRI was the first instrument I found that let you look at the thing itself instead of arguing about it. So I went toward brain imaging for reasons that were, honestly, more philosophical than technical.',
-    'The interest moved. Somewhere between learning how a spin echo works and learning what a Jacobian determinant means, I stopped being fascinated by the mind and started being fascinated by the body carrying it. What holds me now is a fact I find genuinely beautiful and cannot fully account for the pull of: a human body is the same in everyone and different in everyone, at the same time, and that is not a paradox but a measurable claim.',
-    'Every person has a left putamen. No two are the same shape. Deformable registration is that sentence written as mathematics. You build a smooth, invertible map carrying one anatomy onto another, and what the map has to do in order to succeed is exactly the difference between those two people. Atlases, morphometry, longitudinal disease tracking and label transfer all rest on that single operation. It is quiet infrastructure, and I like that about it.',
-    'The sampling theory turned out not to be the dry part. It turned out to be the whole foundation.',
+    'What I actually cared about was consciousness. I wanted to know how something built out of tissue produces an interior life, and MRI was the first instrument I found that let me look at the thing itself rather than argue about it. So I went toward brain imaging for reasons that were, honestly, more philosophical than technical.',
+    'The interest moved. Somewhere between learning how a spin echo works and learning what a Jacobian determinant means, I stopped being fascinated by the mind and started being fascinated by the body carrying it, and by the machinery underneath both. Not only what a method scores, but why it works at all, and what it is quietly assuming while it does.',
+    'That is the habit I have not been able to put down. When something works I want to know which part of it is doing the work. When it fails I want to know whether the model was wrong or the measurement was never going to carry the answer. Most of what I have built since is an attempt to make that question answerable instead of arguable.',
+    'The field I landed in is medical image computing, and I care about the whole of it rather than one corner. Anatomy and what makes it vary between people. Segmentation, registration, reconstruction, and the geometry and optimisation sitting under all three. How an acquisition decides what a method can possibly recover. What a metric is actually measuring when it agrees with you.',
+    'Registration is where that curiosity currently lives, because it states the thing plainly. Every person has a left putamen; no two are the same shape. A smooth invertible map carrying one anatomy onto another has to do exactly the work of that difference, and what the map does is the difference. Atlases, morphometry, longitudinal tracking and label transfer all rest on that one operation. It is quiet infrastructure, and I like that about it.',
+    'The sampling theory turned out not to be the dry part. It turned out to be the foundation.',
   ],
 };
 
@@ -31,10 +33,10 @@ export const originStory = {
  */
 export const originTeaser = {
   eyebrow: 'How I got here',
-  title: 'I came looking for consciousness and stayed for the anatomy',
+  title: 'I came for the mind and stayed for the body carrying it',
   paragraphs: [
-    'I went toward brain imaging for reasons that were more philosophical than technical, and the interest moved once I got there. What holds me now is the body rather than the mind it carries.',
-    'A human body is the same in everyone and different in everyone at once, and that is a measurable claim rather than a paradox. Registration is that sentence written as mathematics, which is most of why I find it worth doing.',
+    'I went toward brain imaging for reasons that were more philosophical than technical, and the interest moved once I arrived. What holds me now is anatomy, and the geometry and optimisation sitting underneath the methods that measure it.',
+    'The habit I cannot put down is wanting to know which part of a result is doing the work. Most of what I have built since is an attempt to make that question answerable rather than arguable.',
   ],
 };
 
@@ -74,16 +76,35 @@ export const astro = {
   paragraphs: [
     'Astrophotography taught me things about my own field that no course did. A faint target rewards patience rather than force. You stack many exposures because signal adds coherently while noise adds in quadrature, which is the same reason a claim about registration accuracy needs a hundred paired cases rather than one striking example. You shoot calibration frames because your instrument has a systematic character you must measure and remove, which is the same reason a comparison needs a matched control rather than a published number.',
     'And you learn to be careful with a beautiful result. A Milky Way frame can be pushed until it looks spectacular and means nothing, in exactly the way a deformation field can be smoothed until it looks plausible and has stopped describing the patient. Knowing where that line sits, in both cases, is mostly a matter of having crossed it before.',
-    'It is also simply what I do when I want to think about something other than a loss curve. Driving out to Kissimmee Prairie Preserve, which is the only International Dark Sky Park in Florida, waiting for the core to clear the horizon, and being reminded that the interesting problems are not all inside a GPU.',
+    'It is also simply what I do when I want to think about something other than a loss curve. Driving out to Kissimmee Prairie Preserve, the only International Dark Sky Park in Florida, waiting for the core to clear the horizon, and being reminded that the interesting problems are not all inside a GPU.',
+    'The sky is where the patience goes, but it is not the only thing I shoot. A fair amount gets taken on whatever is in my pocket, usually on nights and roads that were not planned. More of that will end up here.',
   ],
 };
 
 export const gaming = {
   eyebrow: 'Also true',
-  title: 'Gaming',
+  title: 'Where I go when I am not working',
   body: [
-    'I game. It is my off switch and I am unapologetic about it.',
-    'There is a defensible argument to make here about spatial reasoning, systems thinking and reading a complex state under time pressure, and some of it is even true. But mostly it is that after a day spent staring at Jacobian determinants, it is good to do something with an immediate feedback loop and no reviewers.',
+    'Games are the one place I get genuinely unsupervised. Not a break from thinking so much as a different room to think in, with no reviewers and no one to convince.',
+    'What I keep going back to is anything that trusts me to be somewhere and work it out. Sekiro, which is only ever about paying attention. Ghost of Tsushima, for what it does with quiet. The Last of Us. Prototype, which I loved for less defensible reasons. An open world I can get lost in for an evening is close to my favourite thing there is. Marvel Rivals, Valorant and League happen too, though mostly those are an excuse to be around friends.',
+  ],
+};
+
+export const anime = {
+  eyebrow: 'Also true',
+  title: 'Mostly seinen',
+  body: [
+    'Mostly seinen, some shonen when it earns it. What I am after is the same thing I am after in a game or a paper, which is a piece of work willing to sit with a difficult idea rather than resolve it early.',
+    'I will follow almost anything that is genuinely introspective, that takes its own premise seriously and does not flinch from where it leads. It is the closest thing I have to a reliable test of whether something was made carefully.',
+  ],
+};
+
+export const travel = {
+  eyebrow: 'Also true',
+  title: 'I travel alone, on purpose',
+  body: [
+    'Mountains, weather that most people would call bad, and nights. Somewhere far enough out that the sky is the largest thing in view and there is nothing to do but look at it.',
+    'The moon, and past it whatever is further out. It is the same pull that has me driving four hours to photograph a part of the galaxy I will never get closer to, and it is where most of my actual thinking gets done.',
   ],
 };
 

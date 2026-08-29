@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 import ThemeToggle from './ThemeToggle';
-import FullName from '@/components/ui/FullName';
+import TerminalMark from '@/components/ui/TerminalMark';
 import { navigation } from '@/lib/content/personal';
 import { cn } from '@/lib/utils/cn';
 
@@ -38,8 +38,12 @@ export default function Nav() {
       )}
     >
       <nav className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="rounded transition-colors hover:text-accent">
-          <FullName className="font-display text-lg font-semibold tracking-tight" />
+        <Link
+          href="/"
+          aria-label="Anirudh Narasimha Bharadwaj, home"
+          className="rounded transition-colors hover:text-accent"
+        >
+          <TerminalMark className="text-[15px] sm:text-base" />
         </Link>
 
         <div className="flex items-center gap-1">

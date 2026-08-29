@@ -285,6 +285,39 @@
 }
 
 /* respect the reader who does not want motion */
+
+
+/* Text selection, carried over from the previous site, which used slate-700.
+   The foreground is set per theme rather than left to the browser: the old site
+   put black on slate-700 and it was hard to read. */
+::selection {
+  background: #cbd5e1;
+  color: #0f172a;
+}
+
+.dark ::selection {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+/* The wordmark caret. A step-end blink is what a real terminal does: the block
+   is either on or off, never fading between the two. Height is set in em so it
+   tracks the font size wherever the mark is used. */
+.caret {
+  height: 1.05em;
+  animation: caret-blink 1.06s step-end infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -296,5 +329,10 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  /* a cursor that blinks forever is the clearest case of motion that should
+     stop when the reader has asked for less of it */
+  .caret {
+    animation: none;
   }
 }

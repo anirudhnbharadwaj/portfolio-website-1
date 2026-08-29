@@ -10,6 +10,85 @@ const GH = 'https://github.com/anirudhnbharadwaj';
 
 export const projectDetails: ProjectDetailType[] = [
   {
+    id: 'geometry-of-generalization',
+    name: 'The geometry of generalization',
+    blurb:
+      'Four training runs on paediatric brain tumour MRI, held identical except for the loss and the optimiser, then read through the curvature of the loss surface rather than the leaderboard.',
+    year: '2025',
+    context: 'MAP 6197 Mathematical Introduction to Deep Learning',
+    family: 'medical',
+    cover: '/images/projects/geom-lambda-max.webp',
+    tags: [
+      'PyTorch',
+      'Residual U-Net',
+      'PyHessian',
+      'SAM and Lion optimisers',
+      'Surface loss',
+      'BraTS-PEDs',
+      'H100',
+    ],
+    problem:
+      'Paediatric tumours are small, multi focal and texturally varied, and the background outnumbers the rarest tumour voxels by roughly 3500 to 1. At that ratio the descent direction is set almost entirely by background, so the minority class contributes a negligible perturbation. The usual response is to try a different optimiser or a boundary aware loss and read the Dice that comes out, which says what happened but never why.',
+    approach:
+      'I ran four arms on identical seeds, splits and augmentations, varying only the objective and the update rule: Dice with cross entropy under AdamW as the baseline, the same plus a signed distance surface loss, that combination under Sharpness Aware Minimisation, and Dice with cross entropy under Lion. Five fold cross validation on an H100. Alongside the usual scores I took the Hessian spectrum with PyHessian at intervals through training, so each arm has a curvature record as well as an accuracy record.',
+    outcome:
+      'The surface loss traded volume for boundary: whole tumour Dice moved 85.9 to 84.9 percent while HD95 improved 8.05 to 6.84 mm, so it bought 1.21 mm of boundary fidelity for one point of overlap. Lion never left its initialisation, which the sign update explains directly, since projecting onto the hypercube discards the gradient magnitude that was the only thing separating a rare tumour voxel from background. Sharpness Aware Minimisation did not help either, and the Hessian says why: the top eigenvalue under the surface loss reached about 501, so the perturbation radius was wider than the valley it was meant to be smoothing and the step climbed out instead. A persistent negative Hessian trace puts the trajectory around saddle points rather than in a convex basin.',
+    learning:
+      'The most useful part was that every one of those conclusions is invisible in the Dice column. Two arms can post similar scores for entirely different reasons, and only the curvature separates them. It also produced a concrete proposal rather than an observation: bound the surface loss so its gradient cannot run away, scale the perturbation by weight magnitude, and introduce the geometric term only once the trajectory is already in a stable basin.',
+    metrics: [
+      { label: 'Boundary error', value: '6.84 mm', detail: 'HD95, from 8.05 mm', highlight: true },
+      { label: 'Whole tumour Dice', value: '84.9%', detail: 'baseline 85.9%' },
+      { label: 'Curvature spike', value: 'about 501', detail: 'top Hessian eigenvalue', highlight: true },
+      { label: 'Class imbalance', value: '3500 to 1', detail: 'background to cystic' },
+    ],
+    gallery: [
+      { src: '/images/projects/geom-lambda-max.webp', caption: 'Top Hessian eigenvalue through training. The spike to roughly 501 under the geometric loss is why sharpness aware minimisation could not settle: the perturbation radius exceeded the width of the valley.', alt: 'Maximum Hessian eigenvalue per epoch for four training arms' },
+      { src: '/images/projects/geom-trajectories.webp', caption: 'Training loss and validation Dice for all four arms. The Lion run never departs from its initialisation.', alt: 'Optimisation trajectories and validation Dice curves' },
+      { src: '/images/projects/geom-class-imbalance.webp', caption: 'Voxel counts per class on a log scale. Background exceeds the cystic component by about 3500 to 1, which is what makes the descent direction almost entirely background.', alt: 'Log scale bar chart of class voxel counts' },
+      { src: '/images/projects/geom-hessian-trace.webp', caption: 'Hessian trace across training. Persistent negative values place the trajectory near saddle points rather than inside a convex basin.', alt: 'Hessian trace per epoch for four training arms' },
+      { src: '/images/projects/geom-landscape.webp', caption: 'Filter normalised loss surface. Small lesions sit in a visibly more concentric basin than large ones, which is the geometry behind the subgroup result.', alt: 'Two dimensional loss landscape contours' },
+      { src: '/images/projects/geom-prediction.webp', caption: 'Prediction under the surface loss on a held out subject.', alt: 'Segmentation prediction on a paediatric case' },
+    ],
+    links: [
+      { label: 'BraTS-PEDs 2025', url: 'https://www.synapse.org/brats', kind: 'dataset' },
+    ],
+  },
+  {
+    id: 'panoptic-melanoma',
+    name: 'From nuclei to tissue',
+    blurb:
+      'Two specialised models rather than one shared backbone, aimed at putting individual nuclei back into the tissue context that gives them clinical meaning.',
+    year: '2025',
+    context: 'CAP 5516 Medical Image Computing',
+    family: 'medical',
+    cover: '/images/projects/panoptic-nuclei-sample.webp',
+    tags: ['Mask R-CNN', 'ResNet50-FPN', 'DynUNet', 'PUMA', 'GeoJSON', 'PyTorch', 'Albumentations'],
+    problem:
+      'Tumour infiltrating lymphocytes are a biomarker for immune checkpoint response in melanoma, but counting them is not enough. What matters is where they sit, since a lymphocyte inside the tumour and one in the surrounding stroma carry different meaning. That needs instance level precision for nuclei and semantic context for tissue at the same time, and a single shared backbone has to compromise between the fine detail one needs and the long range context the other does.',
+    approach:
+      'I split the problem rather than the backbone. Mask R-CNN with a ResNet50-FPN handles nuclei, with anchor sizes from 4 to 256 pixels and aspect ratios from 0.2 to 8.0 to match how varied nuclear shapes actually are, and a separate DynUNet handles the six tissue classes. Work ran on the PUMA melanoma dataset, patchified to 256 pixels at stride 128, with rare classes oversampled by inverse frequency because tumour nuclei alone are over 80 percent of instances. Five fold cross validation, scored with Panoptic Quality, Aggregated Jaccard Index and macro F1.',
+    outcome:
+      'The nuclei stage came out consistent across all five folds at a mean Panoptic Quality of 0.54, Aggregated Jaccard Index of 0.62 and macro F1 of 0.65, which places the AJI slightly ahead of the HoVer-Net figures reported on comparable data. The gap between the AJI and the Panoptic Quality is the honest finding: overlap with the dominant tumour class is strong, and the rarer categories are where the remaining work is. The tissue stage and the merge into a single panoptic mask are specified and partly built, and stand as the next step rather than a finished result.',
+    learning:
+      'Choosing two specialists over one generalist was the right call for a reason that is easy to state and easy to forget: the two tasks need features at different scales, and a shared trunk has to pick. I also came away with a much clearer sense of what class imbalance does to an instance metric, since oversampling moved the macro F1 far more than it moved the Dice.',
+    metrics: [
+      { label: 'Aggregated Jaccard', value: '0.62', detail: 'five fold mean', highlight: true },
+      { label: 'Panoptic Quality', value: '0.54' },
+      { label: 'Macro F1', value: '0.65' },
+      { label: 'Nuclei classes', value: '4', detail: 'tumour, TILs, other, background' },
+    ],
+    gallery: [
+      { src: '/images/projects/panoptic-nuclei-sample.webp', caption: 'Input tile, ground truth and prediction on a held out batch. Tumour nuclei are recovered with clean boundaries; the rarer categories are where the remaining work sits.', alt: 'Nuclei instance segmentation on a melanoma tile' },
+      { src: '/images/projects/panoptic-fold-metrics.webp', caption: 'Panoptic Quality, Aggregated Jaccard Index and macro F1 for a single fold.', alt: 'Bar chart of three metrics for one fold' },
+      { src: '/images/projects/panoptic-instance-mask.webp', caption: 'Intermediate instance mask from inference, before class assignment. Boundary separation is the part the AJI is measuring.', alt: 'Coloured instance mask of nuclei' },
+      { src: '/images/projects/panoptic-tissue-sample.webp', caption: 'The tissue stage on a held out batch, which is the part still in progress and the reason the panoptic merge is described rather than reported.', alt: 'Tissue semantic segmentation sample' },
+    ],
+    links: [
+      { label: 'Code', url: GH + '/From-Nuclei-to-Tissue-A-Panoptic-Approach-in-Melanoma-Histopathology', kind: 'repo' },
+      { label: 'PUMA challenge', url: 'https://puma.grand-challenge.org/', kind: 'dataset' },
+    ],
+  },
+  {
     id: 'sam-lora',
     name: 'Teaching a foundation model to see nuclei',
     blurb:

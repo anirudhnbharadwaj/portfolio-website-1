@@ -114,7 +114,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 rounded border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
             >
               <FileText className="h-4 w-4" />
-              Curriculum vitae
+              Curriculum Vitae
             </a>
             <button
               type="button"
