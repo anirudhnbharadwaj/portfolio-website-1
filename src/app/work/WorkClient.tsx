@@ -18,11 +18,11 @@ import { cn } from '@/lib/utils/cn';
  * account sits behind a toggle, and opening one closes the other, so the page
  * is never longer than one paper's worth of detail.
  *
- * On the layout inside: findings used to share a row with what I learned, and
- * because findings is six or seven paragraphs against three, the right hand
- * column ran dry and left a tall blank. Findings now flows across the full
- * width in balanced columns, which fills evenly by construction, and the two
- * genuinely short blocks share the row instead.
+ * The body is one continuous two column flow rather than four blocks paired
+ * off. Pairing left a hole under whichever side was shorter, and they are
+ * never the same length: the question runs shorter than the approach, and
+ * VISTA has no scope block at all, so half of that row was simply empty.
+ * Flowing text cannot leave a hole, because the browser balances the columns.
  */
 export default function WorkClient() {
   const [openId, setOpenId] = useState<string>(research[0]?.id ?? '');
@@ -97,11 +97,13 @@ export default function WorkClient() {
                   onClick={() => toggle(r.id)}
                   aria-expanded={open}
                   aria-controls={`${r.id}-detail`}
+                  // coloured at rest and quiet on hover, rather than the
+                  // other way round: it is the one thing on the card a reader
+                  // is meant to press
                   className={cn(
-                    'group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors',
-                    open
-                      ? 'border-accent/50 bg-accent-soft text-accent'
-                      : 'border-line text-muted hover:border-accent/40 hover:text-accent'
+                    'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors',
+                    'border-accent/50 bg-accent-soft text-accent',
+                    'hover:border-line hover:bg-transparent hover:text-muted'
                   )}
                 >
                   {open ? 'Show less' : 'Read the full account'}
@@ -125,41 +127,42 @@ export default function WorkClient() {
                     transition={{ duration: 0.45, ease: [0.2, 0.7, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="pt-10">
-                      <div className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
-                        <div>
-                          <h3 className="font-display text-xl font-semibold">The question</h3>
-                          <Prose blocks={r.problem} className="mt-3" />
-                        </div>
-                        <div>
-                          <h3 className="font-display text-xl font-semibold">The approach</h3>
-                          <Prose blocks={r.approach} className="mt-3" />
-                        </div>
-                      </div>
-
-                      {/* full width and balanced, so a long list cannot leave a
-                          short neighbour stranded beside it */}
-                      <div className="mt-12">
-                        <h3 className="font-display text-xl font-semibold">What I found</h3>
-                        <Prose
-                          blocks={r.findings}
-                          className="mt-3 gap-x-12 lg:columns-2 [&>p]:break-inside-avoid"
-                        />
-                      </div>
-
-                      <div className="mt-12 grid items-start gap-x-12 gap-y-10 lg:grid-cols-2">
-                        <div>
-                          <h3 className="font-display text-xl font-semibold">What I learned</h3>
-                          <Prose blocks={r.learnings} className="mt-3" />
-                        </div>
-
-                        {r.honesty && (
-                          <div className="card h-full p-6 md:p-7">
-                            <p className="eyebrow">Scope, and what is still open</p>
-                            <Prose blocks={r.honesty} className="mt-4" />
-                          </div>
+                    <div className="pt-9">
+                      {/* One continuous two column flow, the way a paper sets
+                          its body, rather than four blocks paired off two at a
+                          time. Pairing was the whole problem: the question runs
+                          shorter than the approach and VISTA has no scope block
+                          at all, so the shorter side of every pair left a hole
+                          beneath it. Text that flows cannot leave one, because
+                          the browser balances the columns itself. */}
+                      <div
+                        className={cn(
+                          'lg:columns-2 lg:gap-x-12',
+                          '[&_h3]:break-after-avoid [&_p]:break-inside-avoid'
                         )}
+                      >
+                        <h3 className="font-display text-xl font-semibold">The question</h3>
+                        <Prose blocks={r.problem} className="mt-3" />
+
+                        <h3 className="mt-9 font-display text-xl font-semibold">The approach</h3>
+                        <Prose blocks={r.approach} className="mt-3" />
+
+                        <h3 className="mt-9 font-display text-xl font-semibold">What I found</h3>
+                        <Prose blocks={r.findings} className="mt-3" />
+
+                        <h3 className="mt-9 font-display text-xl font-semibold">What I learned</h3>
+                        <Prose blocks={r.learnings} className="mt-3" />
                       </div>
+
+                      {r.honesty && (
+                        <div className="card mt-10 p-6 md:p-7">
+                          <p className="eyebrow">Scope, and what is still open</p>
+                          {/* one readable measure rather than a second set of
+                              columns: balancing three paragraphs left a tail as
+                              long as the tail it was meant to remove */}
+                          <Prose blocks={r.honesty} className="mt-4 max-w-prose" />
+                        </div>
+                      )}
 
                       {r.figures.length > 0 && (
                         <div className="mt-12">

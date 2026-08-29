@@ -9,7 +9,6 @@ import Footer from '@/components/layout/Footer';
 import TerminalDock from '@/components/terminal/TerminalDock';
 import Insights from '@/components/layout/Insights';
 import SectionRail from '@/components/layout/SectionRail';
-import SocialRail from '@/components/layout/SocialRail';
 import Torch from '@/components/layout/Torch';
 import Preloader from '@/components/layout/Preloader';
 import { seo, siteMeta } from '@/lib/content/site';
@@ -113,7 +112,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
           <SectionRail />
-          <SocialRail />
           <Torch />
           <TerminalDock />
           <Insights />
