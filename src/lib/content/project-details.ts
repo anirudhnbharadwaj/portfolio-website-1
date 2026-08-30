@@ -13,7 +13,7 @@ export const projectDetails: ProjectDetailType[] = [
     id: 'geometry-of-generalization',
     name: 'The geometry of generalization',
     blurb:
-      'Four training runs on paediatric brain tumour MRI, held identical except for the loss and the optimiser, then read through the curvature of the loss surface rather than the leaderboard.',
+      'Four training runs on paediatric brain tumor MRI, held identical except for the loss and the optimiser, then read through the curvature of the loss surface rather than the leaderboard.',
     year: '2025',
     context: 'MAP 6197 Mathematical Introduction to Deep Learning',
     family: 'medical',
@@ -28,16 +28,16 @@ export const projectDetails: ProjectDetailType[] = [
       'H100',
     ],
     problem:
-      'Paediatric tumours are small, multi focal and texturally varied, and the background outnumbers the rarest tumour voxels by roughly 3500 to 1. At that ratio the descent direction is set almost entirely by background, so the minority class contributes a negligible perturbation. The usual response is to try a different optimiser or a boundary aware loss and read the Dice that comes out, which says what happened but never why.',
+      'Paediatric tumors are small, multi focal and texturally varied, and the background outnumbers the rarest tumor voxels by roughly 3500 to 1. At that ratio the descent direction is set almost entirely by background, so the minority class contributes a negligible perturbation. The usual response is to try a different optimiser or a boundary aware loss and read the Dice that comes out, which says what happened but never why.',
     approach:
       'I ran four arms on identical seeds, splits and augmentations, varying only the objective and the update rule: Dice with cross entropy under AdamW as the baseline, the same plus a signed distance surface loss, that combination under Sharpness Aware Minimisation, and Dice with cross entropy under Lion. Five fold cross validation on an H100. Alongside the usual scores I took the Hessian spectrum with PyHessian at intervals through training, so each arm has a curvature record as well as an accuracy record.',
     outcome:
-      'The surface loss traded volume for boundary: whole tumour Dice moved 85.9 to 84.9 percent while HD95 improved 8.05 to 6.84 mm, so it bought 1.21 mm of boundary fidelity for one point of overlap. Lion never left its initialisation, which the sign update explains directly, since projecting onto the hypercube discards the gradient magnitude that was the only thing separating a rare tumour voxel from background. Sharpness Aware Minimisation did not help either, and the Hessian says why: the top eigenvalue under the surface loss reached about 501, so the perturbation radius was wider than the valley it was meant to be smoothing and the step climbed out instead. A persistent negative Hessian trace puts the trajectory around saddle points rather than in a convex basin.',
+      'The surface loss traded volume for boundary: whole tumor Dice moved 85.9 to 84.9 percent while HD95 improved 8.05 to 6.84 mm, so it bought 1.21 mm of boundary fidelity for one point of overlap. Lion never left its initialisation, which the sign update explains directly, since projecting onto the hypercube discards the gradient magnitude that was the only thing separating a rare tumor voxel from background. Sharpness Aware Minimisation did not help either, and the Hessian says why: the top eigenvalue under the surface loss reached about 501, so the perturbation radius was wider than the valley it was meant to be smoothing and the step climbed out instead. A persistent negative Hessian trace puts the trajectory around saddle points rather than in a convex basin.',
     learning:
       'The most useful part was that every one of those conclusions is invisible in the Dice column. Two arms can post similar scores for entirely different reasons, and only the curvature separates them. It also produced a concrete proposal rather than an observation: bound the surface loss so its gradient cannot run away, scale the perturbation by weight magnitude, and introduce the geometric term only once the trajectory is already in a stable basin.',
     metrics: [
       { label: 'Boundary error', value: '6.84 mm', detail: 'HD95, from 8.05 mm', highlight: true },
-      { label: 'Whole tumour Dice', value: '84.9%', detail: 'baseline 85.9%' },
+      { label: 'Whole tumor Dice', value: '84.9%', detail: 'baseline 85.9%' },
       { label: 'Curvature spike', value: 'about 501', detail: 'top Hessian eigenvalue', highlight: true },
       { label: 'Class imbalance', value: '3500 to 1', detail: 'background to cystic' },
     ],
@@ -64,21 +64,21 @@ export const projectDetails: ProjectDetailType[] = [
     cover: '/images/projects/panoptic-nuclei-sample.webp',
     tags: ['Mask R-CNN', 'ResNet50-FPN', 'DynUNet', 'PUMA', 'GeoJSON', 'PyTorch', 'Albumentations'],
     problem:
-      'Tumour infiltrating lymphocytes are a biomarker for immune checkpoint response in melanoma, but counting them is not enough. What matters is where they sit, since a lymphocyte inside the tumour and one in the surrounding stroma carry different meaning. That needs instance level precision for nuclei and semantic context for tissue at the same time, and a single shared backbone has to compromise between the fine detail one needs and the long range context the other does.',
+      'Tumor infiltrating lymphocytes are a biomarker for immune checkpoint response in melanoma, but counting them is not enough. What matters is where they sit, since a lymphocyte inside the tumor and one in the surrounding stroma carry different meaning. That needs instance level precision for nuclei and semantic context for tissue at the same time, and a single shared backbone has to compromise between the fine detail one needs and the long range context the other does.',
     approach:
-      'I split the problem rather than the backbone. Mask R-CNN with a ResNet50-FPN handles nuclei, with anchor sizes from 4 to 256 pixels and aspect ratios from 0.2 to 8.0 to match how varied nuclear shapes actually are, and a separate DynUNet handles the six tissue classes. Work ran on the PUMA melanoma dataset, patchified to 256 pixels at stride 128, with rare classes oversampled by inverse frequency because tumour nuclei alone are over 80 percent of instances. Five fold cross validation, scored with Panoptic Quality, Aggregated Jaccard Index and macro F1.',
+      'I split the problem rather than the backbone. Mask R-CNN with a ResNet50-FPN handles nuclei, with anchor sizes from 4 to 256 pixels and aspect ratios from 0.2 to 8.0 to match how varied nuclear shapes actually are, and a separate DynUNet handles the six tissue classes. Work ran on the PUMA melanoma dataset, patchified to 256 pixels at stride 128, with rare classes oversampled by inverse frequency because tumor nuclei alone are over 80 percent of instances. Five fold cross validation, scored with Panoptic Quality, Aggregated Jaccard Index and macro F1.',
     outcome:
-      'The nuclei stage came out consistent across all five folds at a mean Panoptic Quality of 0.54, Aggregated Jaccard Index of 0.62 and macro F1 of 0.65, which places the AJI slightly ahead of the HoVer-Net figures reported on comparable data. The gap between the AJI and the Panoptic Quality is the honest finding: overlap with the dominant tumour class is strong, and the rarer categories are where the remaining work is. The tissue stage and the merge into a single panoptic mask are specified and partly built, and stand as the next step rather than a finished result.',
+      'The nuclei stage came out consistent across all five folds at a mean Panoptic Quality of 0.54, Aggregated Jaccard Index of 0.62 and macro F1 of 0.65, which places the AJI slightly ahead of the HoVer-Net figures reported on comparable data. The gap between the AJI and the Panoptic Quality is the honest finding: overlap with the dominant tumor class is strong, and the rarer categories are where the remaining work is. The tissue stage and the merge into a single panoptic mask are specified and partly built, and stand as the next step rather than a finished result.',
     learning:
       'Choosing two specialists over one generalist was the right call for a reason that is easy to state and easy to forget: the two tasks need features at different scales, and a shared trunk has to pick. I also came away with a much clearer sense of what class imbalance does to an instance metric, since oversampling moved the macro F1 far more than it moved the Dice.',
     metrics: [
       { label: 'Aggregated Jaccard', value: '0.62', detail: 'five fold mean', highlight: true },
       { label: 'Panoptic Quality', value: '0.54' },
       { label: 'Macro F1', value: '0.65' },
-      { label: 'Nuclei classes', value: '4', detail: 'tumour, TILs, other, background' },
+      { label: 'Nuclei classes', value: '4', detail: 'tumor, TILs, other, background' },
     ],
     gallery: [
-      { src: '/images/projects/panoptic-nuclei-sample.webp', caption: 'Input tile, ground truth and prediction on a held out batch. Tumour nuclei are recovered with clean boundaries; the rarer categories are where the remaining work sits.', alt: 'Nuclei instance segmentation on a melanoma tile' },
+      { src: '/images/projects/panoptic-nuclei-sample.webp', caption: 'Input tile, ground truth and prediction on a held out batch. Tumor nuclei are recovered with clean boundaries; the rarer categories are where the remaining work sits.', alt: 'Nuclei instance segmentation on a melanoma tile' },
       { src: '/images/projects/panoptic-fold-metrics.webp', caption: 'Panoptic Quality, Aggregated Jaccard Index and macro F1 for a single fold.', alt: 'Bar chart of three metrics for one fold' },
       { src: '/images/projects/panoptic-instance-mask.webp', caption: 'Intermediate instance mask from inference, before class assignment. Boundary separation is the part the AJI is measuring.', alt: 'Coloured instance mask of nuclei' },
       { src: '/images/projects/panoptic-tissue-sample.webp', caption: 'The tissue stage on a held out batch, which is the part still in progress and the reason the panoptic merge is described rather than reported.', alt: 'Tissue semantic segmentation sample' },
@@ -127,34 +127,34 @@ export const projectDetails: ProjectDetailType[] = [
   },
   {
     id: 'unet3d-brats',
-    name: 'Volumetric tumour segmentation, and why the spread matters',
+    name: 'Volumetric tumor segmentation, and why the spread matters',
     blurb:
-      'A 3D U-Net trained with five fold cross validation on brain tumour MRI, where the spread of per case scores turned out to carry far more information than the average.',
+      'A 3D U-Net trained with five fold cross validation on brain tumor MRI, where the spread of per case scores turned out to carry far more information than the average.',
     year: '2025',
     context: 'CAP 5516 Medical Image Computing',
     family: 'medical',
     cover: '/images/projects/unet3d-prediction.webp',
     tags: ['3D U-Net', 'MONAI', 'BraTS', 'Cross validation', 'SLURM'],
     problem:
-      'Tumour subregions occupy a tiny fraction of a brain volume, and the three targets are nested: enhancing tumour inside tumour core inside whole tumour. A model can post a respectable average while the smallest and most clinically important region goes unrecovered.',
+      'Tumor subregions occupy a tiny fraction of a brain volume, and the three targets are nested: enhancing tumor inside tumor core inside whole tumor. A model can post a respectable average while the smallest and most clinically important region goes unrecovered.',
     approach:
       'A 3D U-Net implemented in MONAI, trained with five fold cross validation on GPU nodes through SLURM, with augmentation covering rotations, flips and additive noise, and a cyclic learning rate schedule. I logged per case scores rather than only per fold means, which is what made the next part visible.',
     outcome:
-      'Average best whole tumour Dice of 0.6181 across folds. Per case, whole tumour averaged 0.6340 while enhancing tumour averaged 0.4524, and individual cases ranged from 0.08 to 0.84. The distribution is bimodal rather than tight, which is precisely what a single mean averages away.',
+      'Average best whole tumor Dice of 0.6181 across folds. Per case, whole tumor averaged 0.6340 while enhancing tumor averaged 0.4524, and individual cases ranged from 0.08 to 0.84. The distribution is bimodal rather than tight, which is precisely what a single mean averages away.',
     learning:
       'This is where I started reporting distributions instead of averages, and it is the habit that carried straight into my thesis work. A 0.63 mean that is really a mixture of confident successes and near misses calls for a different fix from one that is uniformly middling.',
     metrics: [
-      { label: 'Whole tumour Dice', value: '0.6181', detail: '5 fold average', highlight: true },
-      { label: 'Tumour core Dice', value: '0.4472' },
-      { label: 'Enhancing tumour', value: '0.4524' },
-      { label: 'Whole tumour HD95', value: '8.85 mm' },
+      { label: 'Whole tumor Dice', value: '0.6181', detail: '5 fold average', highlight: true },
+      { label: 'Tumor core Dice', value: '0.4472' },
+      { label: 'Enhancing tumor', value: '0.4524' },
+      { label: 'Whole tumor HD95', value: '8.85 mm' },
     ],
     gallery: [
-      { src: '/images/projects/unet3d-modalities.webp', caption: 'The four input modalities, FLAIR, T1w, T1gd and T2w, beside the ground truth mask. The tumour is legible in some channels and nearly invisible in others, which is the whole reason the input is multi modal.', alt: 'Four MRI modalities and the ground truth tumour mask' },
+      { src: '/images/projects/unet3d-modalities.webp', caption: 'The four input modalities, FLAIR, T1w, T1gd and T2w, beside the ground truth mask. The tumor is legible in some channels and nearly invisible in others, which is the whole reason the input is multi modal.', alt: 'Four MRI modalities and the ground truth tumor mask' },
       { src: '/images/projects/unet3d-loss.webp', caption: 'Training loss per fold. It falls from about 0.77 to 0.36 by epoch 16, a 52 percent reduction, so the optimisation itself was healthy even where the validation Dice was not.', alt: 'Training loss curves across folds' },
-      { src: '/images/projects/unet3d-prediction.webp', caption: 'Prediction against ground truth on a held out fold.', alt: 'Tumour segmentation prediction' },
+      { src: '/images/projects/unet3d-prediction.webp', caption: 'Prediction against ground truth on a held out fold.', alt: 'Tumor segmentation prediction' },
       { src: '/images/projects/unet3d-samples.webp', caption: 'Sample volumes across the four MRI modalities.', alt: 'Multi modal MRI samples' },
-      { src: '/images/projects/unet3d-dice.webp', caption: 'Dice for enhancing tumour, tumour core and whole tumour across folds.', alt: 'Dice across folds' },
+      { src: '/images/projects/unet3d-dice.webp', caption: 'Dice for enhancing tumor, tumor core and whole tumor across folds.', alt: 'Dice across folds' },
       { src: '/images/projects/unet3d-hd95.webp', caption: 'Hausdorff distance, which is far less forgiving than Dice.', alt: 'HD95 across folds' },
     ],
     links: [
@@ -164,23 +164,36 @@ export const projectDetails: ProjectDetailType[] = [
   },
   {
     id: 'brats-attention',
-    name: 'Attention gates on multi modal tumour MRI',
+    name: 'What attention gates actually buy you',
     blurb:
-      'A controlled comparison of a standard U-Net against an attention gated one on BraTS 2021, built as a reproducible pipeline rather than a notebook.',
+      'Standard U-Net against an attention gated one on BraTS 2021, everything else held fixed. The Dice scores come out identical. The boundary error does not.',
     year: '2025',
     context: 'CAP 5610 Machine Learning',
     family: 'medical',
-    tags: ['U-Net', 'Attention U-Net', 'BraTS 2021', 'Weights and Biases', 'SLURM', 'PyTorch'],
+    cover: '/images/projects/attn-prediction.webp',
+    tags: ['U-Net', 'Attention U-Net', 'MONAI', 'PyTorch', 'BraTS 2021', 'Optuna', 'Weights and Biases', 'SLURM'],
     problem:
-      'Attention gates are widely claimed to help segmentation by suppressing irrelevant background activations. Claims like that are easy to accept and harder to test, especially when two papers use different data, different augmentation and different schedules.',
+      'Attention gates are widely said to help segmentation by suppressing irrelevant background activations. That is easy to accept and harder to test, because published comparisons usually differ in data, augmentation and schedule at the same time as the architecture. On BraTS 2021 the difficulty is concentrated in one place: roughly 98 percent of voxels are background, so a model can look strong on aggregate overlap while getting the boundary wrong.',
     approach:
-      'I built one pipeline that trains either architecture from the same configuration file, with the same data loading, augmentation, schedule and logging, so the only thing that differs between runs is the architecture. Experiment tracking through Weights and Biases, single command execution locally or through SLURM on a cluster.',
+      'One pipeline trains either architecture from the same configuration file, over the same data loading, augmentation, schedule and logging, so the architecture is the only thing that differs between runs. Four modalities stacked into one tensor, volumes resized to 128 by 128 by 144, DiceFocalLoss with inverse frequency and dynamic per batch class weighting, hyperparameters tuned with Optuna, five fold cross validation at 52 epochs per fold on two H100 GPUs, about ten hours a fold. Scored on Dice, sensitivity, Jaccard, HD95, precision and specificity rather than Dice alone. Joint project: I built the pipeline, the Attention U-Net and the visualisations, and my partner did the preprocessing, the Standard U-Net and the metrics.',
     outcome:
-      'The deliverable here is the harness rather than a result table. One configuration file selects either architecture over identical data loading, augmentation, schedule and logging, and it runs the same way locally or through SLURM. I did not commit result artefacts for this one, so I report it as the reproducible comparison it is set up to run rather than as findings I can show you.',
+      'The two models are indistinguishable on overlap and clearly separated on boundary. Dice is identical to two decimals on all three regions, 0.82 enhancing, 0.86 core, 0.88 whole tumor, and so is Jaccard. HD95 is where the attention gates show up: 7.5 mm to 5.5 mm on enhancing tumor, 9 to 7 on core, 12 to 10 on whole tumor. Sensitivity improves slightly across the board and precision on tumor core goes 0.87 to 0.89, with a small specificity cost on whole tumor, 0.9980 to 0.9975.',
     learning:
-      'Building the harness before running the comparison is what makes the comparison mean anything. This was the first time I wrote the configuration and logging layer first and the model second, and I have not gone back.',
+      'If the report had carried Dice alone, the honest conclusion would have been that attention gates do nothing here, and that conclusion would have been wrong. The gates buy boundary fidelity, which overlap is close to blind to, and boundary is the part a surgeon or a radiotherapy plan actually acts on. It is the same lesson my registration work keeps returning: pick the metric that can see the effect you are claiming, then report the ones that cannot alongside it.',
+    metrics: [
+      { label: 'HD95, whole tumor', value: '10 mm', detail: 'from 12 mm', highlight: true },
+      { label: 'HD95, enhancing', value: '5.5 mm', detail: 'from 7.5 mm', highlight: true },
+      { label: 'Dice, whole tumor', value: '0.88', detail: 'identical for both models' },
+      { label: 'Background voxels', value: '98%', detail: 'the imbalance being fought' },
+    ],
+    gallery: [
+      { src: '/images/projects/attn-prediction.webp', caption: 'Attention U-Net prediction against ground truth, fold 1, slice 77, with the four modalities above. The overlap is close for both models; the boundary is where they differ.', alt: 'Attention U-Net prediction compared with ground truth' },
+      { src: '/images/projects/attn-modalities.webp', caption: 'A preprocessed BraTS 2021 scan: FLAIR, T1, T1ce and T2 beside the ground truth mask, labelled background, non enhancing tumor, edema and enhancing tumor.', alt: 'Four MRI modalities beside the labelled ground truth mask' },
+      { src: '/images/projects/attn-loss-std.webp', caption: 'Standard U-Net training loss across the five folds over 52 epochs, converging to roughly 0.06 to 0.08.', alt: 'Standard U-Net training loss curves' },
+      { src: '/images/projects/attn-loss-attn.webp', caption: 'Attention U-Net training loss, converging to roughly 0.07 to 0.09. Both models optimise cleanly, which is what makes the boundary difference attributable to the gates rather than to training.', alt: 'Attention U-Net training loss curves' },
+    ],
     links: [
-      { label: 'Code', url: `${GH}/BraTS-2021`, kind: 'repo' },
+      { label: 'Code', url: GH + '/BraTS-2021', kind: 'repo' },
       { label: 'BraTS 2021', url: 'https://www.kaggle.com/datasets/dschettler8845/brats-2021-task1', kind: 'dataset' },
     ],
   },
