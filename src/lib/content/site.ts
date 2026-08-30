@@ -120,9 +120,10 @@ export const education = [
   {
     degree: 'M.S. in Computer Vision',
     org: 'University of Central Florida',
-    period: 'Spring 2025 to December 2026',
+    url: 'https://www.cs.ucf.edu/master-of-science-in-computer-vision/',
+    period: 'January 2025 to December 2026',
     detail:
-      'GPA 3.889 out of 4.00. Advised by Dr. Niels Da Vitoria Lobo. Thesis on continuous diffeomorphic registration with implicit neural velocity fields.',
+      'GPA 3.889 out of 4.00. Academic advisor Dr. Niels Da Vitoria Lobo. Thesis on continuous diffeomorphic registration with implicit neural velocity fields.',
     courses: [
       'CAP 5516 Medical Image Computing',
       'CAP 5610 Machine Learning',
@@ -139,6 +140,7 @@ export const education = [
   {
     degree: 'B.E. in Electronics and Communication Engineering',
     org: 'Visvesvaraya Technological University',
+    url: 'https://vtu.ac.in/en/',
     period: '2019 to 2023',
     detail:
       'GPA 3.50 out of 4.00. Sampling theory, reconstruction and projection geometry, which I thought at the time was the dry part of the syllabus and which turned out to be the foundation for everything since.',

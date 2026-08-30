@@ -106,7 +106,18 @@ export default function AboutPage() {
                 <h3 className="font-display text-lg font-semibold leading-snug">{e.degree}</h3>
                 <span className="font-mono text-[11px] text-faint">{e.period}</span>
               </div>
-              <p className="mt-1 text-sm text-accent">{e.org}</p>
+              {e.url ? (
+                <a
+                  href={e.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-1 inline-block text-sm text-accent underline-offset-4 transition-colors hover:underline"
+                >
+                  {e.org}
+                </a>
+              ) : (
+                <p className="mt-1 text-sm text-accent">{e.org}</p>
+              )}
               <p className="mt-3 text-sm leading-relaxed text-muted">{e.detail}</p>
               <p className="eyebrow mt-5">Coursework</p>
               <ul className="mt-2 space-y-1.5">
