@@ -10,7 +10,7 @@ import Marquee from '@/components/ui/Marquee';
 import FigureCard from '@/components/ui/FigureCard';
 import { research, nextDirection } from '@/lib/content/research';
 import { projectDetails } from '@/lib/content/project-details';
-import { notes } from '@/lib/content/notes';
+import { notesByDate } from '@/lib/content/notes';
 import { about, experience, skillGroups } from '@/lib/content/site';
 import { originTeaser, currentlyDoing } from '@/lib/content/personal';
 
@@ -274,7 +274,7 @@ export default function HomePage() {
         lead="Longer pieces on how the method came together, what the measurements said, and the experimental habits I picked up on the way."
       >
         <div className="grid gap-5 md:grid-cols-3">
-          {notes.slice(0, 3).map((n, i) => (
+          {notesByDate.slice(0, 3).map((n, i) => (
             <Reveal key={n.id} delay={i * 0.07}>
               <Link href={n.externalUrl ?? `/notes/${n.id}`} className="card card-hover flex h-full flex-col p-6">
                 <div className="flex items-center gap-3 font-mono text-[11px] text-faint">
@@ -289,7 +289,7 @@ export default function HomePage() {
           ))}
         </div>
         <Reveal className="mt-8">
-          <ArrowLink href="/notes">All {notes.length} pieces</ArrowLink>
+          <ArrowLink href="/notes">All {notesByDate.length} pieces</ArrowLink>
         </Reveal>
       </Section>
 

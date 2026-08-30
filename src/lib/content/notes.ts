@@ -167,3 +167,24 @@ export const notes: NoteType[] = [
     ],
   },
 ];
+
+const MONTHS = [
+  'january', 'february', 'march', 'april', 'may', 'june',
+  'july', 'august', 'september', 'october', 'november', 'december',
+];
+
+/** 'August 2026' becomes 202607, so newest first is a numeric sort. */
+export function noteOrder(note: NoteType): number {
+  const [month, year] = note.date.toLowerCase().split(/\s+/);
+  const m = MONTHS.indexOf(month);
+  return Number(year) * 100 + (m < 0 ? 0 : m);
+}
+
+/**
+ * Newest first.
+ *
+ * Reading order should not depend on where an entry happens to sit in the
+ * array: the essay from May 2025 was declared first and so was appearing above
+ * pieces written over a year later.
+ */
+export const notesByDate: NoteType[] = [...notes].sort((a, b) => noteOrder(b) - noteOrder(a));

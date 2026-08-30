@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 
 import { Section, RevealGroup, Tag } from '@/components/ui/Primitives';
-import { notes } from '@/lib/content/notes';
+import { notesByDate } from '@/lib/content/notes';
 
 export const metadata: Metadata = {
   title: 'Writing',
@@ -27,7 +27,7 @@ export default function NotesPage() {
       lead="Mostly about how the work actually gets done, and about the habits that make a result worth trusting."
     >
       <RevealGroup className="grid gap-5 md:grid-cols-2" variant="up" stagger={0.05}>
-        {notes.map((n) => {
+        {notesByDate.map((n) => {
           const external = Boolean(n.externalUrl);
           const inner = (
             <>

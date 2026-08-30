@@ -58,8 +58,14 @@ export default function AboutPage() {
       {/* ------------------------------------------------------- why a PhD */}
       <div className="border-y border-line bg-sunken">
         <Section id="doctorate" eyebrow={phdMotivation.eyebrow} title={phdMotivation.title}>
+          {/* Two balanced columns rather than one prose measure. max-w-prose
+              in a full width section left the right half of the page empty,
+              which is the same fault the work page had. */}
           <Reveal>
-            <Prose blocks={phdMotivation.paragraphs} className="max-w-prose" />
+            <Prose
+              blocks={phdMotivation.paragraphs}
+              className="lg:columns-2 lg:gap-x-12"
+            />
           </Reveal>
 
           <div id="learning" className="mt-14 scroll-mt-24">
