@@ -157,10 +157,17 @@ export default function WorkClient() {
                       {r.honesty && (
                         <div className="card mt-10 p-6 md:p-7">
                           <p className="eyebrow">Scope, and what is still open</p>
-                          {/* one readable measure rather than a second set of
-                              columns: balancing three paragraphs left a tail as
-                              long as the tail it was meant to remove */}
-                          <Prose blocks={r.honesty} className="mt-4 max-w-prose" />
+                          {/* One column per caveat. max-w-prose left the right
+                              half of a full width card empty, and balancing two
+                              columns left a tail; three roughly equal paragraphs
+                              in three columns fill it evenly. */}
+                          <div className="mt-4 grid gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
+                            {r.honesty.map((para) => (
+                              <p key={para.slice(0, 28)} className="text-sm leading-relaxed text-muted">
+                                {para}
+                              </p>
+                            ))}
+                          </div>
                         </div>
                       )}
 

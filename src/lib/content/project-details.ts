@@ -113,6 +113,7 @@ export const projectDetails: ProjectDetailType[] = [
       { label: 'Trainable weights', value: '1.04%', detail: '6.69M of 643.7M', highlight: true },
     ],
     gallery: [
+      { src: '/images/projects/samlora-sample.webp', caption: 'An H&E stained tile with its ground truth instance mask. Nuclei are small, densely packed and frequently touching, which is exactly the regime where a promptable segmenter merges neighbours.', alt: 'H and E stained histopathology tile beside its ground truth mask' },
       { src: '/images/projects/samlora-prediction.webp', caption: 'Input tile, ground truth instances and prediction on a held out fold.', alt: 'Nuclei segmentation prediction' },
       { src: '/images/projects/samlora-dice.webp', caption: 'Dice across folds and epochs.', alt: 'Dice curve' },
       { src: '/images/projects/samlora-aji.webp', caption: 'Aggregated Jaccard Index, which penalises merged instances.', alt: 'AJI curve' },
@@ -149,6 +150,8 @@ export const projectDetails: ProjectDetailType[] = [
       { label: 'Whole tumour HD95', value: '8.85 mm' },
     ],
     gallery: [
+      { src: '/images/projects/unet3d-modalities.webp', caption: 'The four input modalities, FLAIR, T1w, T1gd and T2w, beside the ground truth mask. The tumour is legible in some channels and nearly invisible in others, which is the whole reason the input is multi modal.', alt: 'Four MRI modalities and the ground truth tumour mask' },
+      { src: '/images/projects/unet3d-loss.webp', caption: 'Training loss per fold. It falls from about 0.77 to 0.36 by epoch 16, a 52 percent reduction, so the optimisation itself was healthy even where the validation Dice was not.', alt: 'Training loss curves across folds' },
       { src: '/images/projects/unet3d-prediction.webp', caption: 'Prediction against ground truth on a held out fold.', alt: 'Tumour segmentation prediction' },
       { src: '/images/projects/unet3d-samples.webp', caption: 'Sample volumes across the four MRI modalities.', alt: 'Multi modal MRI samples' },
       { src: '/images/projects/unet3d-dice.webp', caption: 'Dice for enhancing tumour, tumour core and whole tumour across folds.', alt: 'Dice across folds' },
@@ -167,40 +170,18 @@ export const projectDetails: ProjectDetailType[] = [
     year: '2025',
     context: 'CAP 5610 Machine Learning',
     family: 'medical',
-    tags: ['U-Net', 'Attention U-Net', 'BraTS 2021', 'Weights and Biases'],
+    tags: ['U-Net', 'Attention U-Net', 'BraTS 2021', 'Weights and Biases', 'SLURM', 'PyTorch'],
     problem:
       'Attention gates are widely claimed to help segmentation by suppressing irrelevant background activations. Claims like that are easy to accept and harder to test, especially when two papers use different data, different augmentation and different schedules.',
     approach:
       'I built one pipeline that trains either architecture from the same configuration file, with the same data loading, augmentation, schedule and logging, so the only thing that differs between runs is the architecture. Experiment tracking through Weights and Biases, single command execution locally or through SLURM on a cluster.',
     outcome:
-      'A clean side by side comparison on the BraTS 2021 dataset with everything except the architecture held fixed, and a codebase somebody else can actually rerun.',
+      'The deliverable here is the harness rather than a result table. One configuration file selects either architecture over identical data loading, augmentation, schedule and logging, and it runs the same way locally or through SLURM. I did not commit result artefacts for this one, so I report it as the reproducible comparison it is set up to run rather than as findings I can show you.',
     learning:
       'Building the harness before running the comparison is what makes the comparison mean anything. This was the first time I wrote the configuration and logging layer first and the model second, and I have not gone back.',
     links: [
       { label: 'Code', url: `${GH}/BraTS-2021`, kind: 'repo' },
       { label: 'BraTS 2021', url: 'https://www.kaggle.com/datasets/dschettler8845/brats-2021-task1', kind: 'dataset' },
-    ],
-  },
-  {
-    id: 'puma-panoptic',
-    name: 'From nuclei to tissue, a panoptic view of melanoma',
-    blurb:
-      'Coupling instance level nuclei segmentation with semantic tissue segmentation, because assessing tumour infiltrating lymphocytes needs both at once.',
-    year: '2025',
-    context: 'CAP 5516 Medical Image Computing',
-    family: 'medical',
-    tags: ['Mask R-CNN', 'DynUNet', 'Panoptic segmentation', 'PUMA'],
-    problem:
-      'Counting lymphocytes is not enough on its own. What a pathologist needs to know is where those lymphocytes are relative to the tumour, which means you need instance identity for the nuclei and a semantic map of the tissue regions at the same time, over the same tile.',
-    approach:
-      'Two heads over the same data: a Mask R-CNN for nuclei instances and a DynUNet for tissue classes, with the outputs reconciled into a single panoptic view. Separate data loaders and loss formulations, since instance and semantic tasks want different supervision.',
-    outcome:
-      'A working panoptic pipeline over the PUMA melanoma dataset producing both maps and their intersection, which is the representation the downstream clinical question actually needs.',
-    learning:
-      'The clinical question determines the output representation, not the other way around. It is easy to pick a task because it is well posed in the literature and then discover it does not answer anything anyone asked.',
-    links: [
-      { label: 'Code', url: `${GH}/From-Nuclei-to-Tissue-A-Panoptic-Approach-in-Melanoma-Histopathology`, kind: 'repo' },
-      { label: 'PUMA challenge', url: 'https://puma.grand-challenge.org/', kind: 'dataset' },
     ],
   },
   {
@@ -228,6 +209,7 @@ export const projectDetails: ProjectDetailType[] = [
       { label: 'Normal precision', value: '0.96' },
     ],
     gallery: [
+      { src: '/images/projects/pneumonia-classes.webp', caption: 'Class distribution across the train, validation and test splits. The imbalance visible here is what the per class recall later exposes, and what the headline accuracy hides.', alt: 'Bar chart of class distribution across dataset splits' },
       { src: '/images/projects/pneumonia-predictions.webp', caption: 'Test predictions with the model confidence.', alt: 'Chest X-ray predictions' },
       { src: '/images/projects/pneumonia-failures.webp', caption: 'Misclassified cases, which were more informative than the aggregate score.', alt: 'Misclassified radiographs' },
       { src: '/images/projects/pneumonia-confusion.webp', caption: 'Confusion matrix showing the asymmetry between classes.', alt: 'Confusion matrix' },
@@ -256,6 +238,8 @@ export const projectDetails: ProjectDetailType[] = [
     learning:
       'Detect first, then act. A filter that treats every pixel identically is throwing away the information that some of them were fine, and that principle turns up again in every weighted objective I have written since.',
     gallery: [
+      { src: '/images/projects/median-iterations.webp', caption: 'SNR against iteration when the switching filter is applied recursively at 40 percent noise. The gain saturates after four to five passes, so more iterations stop buying anything.', alt: 'SNR versus iteration count for recursive filtering' },
+      { src: '/images/projects/median-noise10.webp', caption: 'Original, corrupted and restored at 10 percent impulse noise.', alt: 'Median filter restoration at ten percent noise' },
       { src: '/images/projects/median-comparison.webp', caption: 'At 30 percent noise: corrupted input, standard median, switching median.', alt: 'Median filter comparison' },
       { src: '/images/projects/median-snr.webp', caption: 'SNR against iteration when the switching filter is applied recursively at 40 percent noise.', alt: 'Recursive SNR plot' },
       { src: '/images/projects/median-table.webp', caption: 'SNR comparison across noise densities.', alt: 'SNR comparison table' },
@@ -282,6 +266,8 @@ export const projectDetails: ProjectDetailType[] = [
       'This is the project that made regularisation intuitive rather than formal. Every prior is a claim about the world, and the Wiener SNR term makes that unusually explicit: change your belief about the noise and you change the answer.',
     gallery: [
       { src: '/images/projects/wiener-comparison.webp', caption: 'Original, Gaussian blur, and the Wiener restoration.', alt: 'Wiener deblurring comparison' },
+      { src: '/images/projects/wiener-table.webp', caption: 'PSNR and SSIM for every blur type, noise setting and restoration mode in one table. The mismatch rows are the interesting ones: a two degree error in the assumed motion angle is visible in both metrics.', alt: 'Table of PSNR and SSIM across all restoration experiments' },
+      { src: '/images/projects/wiener-average.webp', caption: 'Average blur at 9 by 9: blurred input, direct restoration and sequential restoration, all at a noise to signal setting of 0.0001.', alt: 'Average blur restoration comparison' },
       { src: '/images/projects/wiener-motion.webp', caption: 'Motion blur at 33 degrees and its restoration.', alt: 'Motion blur restoration' },
     ],
     links: [{ label: 'Code and report', url: `${GH}/Wiener-Filter`, kind: 'repo' }],
@@ -306,8 +292,8 @@ export const projectDetails: ProjectDetailType[] = [
       'Where your error goes is a property of your basis, not of your compression ratio. This is the intuition I use now to think about why a continuous field and a voxel lattice fail differently on the same anatomy.',
     gallery: [
       { src: '/images/projects/compression-comparison.webp', caption: 'Original against Fourier and Haar at 25 to 1 compression.', alt: 'Compression comparison' },
-      { src: '/images/projects/compression-snr-lena.webp', caption: 'SNR across compression ratios.', alt: 'SNR against compression ratio' },
-      { src: '/images/projects/compression-snr-cameraman.webp', caption: 'The same sweep on a second image.', alt: 'SNR sweep second image' },
+      { src: '/images/projects/compress-snr-lena.webp', caption: 'SNR across compression ratios.', alt: 'SNR against compression ratio' },
+      { src: '/images/projects/compress-snr-cameraman.webp', caption: 'The same sweep on a second image.', alt: 'SNR sweep second image' },
     ],
     links: [{ label: 'Code and report', url: `${GH}/Image-Compression_Fourier-vs-Haar-Wavelets`, kind: 'repo' }],
   },
