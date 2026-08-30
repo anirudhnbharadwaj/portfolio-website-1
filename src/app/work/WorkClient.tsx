@@ -157,11 +157,12 @@ export default function WorkClient() {
                       {r.honesty && (
                         <div className="card mt-10 p-6 md:p-7">
                           <p className="eyebrow">Scope, and what is still open</p>
-                          {/* One column per caveat. max-w-prose left the right
-                              half of a full width card empty, and balancing two
-                              columns left a tail; three roughly equal paragraphs
-                              in three columns fill it evenly. */}
-                          <div className="mt-4 grid gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
+                          {/* Two by two. Three columns stranded the fourth
+                              caveat alone on a second row with two thirds of it
+                              empty, which is what a grid does whenever the item
+                              count is not a multiple of the column count. Four
+                              items in two columns always fill. */}
+                          <div className="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
                             {r.honesty.map((para) => (
                               <p key={para.slice(0, 28)} className="text-sm leading-relaxed text-muted">
                                 {para}

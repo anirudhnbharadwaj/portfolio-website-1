@@ -8,9 +8,7 @@ import { cn } from '@/lib/utils/cn';
  * Collapsed it reads `> $ cd /ANB`. Each initial holds the rest of its own word
  * behind a zero width box, so hovering grows A into Anirudh, N into N, and B
  * into Bharadwaj in one motion rather than swapping one string for another.
- * Widths are given in ch, which is exact in a monospaced face. The base
- * duration and delay are the ones that run when the pointer leaves, so the
- * name holds for a beat and then retracts slowly rather than snapping shut.
+ * Widths are given in ch, which is exact in a monospaced face.
  *
  * Every visible piece is decorative, so whatever this sits inside has to carry
  * the accessible name. The header link does, through aria-label. Without that
@@ -26,9 +24,7 @@ function Rest({ children, ch }: { children: string; ch: string }) {
     <span
       className={cn(
         'inline-block max-w-0 overflow-hidden align-bottom opacity-0',
-        'transition-all duration-[900ms] delay-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
-        'group-hover/mark:delay-0 group-hover/mark:duration-[700ms]',
-        'group-focus-visible/mark:delay-0 group-focus-visible/mark:duration-[700ms]',
+        'transition-all duration-500 ease-out',
         'group-hover/mark:opacity-100 group-focus-visible/mark:opacity-100',
         ch
       )}
