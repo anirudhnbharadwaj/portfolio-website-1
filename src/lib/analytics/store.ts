@@ -31,8 +31,12 @@ export type TrackedEvent = {
   visitor?: string;
 };
 
-const KV_URL = process.env.KV_REST_API_URL;
-const KV_TOKEN = process.env.KV_REST_API_TOKEN;
+// Vercel KV moved to the Marketplace and is now Upstash behind the scenes, so
+// which pair of names gets injected depends on how the store was connected.
+// Accepting both means a correctly connected database is never ignored because
+// of naming, which would show up only as analytics silently recording nothing.
+const KV_URL = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
+const KV_TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 const KV_KEY = 'portfolio:events';
 
 // process.cwd() is wherever the server happened to be launched from, which is
