@@ -306,7 +306,7 @@ export default function HomePage() {
             <Reveal delay={0.1}>
               <div className="portrait card overflow-hidden">
                 <Image
-                  src="/images/headshot-duotone.webp"
+                  src="/images/headshot-grayscale.webp"
                   alt="Anirudh N Bharadwaj"
                   width={1800}
                   height={2250}

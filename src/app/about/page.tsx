@@ -22,7 +22,7 @@ export default function AboutPage() {
           <Reveal variant="left">
             <div className="portrait card overflow-hidden">
               <Image
-                src="/images/headshot-duotone.webp"
+                src="/images/headshot-grayscale.webp"
                 alt="Anirudh Narasimha Bharadwaj"
                 width={1800}
                 height={2250}

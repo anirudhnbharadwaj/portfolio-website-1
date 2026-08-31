@@ -23,7 +23,7 @@ export const imageSizes: Record<string, [number, number]> = {
   '/images/figures/resolution-agnostic.webp': [1400, 914],
   '/images/figures/teaser-pareto.webp': [1210, 799],
   '/images/headshot-color.webp': [2000, 2500],
-  '/images/headshot-duotone.webp': [2000, 2500],
+  '/images/headshot-grayscale.webp': [2000, 2500],
   '/images/projects/attn-boxplot-dice.webp': [1200, 600],
   '/images/projects/attn-loss-attn.webp': [1200, 600],
   '/images/projects/attn-loss-std.webp': [1200, 600],

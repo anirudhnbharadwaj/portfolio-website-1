@@ -232,7 +232,7 @@
     background-size: 100% 1px;
   }
 
-  /* the portrait: duotone at rest, true colour on hover */
+  /* the portrait: grayscale at rest, true colour on hover */
   .portrait {
     position: relative;
     overflow: hidden;
