@@ -234,6 +234,31 @@ export function ArrowLink({
  * Renders the authored paragraph arrays. A leading '## ' is a subheading and a
  * leading '> ' is a pull quote, matching the convention in the content files.
  */
+/**
+ * Inline emphasis for prose blocks: `**bold**` and `*italic*`.
+ *
+ * Deliberately this small. A full markdown parser would pull a dependency and
+ * a runtime cost onto text that is authored in this repo by one person, and
+ * the two marks below are the only ones any of it uses. Anything unmatched is
+ * left as literal text rather than silently swallowed.
+ */
+export function emphasise(text: string, key: number) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={`${key}-${i}`} className="font-semibold text-ink">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={`${key}-${i}`}>{part.slice(1, -1)}</em>;
+    }
+    return part;
+  });
+}
+
 export function Prose({ blocks, className }: { blocks: string[]; className?: string }) {
   return (
     <div className={cn('space-y-4', className)}>
@@ -244,7 +269,7 @@ export function Prose({ blocks, className }: { blocks: string[]; className?: str
               key={i}
               className="pt-4 font-display text-xl font-semibold leading-snug text-ink"
             >
-              {block.slice(3)}
+              {emphasise(block.slice(3), i)}
             </h3>
           );
         }
@@ -254,13 +279,13 @@ export function Prose({ blocks, className }: { blocks: string[]; className?: str
               key={i}
               className="border-l-2 border-accent bg-accent-soft/40 py-3 pl-5 pr-4 font-display text-lg italic leading-relaxed text-ink"
             >
-              {block.slice(2)}
+              {emphasise(block.slice(2), i)}
             </blockquote>
           );
         }
         return (
           <p key={i} className="prose-body">
-            {block}
+            {emphasise(block, i)}
           </p>
         );
       })}

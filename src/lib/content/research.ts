@@ -71,12 +71,12 @@ export const research: ResearchType[] = [
       'Because the field is genuinely a function, the deformation can be re-queried at any output resolution after training. I built instruments to verify that rather than assert it: field continuity divergence, super Nyquist spectral energy, and a finite difference to automatic differentiation Jacobian convergence certificate whose relative error falls from 0.26 to 0.023 as the step shrinks.',
     ],
     honesty: [
-      'Topology is empirical, not guaranteed. The deformation is near fold free rather than provably diffeomorphic: at the reported operating point roughly 1e-4 percent of voxels have a non positive Jacobian determinant under central differences, and the minimum determinant is negative. The paper states this plainly rather than claiming a guarantee the discretisation does not provide.',
+      '**Topology is empirical, not guaranteed.** The deformation is near fold free rather than provably diffeomorphic: at the reported operating point roughly 1e-4 percent of voxels have a non positive Jacobian determinant under central differences, and the minimum determinant is negative. The paper states this plainly rather than claiming a guarantee the discretisation does not provide.',
       'Continuous query concerns the decoder output, not the input. The encoder and correlation pyramid still run at the training resolution, so robustness to different input voxel spacings and to anisotropic acquisition is not something this paper demonstrates. Establishing it means training and testing across isotropic and anisotropic spacings with every baseline held to the same protocol, which is the direction described below.',
       'The comparisons in the analysis section are associations. A matched lattice control, sharing the loss, the integrator, the data and the schedule, is what separates the representation from the training objective, and on isotropic 1 mm brain MRI the two are close.',
       'NePhi is not in the comparison, and it is the closest published work to mine: a neural deformation field that is likewise approximately rather than provably diffeomorphic. Its repository lists pretrained weights and evaluation scripts as not yet released and ships a lung configuration, so including it fairly means training from scratch on IXI at the tuning budget every other method here received. Queued, rather than quietly omitted.',
-      'The headline is atlas to subject registration, and it is not the only task in the paper. On subject to subject pairwise registration QueryPhi comes second at 0.7750, behind TransMorph-bspl at 0.7847 and ahead of everything else. Saying first of ten without that qualifier would be selecting the task that flatters the result.',
-      'The zero shot transfer is likewise not a clean sweep. TransMorph scores 0.008 higher than QueryPhi on raw OASIS Dice. It pays for it with 0.86 percent folded voxels against 0.0003, so the deformation is not physically admissible, but on the overlap number alone it wins and the comparison should say so.',
+      'The headline is atlas to subject registration, and it is not the only task in the paper. On subject to subject pairwise registration QueryPhi **comes second at 0.7750**, behind TransMorph-bspl at 0.7847 and ahead of everything else. Saying first of ten without that qualifier would be selecting the task that flatters the result.',
+      'The zero shot transfer is likewise not a clean sweep. TransMorph scores 0.008 higher than QueryPhi on raw OASIS Dice. It pays for it with 0.86 percent folded voxels against 0.0003, so the deformation is not physically admissible, but **on the overlap number alone it wins** and the comparison should say so.',
     ],
     learnings: [
       'A control that shares everything except the one thing you are claiming credit for is worth more than another baseline comparison.',
@@ -120,7 +120,14 @@ export const research: ResearchType[] = [
     summary:
       'About 12,000 curated video and query pairs organised into an interaction aware taxonomy, an evaluation harness spanning 11 models, and a diagnostic breakdown showing what a single accuracy number averages away.',
     cover: '/images/projects/vista-teaser.webp',
-    tags: ['Vision language models', 'Benchmark design', 'Evaluation harness', 'Diagnostics'],
+    tags: [
+      'Vision language models',
+      'Benchmark design',
+      'Evaluation harness',
+      'Spatio-temporal reasoning',
+      'Taxonomy design',
+      'Diagnostics',
+    ],
     metrics: [
       { label: 'Curated pairs', value: '~12K', detail: 'video and query', highlight: true },
       { label: 'Models evaluated', value: '11', detail: 'state of the art VLMs' },
@@ -175,7 +182,7 @@ export const nextDirection = {
   title: 'Input resolution, and anisotropic acquisition',
   paragraphs: [
     'The continuous query in QueryPhi concerns the decoder output. The encoder and the correlation pyramid still run at the resolution the model was trained on, so the paper is explicit that robustness to different input voxel spacings, and to anisotropic acquisition, is not something it demonstrates.',
-    'That gap is the most interesting thing about the result. A continuous field should earn its keep exactly where sampling is the binding constraint, and on 1 mm isotropic brain MRI sampling is generous. Most clinical MRI outside neuroimaging is not: an abdominal sequence might be 1.5 mm in plane and 7 mm between slices, close to five to one.',
+    'That gap is the most interesting thing about the result. A continuous field should earn its keep **exactly where sampling is the binding constraint**, and on 1 mm isotropic brain MRI sampling is generous. Most clinical MRI outside neuroimaging is not: an abdominal sequence might be 1.5 mm in plane and 7 mm between slices, close to five to one.',
     'So the work in progress is a controlled study on a benchmark that contains both, with anisotropy as a dial inside one dataset rather than a difference between datasets, the endpoint pre-specified as topology rather than accuracy, and every method held to the same protocol. Early search level runs are encouraging and are nowhere near the fidelity needed to make the claim, which is why the paper lists this as a limitation rather than a finding.',
   ],
 };

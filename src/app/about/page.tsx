@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Portrait from '@/components/ui/Portrait';
 import { Gamepad2, Telescope, Check, Clapperboard, Mountain } from 'lucide-react';
 
 import { Section, Reveal, RevealGroup, Tag, Prose } from '@/components/ui/Primitives';
@@ -20,29 +20,12 @@ export default function AboutPage() {
       <Section id="origin" className="pb-6">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <Reveal variant="left">
-            <div className="portrait card overflow-hidden">
-              <Image
-                src="/images/headshot-grayscale.webp"
-                alt="Anirudh Narasimha Bharadwaj"
-                width={1800}
-                height={2250}
-                quality={92}
-                sizes="(max-width: 1024px) 90vw, 400px"
-                priority
-                className="h-auto w-full object-cover"
-              />
-              <Image
-                src="/images/headshot-color.webp"
-                alt=""
-                aria-hidden
-                width={1800}
-                height={2250}
-                quality={92}
-                sizes="(max-width: 1024px) 90vw, 400px"
-                className="portrait-color h-full w-full object-cover"
-              />
-            </div>
-            <p className="mt-3 font-mono text-[11px] text-faint">Hover for colour.</p>
+            <Portrait
+              alt="Anirudh Narasimha Bharadwaj"
+              sizes="(max-width: 1024px) 90vw, 400px"
+              priority
+            />
+            <p className="mt-3 font-mono text-[11px] text-faint">Hover for colour, click to enlarge.</p>
           </Reveal>
 
           <Reveal variant="right" delay={0.08}>

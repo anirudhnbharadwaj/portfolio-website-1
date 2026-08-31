@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Play } from 'lucide-react';
+import { Maximize2, Play } from 'lucide-react';
+
+import Lightbox from '@/components/ui/Lightbox';
 
 /**
  * The timelapse, with a still cover and the capture details.
@@ -11,7 +13,13 @@ import { Play } from 'lucide-react';
  * decoding. Hovering starts playback and crossfades to it; leaving pauses,
  * rewinds and returns to the cover. On touch, where there is no hover, the
  * control stays visible and the first tap plays.
+ *
+ * Expanding gets its own corner control rather than a click on the frame. The
+ * frame is already the play toggle, and one surface cannot mean two things.
  */
+
+const COVER =
+  'The Milky Way core over the treeline at Kissimmee Prairie Preserve State Park, Florida.';
 
 const CAPTURE = [
   { label: 'Camera', value: 'Nikon D5600' },
@@ -28,6 +36,7 @@ export default function AstroGallery() {
   const [playing, setPlaying] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [wantPlay, setWantPlay] = useState(false);
+  const [zoom, setZoom] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Intent is recorded rather than acted on immediately: the source element is
@@ -130,6 +139,15 @@ export default function AstroGallery() {
               <Play className="ml-0.5 h-5 w-5" />
             </span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setZoom(true)}
+            aria-label="View the photograph full size"
+            className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded bg-black/55 text-white opacity-0 backdrop-blur transition-opacity hover:bg-black/75 focus-visible:opacity-100 group-hover:opacity-100 max-md:opacity-80"
+          >
+            <Maximize2 className="h-4 w-4" />
+          </button>
         </div>
 
         <div className="border-t border-line px-4 py-3">
@@ -153,6 +171,17 @@ export default function AstroGallery() {
           </div>
         ))}
       </dl>
+
+      {zoom && (
+        <Lightbox
+          src="/images/astro/cover.webp"
+          alt={COVER}
+          width={1600}
+          height={1066}
+          caption={COVER}
+          onClose={() => setZoom(false)}
+        />
+      )}
     </div>
   );
 }

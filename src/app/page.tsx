@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Portrait from '@/components/ui/Portrait';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
@@ -304,28 +305,11 @@ export default function HomePage() {
               </ArrowLink>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="portrait card overflow-hidden">
-                <Image
-                  src="/images/headshot-grayscale.webp"
-                  alt="Anirudh N Bharadwaj"
-                  width={1800}
-                  height={2250}
-                  quality={92}
-                  sizes="(max-width: 1024px) 70vw, 420px"
-                  className="h-auto w-full object-cover"
-                />
-                <Image
-                  src="/images/headshot-color.webp"
-                  alt=""
-                  aria-hidden
-                  width={1800}
-                  height={2250}
-                  quality={92}
-                  sizes="(max-width: 1024px) 70vw, 420px"
-                  className="portrait-color h-full w-full object-cover"
-                />
-              </div>
-              <p className="mt-3 font-mono text-[11px] text-faint">Hover for colour.</p>
+              <Portrait
+                alt="Anirudh N Bharadwaj"
+                sizes="(max-width: 1024px) 70vw, 420px"
+              />
+              <p className="mt-3 font-mono text-[11px] text-faint">Hover for colour, click to enlarge.</p>
             </Reveal>
           </div>
         </Section>

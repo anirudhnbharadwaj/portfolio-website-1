@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
-import { Reveal, Tag, MetricGrid, ArrowLink, Prose } from '@/components/ui/Primitives';
+import { Reveal, Tag, MetricGrid, ArrowLink, Prose, emphasise } from '@/components/ui/Primitives';
 import Carousel from '@/components/ui/Carousel';
 import FigureCard from '@/components/ui/FigureCard';
 import { research } from '@/lib/content/research';
@@ -165,7 +165,7 @@ export default function WorkClient() {
                           <div className="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
                             {r.honesty.map((para) => (
                               <p key={para.slice(0, 28)} className="text-sm leading-relaxed text-muted">
-                                {para}
+                                {emphasise(para, 0)}
                               </p>
                             ))}
                           </div>
