@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 15" />
   <img src="https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript strict" />
-  <a href="../../actions/workflows/ci.yml"><img src="../../actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/anirudhnbharadwaj/portfolio-website-1/actions/workflows/ci.yml"><img src="https://github.com/anirudhnbharadwaj/portfolio-website-1/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
 ---
