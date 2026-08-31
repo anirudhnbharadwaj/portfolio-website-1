@@ -46,6 +46,7 @@ export default function ContactPage() {
   return (
     <Section
       eyebrow="Contact"
+      as="h1"
       title="Get in touch"
       lead="I am applying for PhD positions starting 2027, and I am glad to talk about the work with anyone who is interested in it."
     >

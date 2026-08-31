@@ -102,6 +102,12 @@ export function Section({
   children,
   className,
   id,
+  /**
+   * Heading level for the title. Defaults to h2 because most sections sit
+   * inside a page that already has an h1, but the top section of a page is
+   * that page's h1 and has to say so.
+   */
+  as: Heading = 'h2',
 }: {
   eyebrow?: string;
   title?: string;
@@ -109,6 +115,7 @@ export function Section({
   children?: React.ReactNode;
   className?: string;
   id?: string;
+  as?: 'h1' | 'h2';
 }) {
   return (
     // scroll-mt keeps an anchored section clear of the sticky header
@@ -117,9 +124,9 @@ export function Section({
         <Reveal className="mb-10 max-w-3xl">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           {title && (
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight md:text-4xl">
+            <Heading className="mt-3 font-display text-3xl font-semibold leading-tight md:text-4xl">
               {title}
-            </h2>
+            </Heading>
           )}
           {lead && <p className="prose-body mt-4 text-[1.05rem]">{lead}</p>}
         </Reveal>

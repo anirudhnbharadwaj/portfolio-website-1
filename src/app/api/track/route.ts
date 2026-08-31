@@ -45,7 +45,7 @@ function deviceOf(ua: string) {
   return 'desktop';
 }
 
-const TYPES = new Set(['pageview', 'click', 'section', 'terminal', 'download']);
+const TYPES = new Set(['pageview', 'click', 'section', 'terminal', 'download', 'dwell']);
 
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;
@@ -75,6 +75,11 @@ export async function POST(req: NextRequest) {
     ts: new Date().toISOString(),
     type: type as TrackedEvent['type'],
     path: String(body.path ?? '/').slice(0, 200),
+    // clamped: a tab left open overnight is not a reading session
+    seconds:
+      typeof body.seconds === 'number' && Number.isFinite(body.seconds)
+        ? Math.max(0, Math.min(3600, Math.round(body.seconds)))
+        : undefined,
     label: body.label ? String(body.label).slice(0, 160) : undefined,
     referrer: body.referrer ? String(body.referrer).slice(0, 200) : undefined,
     // these are added by Vercel and Cloudflare at the edge; country level only

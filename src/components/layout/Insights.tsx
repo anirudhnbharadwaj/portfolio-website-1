@@ -6,10 +6,16 @@ import { usePathname } from 'next/navigation';
 /**
  * Client side collection.
  *
- * Records a page view per route, which sections were actually read, and which
- * links and buttons were used. Everything is best effort: failures are swallowed
- * so a blocked request never affects the page, and a browser opt out signal
- * stops collection entirely before anything is sent.
+ * Records a page view per route, how long the page was actually visible, which
+ * sections were read, and which links and buttons were used. Everything is best
+ * effort: failures are swallowed so a blocked request never affects the page,
+ * and a browser opt out signal stops collection entirely before anything is
+ * sent.
+ *
+ * Time on page counts only while the tab is visible, so a page left open in a
+ * background tab does not read as an hour of attention. It is sent with
+ * sendBeacon where available, because a normal fetch started during unload is
+ * not guaranteed to leave.
  */
 
 function optedOut() {
@@ -43,6 +49,11 @@ export default function Insights() {
   const pathname = usePathname();
   const seen = useRef<Set<string>>(new Set());
 
+  // visible milliseconds on the current route
+  const shown = useRef<number>(Date.now());
+  const total = useRef(0);
+  const sent = useRef(false);
+
   // one page view per route change
   useEffect(() => {
     if (!pathname) return;
@@ -52,6 +63,58 @@ export default function Insights() {
       referrer: typeof document !== 'undefined' ? document.referrer : undefined,
     });
     seen.current = new Set();
+  }, [pathname]);
+
+  // how long this route was actually looked at
+  useEffect(() => {
+    if (!pathname) return;
+
+    shown.current = Date.now();
+    total.current = 0;
+    sent.current = false;
+
+    const bank = () => {
+      if (shown.current) {
+        total.current += Date.now() - shown.current;
+        shown.current = 0;
+      }
+    };
+
+    const report = () => {
+      if (sent.current) return;
+      bank();
+      const seconds = Math.round(total.current / 1000);
+      if (seconds < 2) return; // a bounce is not a reading session
+      sent.current = true;
+      const payload = JSON.stringify({ type: 'dwell', path: pathname, seconds });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }));
+          return;
+        }
+      } catch {
+        /* fall through to the fetch below */
+      }
+      send({ type: 'dwell', path: pathname, seconds });
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        bank();
+        report();
+      } else if (!shown.current) {
+        shown.current = Date.now();
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', report);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', report);
+      report(); // route change counts as leaving this page
+    };
   }, [pathname]);
 
   // which sections were actually reached, reported once each per page

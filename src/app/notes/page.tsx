@@ -23,6 +23,7 @@ export default function NotesPage() {
   return (
     <Section
       eyebrow="Notes"
+        as="h1"
       title="Writing"
       lead="Mostly about how the work actually gets done, and about the habits that make a result worth trusting."
     >

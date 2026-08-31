@@ -16,9 +16,11 @@ import path from 'path';
 
 export type TrackedEvent = {
   ts: string;
-  type: 'pageview' | 'click' | 'section' | 'terminal' | 'download';
+  type: 'pageview' | 'click' | 'section' | 'terminal' | 'download' | 'dwell';
   path: string;
   label?: string;
+  /** seconds spent with the page visible, sent once when it is left */
+  seconds?: number;
   referrer?: string;
   /** coarse only: country and region, never a precise position */
   country?: string;
