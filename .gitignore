@@ -16,3 +16,9 @@ next-env.d.ts
 
 # local analytics store
 .data
+
+# added by vercel link
+.vercel
+.env*
+# but the template has to stay visible to anyone cloning this
+!.env.example
