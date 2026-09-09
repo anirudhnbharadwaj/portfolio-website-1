@@ -63,7 +63,7 @@ export const experience = [
     summary:
       'First author on QueryPhi, a continuous diffeomorphic registration model currently under review at NeurIPS 2026, and on the anisotropy study that followed it.',
     points: [
-      'Designed and implemented QueryPhi end to end: a 5.5M parameter model that decodes a coordinate continuous stationary velocity field with a modulated SIREN over a three level correlation pyramid, integrated by scaling and squaring.',
+      'Designed and implemented QueryPhi end to end: a 5.51M parameter model that decodes a coordinate continuous stationary velocity field with a modulated SIREN over a three level correlation pyramid, integrated by scaling and squaring.',
       'Trained fully unsupervised on dual H100 nodes, with MIND-SSC, multi window local cross correlation and a confidence weighted correspondence objective. Segmentation labels are used only for scoring.',
       'Reached the highest mean Dice of all ten evaluated methods on IXI atlas registration at 0.7726, and transferred zero shot to OASIS with the best boundary accuracy in that comparison.',
       'Built the first quantitative instruments for continuity in neural deformation fields, since every paper in this line asserts continuity and none of them measure it.',
