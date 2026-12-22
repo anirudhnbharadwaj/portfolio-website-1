@@ -86,7 +86,7 @@ export const research: ResearchType[] = [
       { src: '/images/figures/architecture.webp', caption: 'INR-Flow. A shared encoder feeds a coarse-to-fine correlation pyramid, a modulated SIREN decodes the velocity at each coordinate, and scaling and squaring integrates it into the deformation.', alt: 'INR-Flow architecture diagram' },
     ],
     links: [
-      { label: 'INR-Flow on GitHub', url: 'https://github.com/anirudhnbharadwaj/INR-Flow', kind: 'repo' },
+      { label: 'INR-Flow on GitHub', url: 'https://github.com/anirudhnbharadwaj/INR-Flow-Registration', kind: 'repo' },
       { label: 'Request the manuscript', url: 'mailto:anirudhbharadwaj13@gmail.com?subject=INR-Flow%20manuscript', kind: 'paper' },
       { label: 'IXI dataset', url: 'https://brain-development.org/ixi-dataset/', kind: 'dataset' },
       { label: 'OASIS dataset', url: 'https://www.oasis-brains.org/', kind: 'dataset' },
