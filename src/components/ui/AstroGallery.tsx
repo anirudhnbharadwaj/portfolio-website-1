@@ -28,7 +28,7 @@ const CAPTURE = [
   { label: 'Exposure', value: '30 sec' },
   { label: 'ISO', value: '1000' },
   { label: 'Mode', value: 'Manual' },
-  { label: 'Metering', value: 'Centre weighted average' },
+  { label: 'Metering', value: 'Center weighted average' },
   { label: 'Exposure bias', value: '0 step' },
 ];
 

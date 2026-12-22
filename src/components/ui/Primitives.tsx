@@ -243,7 +243,7 @@ export function ArrowLink({
  * the two marks below are the only ones any of it uses. Anything unmatched is
  * left as literal text rather than silently swallowed.
  */
-export function emphasise(text: string, key: number) {
+export function emphasize(text: string, key: number) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return parts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
@@ -270,7 +270,7 @@ export function Prose({ blocks, className }: { blocks: string[]; className?: str
               key={i}
               className="pt-4 font-display text-xl font-semibold leading-snug text-ink"
             >
-              {emphasise(block.slice(3), i)}
+              {emphasize(block.slice(3), i)}
             </h3>
           );
         }
@@ -280,7 +280,7 @@ export function Prose({ blocks, className }: { blocks: string[]; className?: str
               key={i}
               className="border-l-2 border-accent bg-accent-soft/40 py-3 pl-5 pr-4 font-display text-lg italic leading-relaxed text-ink"
             >
-              {emphasise(block.slice(2), i)}
+              {emphasize(block.slice(2), i)}
             </blockquote>
           );
         }
@@ -298,7 +298,7 @@ export function Prose({ blocks, className }: { blocks: string[]; className?: str
         }
         return (
           <p key={i} className="prose-body">
-            {emphasise(block, i)}
+            {emphasize(block, i)}
           </p>
         );
       })}

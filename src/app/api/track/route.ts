@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
 
   if (rateLimited(ip)) return NextResponse.json({ ok: false }, { status: 429 });
 
-  // Honour a browser level opt out rather than ignoring it.
+  // Honor a browser level opt out rather than ignoring it.
   if (req.headers.get('dnt') === '1' || req.headers.get('sec-gpc') === '1') {
     return NextResponse.json({ ok: true, skipped: 'opted-out' });
   }

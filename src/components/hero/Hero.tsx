@@ -60,7 +60,7 @@ export default function Hero() {
         {showField && <DeformationPlanes dark={resolvedTheme === 'dark'} />}
       </div>
 
-      {/* Fills the viewport minus the header, with the content centred, so the
+      {/* Fills the viewport minus the header, with the content centered, so the
           first screen is one composition rather than a block of copy followed
           by an empty band before the next section. */}
       <div className="container-page relative z-10 flex min-h-[calc(100svh-4rem)] flex-col justify-center py-14 md:py-16">

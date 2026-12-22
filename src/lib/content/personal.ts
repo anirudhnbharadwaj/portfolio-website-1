@@ -18,10 +18,10 @@ export const originStory = {
   title: 'I came for the mind and stayed for the body carrying it',
   paragraphs: [
     'My undergraduate degree was in electronics and communication engineering, which meant sampling theory, reconstruction, and the question of what you are allowed to conclude from an incomplete measurement. At the time I filed that under the dry part of the syllabus.',
-    'What I actually cared about was consciousness. I wanted to know how something built out of tissue produces an interior life, and MRI was the first instrument I found that let me look at the thing itself rather than argue about it. So I went toward brain imaging for reasons that were, honestly, more philosophical than technical.',
+    'What I actually cared about was consciousness. I wanted to know how something built out of tissue produces an interior life, and MRI was the first instrument I found that let me look at the thing itself rather than argue about it. So I went toward brain imaging for reasons that were more philosophical than technical.',
     'The interest moved. Somewhere between learning how a spin echo works and learning what a Jacobian determinant means, I stopped being fascinated by the mind and started being fascinated by the body carrying it, and by the machinery underneath both. Not only what a method scores, but why it works at all, and what it is quietly assuming while it does.',
-    'That is the habit I have not been able to put down. When something works I want to know which part of it is doing the work. When it fails I want to know whether the model was wrong or the measurement was never going to carry the answer. Most of what I have built since is an attempt to make that question answerable instead of arguable.',
-    'The field I landed in is medical image computing, and I care about the whole of it rather than one corner. Anatomy and what makes it vary between people. Segmentation, registration, reconstruction, and the geometry and optimisation sitting under all three. How an acquisition decides what a method can possibly recover. What a metric is actually measuring when it agrees with you.',
+    'That is the habit I have not been able to put down. When something works I want to know which part of it is doing the work. When a result surprises me I want to know whether the answer came from the model or from the measurement. Most of what I have built since is an attempt to make that question answerable instead of arguable.',
+    'The field I landed in is medical image computing, and I care about the whole of it rather than one corner. Anatomy and what makes it vary between people. Segmentation, registration, reconstruction, and the geometry and optimization sitting under all three. How an acquisition decides what a method can possibly recover. What a metric is actually measuring when it agrees with you.',
     'Registration is where that curiosity currently lives, because it states the thing plainly. Every person has a left putamen; no two are the same shape. A smooth invertible map carrying one anatomy onto another has to do exactly the work of that difference, and **what the map does is the difference**. Atlases, morphometry, longitudinal tracking and label transfer all rest on that one operation. It is quiet infrastructure, and I like that about it.',
     'The sampling theory turned out not to be the dry part. It turned out to be the foundation.',
   ],
@@ -35,8 +35,8 @@ export const originTeaser = {
   eyebrow: 'How I got here',
   title: 'I came for the mind and stayed for the body carrying it',
   paragraphs: [
-    'I went toward brain imaging for reasons that were more philosophical than technical, and the interest moved once I arrived. What holds me now is anatomy, and the geometry and optimisation sitting underneath the methods that measure it.',
-    'The habit I cannot put down is wanting to know which part of a result is doing the work. Most of what I have built since is an attempt to make that question answerable rather than arguable.',
+    'I went toward brain imaging for reasons that were more philosophical than technical, and the interest moved once I arrived. What holds me now is anatomy, and the geometry and optimization sitting underneath the methods that measure it.',
+    'The habit I have kept ever since is wanting to know which part of a result is doing the work. Most of what I have built since is an attempt to make that question answerable rather than arguable.',
   ],
 };
 
@@ -45,15 +45,15 @@ export const phdMotivation = {
   title: 'I want the time to do this properly',
   paragraphs: [
     'A doctorate is not the only way to work on hard problems, and I thought about that for a while before deciding. What settled it is that the questions I have ended up caring about are *the slow kind*. They need a control built before the result is believed, an instrument built before the property is claimed, and the freedom to spend a month establishing that something is true. That is what a PhD is for.',
-    'Before graduate school I spent two years building medical device software, including a real time engine processing 100 Hz sensor streams and the ISO 13485 calibration and quality control tooling around it. That work taught me something no paper had. The distance between a method that works on curated data and a method somebody can use on a patient is enormous, and it is almost entirely invisible from inside a lab. I would like to spend a decade closing parts of that distance rather than admiring it.',
-    'The specific thing I want to get good at is building models of anatomy that are continuous, physically constrained, and honest about their own uncertainty, then establishing where those properties actually matter rather than **where they merely sound impressive**. My own work has already made that distinction concrete: holding one training setup fixed across five networks showed exactly what the objective contributes and what the network contributes.',
-    'The reason is concrete rather than aesthetic. Someone reading a longitudinal study deserves to know which part of a measured change is real and which part is the algorithm being confidently wrong. A deformation field that could report where it should not be trusted would change how these methods get used, because the case nobody catches is never the obvious failure. It is the warp that is smooth, plausible and quietly incorrect.',
-    'I am not attached to one organ or one modality, and I would rather not become so this early. The problems I find interesting are the ones where the measurement is incomplete and the physics is not optional: sparse views, limited angles, undersampled acquisition, anisotropic sampling. Those are the same inverse problem wearing different clothes, and they show up nearly everywhere in medical imaging. Learning to recognise that shape across domains seems more useful to me than learning one domain very well and nothing else.',
+    'Before graduate school I spent two years building medical device software, including a real-time engine processing 100 Hz sensor streams and the ISO 13485 calibration and quality control tooling around it. That work taught me something no paper had. The distance between a method that works on curated data and a method somebody can use on a patient is enormous, and it is almost entirely invisible from inside a lab. I would like to spend a decade closing parts of that distance rather than admiring it.',
+    'The specific thing I want to get good at is building models of anatomy that are continuous, physically constrained, and explicit about their own uncertainty, then establishing **where those properties actually matter**. My own work has already made that distinction concrete: holding one training setup fixed across five networks showed exactly what the objective contributes and what the network contributes.',
+    'The reason is concrete rather than aesthetic. Someone reading a longitudinal study deserves to know which part of a measured change is real and which part comes from the algorithm. A deformation field that reports its own confidence would change how these methods get used, because the cases that matter most are the ones that look smooth and plausible.',
+    'I am not attached to one organ or one modality, and I would rather not become so this early. The problems I find interesting are the ones where the measurement is incomplete and the physics is not optional: sparse views, limited angles, undersampled acquisition, anisotropic sampling. Those are the same inverse problem wearing different clothes, and they show up nearly everywhere in medical imaging. Learning to recognize that shape across domains seems more useful to me than learning one domain very well and nothing else.',
   ],
   wantToLearn: [
     {
-      title: 'Physics constrained modelling',
-      body: 'My regularisers are already borrowed physics: kinetic energy, bending energy, a log barrier holding the Jacobian positive. Replacing a generic smoothness prior with the governing equations of the tissue itself is the natural next step, and it is the direction I most want to build in.',
+      title: 'Physics-constrained modeling',
+      body: 'My regularizers are already borrowed physics: kinetic energy, bending energy, a log barrier holding the Jacobian positive. Replacing a generic smoothness prior with the governing equations of the tissue itself is the natural next step, and it is the direction I most want to build in.',
     },
     {
       title: 'Calibrated uncertainty',
@@ -61,7 +61,7 @@ export const phdMotivation = {
     },
     {
       title: 'Reconstruction from incomplete measurements',
-      body: 'Sparse view, limited angle, undersampled k-space, anisotropic acquisition. These are the same inverse problem in different clothes, and low field MRI enhancement is where I am working on it now.',
+      body: 'Sparse view, limited angle, undersampled k-space, anisotropic acquisition. These are the same inverse problem in different clothes, and low-field MRI enhancement is where I am working on it now.',
     },
     {
       title: 'Learning across modalities and scales',
@@ -87,7 +87,7 @@ export const gaming = {
   title: 'Where I go when I am not working',
   body: [
     'Games are the one place I get genuinely unsupervised. Not a break from thinking so much as a different room to think in, with no reviewers and no one to convince.',
-    'What I keep going back to is anything that trusts me to be somewhere and work it out. Sekiro, which is only ever about paying attention. Ghost of Tsushima, for what it does with quiet. The Last of Us. Prototype, which I loved for less defensible reasons. An open world I can get lost in for an evening is close to my favourite thing there is. Marvel Rivals, Valorant and League happen too, though mostly those are an excuse to be around friends.',
+    'What I keep going back to is anything that trusts me to be somewhere and work it out. Sekiro, which is only ever about paying attention. Ghost of Tsushima, for what it does with quiet. The Last of Us. Prototype, which I loved for less defensible reasons. An open world I can get lost in for an evening is close to my favorite thing there is. Marvel Rivals, Valorant and League happen too, though mostly those are an excuse to be around friends.',
   ],
 };
 
@@ -104,7 +104,7 @@ export const travel = {
   eyebrow: 'Also true',
   title: 'I travel alone, on purpose',
   body: [
-    'Mountains, weather that most people would call bad, and nights. Somewhere far enough out that the sky is the largest thing in view and there is nothing to do but look at it.',
+    'Mountains, weather that most people would stay in for, and nights. Somewhere far enough out that the sky is the largest thing in view and there is nothing to do but look at it.',
     'The moon, and past it whatever is further out. It is the same pull that has me driving four hours to photograph a part of the galaxy I will never get closer to, and it is where most of my actual thinking gets done.',
   ],
 };
@@ -117,6 +117,6 @@ export const currentlyDoing = [
 
 export const nowStatus = {
   label: 'Currently',
-  value: 'M.S. in Computer Vision, University of Central Florida, graduated 11 December 2026',
+  value: 'M.S. in Computer Vision, University of Central Florida, graduated December 11, 2026',
   seeking: 'Open to PhD positions and research roles in 2027',
 };

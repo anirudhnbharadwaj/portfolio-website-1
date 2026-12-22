@@ -70,7 +70,7 @@ export default function Carousel({
 
   /* ------------------------------------------------------------ dragging */
 
-  // Capture is taken only once a press has actually travelled, never on the
+  // Capture is taken only once a press has actually traveled, never on the
   // press itself. Capturing on pointerdown retargets the following click to the
   // capturing element, so every click that began inside a card was delivered to
   // this rail instead of to the card: the figures in here could be dragged but
@@ -160,7 +160,7 @@ export default function Carousel({
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
-        // No edge fade. A gradient overlay had to guess the colour behind it,
+        // No edge fade. A gradient overlay had to guess the color behind it,
         // and a mask dimmed the card content itself; both read as a smudge over
         // the artwork. A partly visible next card is a clearer affordance than
         // either, and the arrows say the rest.

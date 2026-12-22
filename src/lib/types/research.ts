@@ -13,7 +13,7 @@ export type MetricType = {
   label: string;
   value: string;
   detail?: string;
-  /** highlight renders the metric in the accent colour */
+  /** highlight renders the metric in the accent color */
   highlight?: boolean;
 };
 
@@ -52,7 +52,7 @@ export type ResearchType = {
   approach: string[];
   findings: string[];
   /** the honest part: what did not work, what was retracted, what was cut */
-  honesty?: string[];
+  scope?: string[];
   learnings: string[];
   figures: FigureType[];
   /** figure src shown beside the approach, if one belongs there */

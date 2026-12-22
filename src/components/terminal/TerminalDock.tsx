@@ -220,7 +220,7 @@ export default function TerminalDock() {
           window.history.replaceState(null, '', `#${hash}`);
         } else {
           router.push(path);
-          // the router does not always honour a fragment on a fresh route
+          // the router does not always honor a fragment on a fresh route
           if (hash) {
             setTimeout(
               () => document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' }),
@@ -250,7 +250,7 @@ export default function TerminalDock() {
             text: `Anirudh N Bharadwaj
 Deep learning for 3D medical imaging.
 M.S. Computer Vision, University of Central Florida, GPA 3.875/4.00,
-graduated 11 December 2026.
+graduated December 11, 2026.
 
 First author of the INR-Flow study, under review at IPMI 2027.
 Designer of BALM, token merging for DINOv3.
@@ -269,7 +269,7 @@ Generative        flow matching, posterior sampling
 Similarity        LNCC, MIND-SSC, NGF, mutual information
 Frameworks        PyTorch, MONAI, Optuna, Weights and Biases
 Statistics        exact paired tests, Holm, subject level bootstrap,
-                  learn then test calibration
+                  learn-then-test calibration
 Infrastructure    Linux, SLURM job arrays, Docker, H100 and A100
 Toolkits          FreeSurfer, ANTs, NiftyReg, SimpleITK
 Imaging           Adobe Lightroom, Photoshop, Premiere Pro, FFmpeg
@@ -289,7 +289,7 @@ Type 'skills' to open the full toolkit.`,
   Parameters          5.5M      against 46.8M
   Folded voxels       under 0.001 percent
 
-Zero shot on OASIS, no retraining
+Zero-shot on OASIS, no retraining
   Against a U-Net     188/197   pairs won, +0.014 Dice
 
 BALM, 187 validation patients, BraTS 2023
@@ -316,7 +316,7 @@ Type 'work' for both in full, or 'results' for the numbers.`,
         case 'now':
           return push({
             kind: 'output',
-            text: `Graduated from UCF on 11 December 2026, M.S. in Computer Vision.
+            text: `Graduated from UCF on December 11, 2026, M.S. in Computer Vision.
 INR-Flow study under review at IPMI 2027.
 Extending certified MRI enhancement to flow matching models.
 Open to PhD positions and research roles in 2027.`,
@@ -500,7 +500,7 @@ cv.pdf`,
               : 'sm:inset-auto sm:bottom-5 sm:right-5 sm:h-[520px] sm:w-[min(440px,calc(100vw_-_2.5rem))] sm:rounded-xl'
           )}
         >
-          {/* title bar, lights on the left and the session name centred */}
+          {/* title bar, lights on the left and the session name centered */}
           <div className="relative flex h-9 shrink-0 items-center border-b border-line bg-sunken px-3">
             <div className="group/lights flex items-center gap-2">
               <button

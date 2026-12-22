@@ -22,7 +22,7 @@
 ## What this is
 
 A research portfolio, not a template. Every number on the site (Dice scores, parameter counts,
-folded voxel fractions, case counts) traces back to a manuscript, a report, or a per case CSV, and
+folded voxel fractions, case counts) traces back to a manuscript, a report, or a per-case CSV, and
 each project page states the protocol behind it.
 
 The content lives in typed modules under `src/lib/content/` rather than in a CMS or inline in JSX.
@@ -37,9 +37,9 @@ News lives in `news.ts`, projects in `project-details.ts`, papers in `research.t
 |---|---|
 | `/` | Overview, news, the current paper, selected projects and figures |
 | `/work` | The two papers in full, with figures, scope and protocol |
-| `/projects` and `/projects/[id]` | Twelve projects, led by BALM and identity certified MRI |
+| `/projects` and `/projects/[id]` | Twelve projects, led by BALM and identity-certified MRI |
 | `/notes` and `/notes/[id]` | Writing, newest first |
-| `/about` | Origin, motivation, astrophotography, the non research half |
+| `/about` | Origin, motivation, astrophotography, the non-research half |
 | `/contact` | Ways to get in touch |
 
 Three API routes sit behind it. `/api/track` takes analytics events, `/api/stats` reads them back
@@ -76,11 +76,11 @@ aliases for the `KV_*` pair, because Vercel's Marketplace integration injects th
 
 ## Analytics, and what it deliberately does not collect
 
-Self hosted, about sixty lines, built to answer one question: which parts of this site do people
+Self-hosted, about sixty lines, built to answer one question: which parts of this site do people
 actually read. It records the path, which sections scrolled into view, dwell time, outbound link
 clicks, the referrer, a coarse device class, and country or region.
 
-It does not store IP addresses. There is no email capture, no cross site identifier, and no third
+It does not store IP addresses. There is no email capture, no cross-site identifier, and no third
 party tracker in the payload. A visitor is identified by a hash salted with a value that rotates
 every day, so the same person on two days is two unrelated rows and cannot be followed between
 them. Dwell time is sent with `sendBeacon` so navigating away does not lose the sample, and the
@@ -96,7 +96,7 @@ Some of this was expensive to work out and is easy to undo by accident:
 - The carousel waits until the pointer has actually moved before calling `setPointerCapture`.
   Capturing on `pointerdown` retargets the `click` that follows, which silently broke every figure
   on the site.
-- Colour tokens are defined separately for each theme rather than shared. A single muted grey that
+- Color tokens are defined separately for each theme rather than shared. A single muted gray that
   passed contrast on one background failed it on the other.
 - The footer breaks at `min-[1140px]`, a measured width where both halves fit, not a stock
   breakpoint.
@@ -113,9 +113,9 @@ revalidated for media, `no-store` for API routes.
 
 The previous version of the site is preserved at the `v1-original-site` tag.
 
-## Licence
+## License
 
-There is no licence file here, which means default copyright and all rights reserved. That is
+There is no license file here, which means default copyright and all rights reserved. That is
 intentional for the writing, the figures, the photographs and the research results.
 
 If you want to reuse something structural, like the analytics route, the lightbox or the carousel

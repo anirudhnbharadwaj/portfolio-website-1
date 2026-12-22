@@ -15,7 +15,7 @@ export const hero = {
   tagline: 'Medical imaging models, and the evidence for why they work.',
   description: [
     'I build deep learning methods for 3D medical imaging: deformable registration, generative MRI enhancement, and efficient segmentation with foundation models. I hold an M.S. in Computer Vision from the University of Central Florida.',
-    'My first author paper, under review at IPMI 2027, introduces INR-Flow and establishes what drives accuracy in learned registration. INR-Flow outperforms the strongest of eight retrained baselines on 105 of 115 brain MRI cases, with 12 percent of its parameters.',
+    'My first-author paper, under review at IPMI 2027, introduces INR-Flow and establishes what drives accuracy in learned registration. INR-Flow outperforms the strongest of eight retrained baselines on 105 of 115 brain MRI cases, with 12 percent of its parameters.',
   ],
   quickFacts: [
     { label: 'IXI atlas registration', value: '105 / 115', detail: 'cases won against the strongest baseline' },
@@ -37,7 +37,7 @@ export const about = {
   ],
   /** the one line that belongs beside the architecture figure, and nowhere else */
   method:
-    'INR-Flow encodes both scans with a shared CNN, builds a coarse to fine correlation pyramid, and decodes a stationary velocity field with a feature modulated SIREN. Scaling and squaring integrates that velocity into the deformation. The model has 5.5 million parameters and trains without segmentation labels.',
+    'INR-Flow encodes both scans with a shared CNN, builds a coarse-to-fine correlation pyramid, and decodes a stationary velocity field with a feature-modulated SIREN. Scaling and squaring integrates that velocity into the deformation. The model has 5.5 million parameters and trains without segmentation labels.',
 };
 
 export const experience = [
@@ -47,14 +47,14 @@ export const experience = [
     location: 'Orlando, Florida',
     period: 'January 2026 to present',
     summary:
-      'First author of a controlled study of learned deformable registration, under review at IPMI 2027, and designer of INR-Flow, the model at its centre.',
+      'First author of a controlled study of learned deformable registration, under review at IPMI 2027, and designer of INR-Flow, the model at its center.',
     points: [
-      'Designed and built INR-Flow, a 5.5M parameter model for diffeomorphic 3D brain MRI registration: a correlation pyramid, a feature modulated SIREN decoder and scaling and squaring, trained without labels at full resolution.',
+      'Designed and built INR-Flow, a 5.5M parameter model for diffeomorphic 3D brain MRI registration: a correlation pyramid, a feature-modulated SIREN decoder and scaling and squaring, trained without labels at full resolution.',
       'Outperformed the strongest of eight retrained baselines on 105 of 115 IXI cases (p < 1e-20), with 12 percent of its parameters.',
-      'Compared five backbones from 0.27M to 47M parameters under one objective, dataset and schedule on IXI, CHAOS and zero shot OASIS, with 28 ablations. The shared setup lifts three established models by 0.021 to 0.082 Dice.',
-      'Derived an exact decomposition of any difference between two backbones into an amortized part and an attainable part, using per case refinement that removes 74 to 78 percent of the spread.',
+      'Compared five backbones from 0.27M to 47M parameters under one objective, dataset and schedule on IXI, CHAOS and zero-shot OASIS, with 28 ablations. The shared setup lifts three established models by 0.021 to 0.082 Dice.',
+      'Derived an exact decomposition of any difference between two backbones into an amortized part and an attainable part, using per-case refinement that removes 74 to 78 percent of the spread.',
       'Built one benchmark harness and metric suite for thirteen methods, including ANTs-SyN, NiftyReg, LDDMM, uniGradICON, TransMorph, VoxelMorph and nnFormer, so every comparison is like for like.',
-      'Ran more than 150 multi GPU training runs on H100 and A100 nodes with SLURM, Optuna and Weights and Biases.',
+      'Ran more than 150 multi-GPU training runs on H100 and A100 nodes with SLURM, Optuna and Weights and Biases.',
     ],
     tags: ['PyTorch', 'Diffeomorphic registration', 'SIREN', 'SLURM', 'H100', 'Optuna'],
   },
@@ -72,18 +72,18 @@ export const experience = [
     tags: ['Teaching', 'Computer vision', 'Projective geometry', 'CNNs'],
   },
   {
-    role: 'Research Assistant, Vision Language Evaluation',
+    role: 'Research Assistant, Vision-Language Evaluation',
     org: 'Center for Research in Computer Vision, UCF',
     location: 'Orlando, Florida',
     period: 'August 2025 to January 2026',
     summary:
-      'Co-author on VISTA, an interaction aware benchmark for spatio-temporal understanding in vision language models, at the CVPR 2026 PVUW workshop.',
+      'Co-author on VISTA, an interaction-aware benchmark for spatio-temporal understanding in vision-language models, at the CVPR 2026 PVUW workshop.',
     points: [
       'Curated roughly 12,000 video and query pairs into one taxonomy that decomposes a clip into entities, their actions, and the relations between them.',
-      'Built the harness that runs 11 state of the art vision language models end to end, normalises their free form generative output, and scores it automatically.',
+      'Built the harness that runs 11 state-of-the-art vision-language models end to end, normalizes their free-form generative output, and scores it automatically.',
       'Ran the diagnostic breakdown that revealed systematic spatio-temporal biases behind similar aggregate scores.',
     ],
-    tags: ['Vision language models', 'Benchmark design', 'Evaluation'],
+    tags: ['Vision-language models', 'Benchmark design', 'Evaluation'],
   },
   {
     role: 'Computer Vision Engineer',
@@ -91,14 +91,14 @@ export const experience = [
     location: 'Bengaluru, India',
     period: '2023 to 2024',
     summary:
-      'Built and shipped EquiCOG, a real time binocular eye tracking system for oculomotor and vestibular diagnosis, as regulated medical device software.',
+      'Built and shipped EquiCOG, a real-time binocular eye-tracking system for oculomotor and vestibular diagnosis, as regulated medical device software.',
     points: [
-      'Processed 100 Hz synchronised sensor streams from embedded hardware in real time, with live filtering, artifact and dropout rejection, and derived motion metrics.',
-      'Shipped ISO 13485 compliant calibration and quality control tooling whose automated checks flag a bad acquisition while the patient is still in the room rather than a week later, cutting device setup time by 25 percent.',
-      'Built the hardware accelerated FFmpeg pipeline for synchronised video and signal logging, and authored the traceable design and test documentation the standard requires.',
+      'Processed 100 Hz synchronized sensor streams from embedded hardware in real time, with live filtering, artifact and dropout rejection, and derived motion metrics.',
+      'Shipped ISO 13485-compliant calibration and quality control tooling whose automated checks verify an acquisition while the patient is still in the room, cutting device setup time by 25 percent.',
+      'Built the hardware-accelerated FFmpeg pipeline for synchronized video and signal logging, and authored the traceable design and test documentation the standard requires.',
       'Worked side by side with clinicians, and learned what a method needs before somebody can use it on a patient.',
     ],
-    tags: ['OpenCV', 'Real time', 'PyQt', 'FFmpeg', 'ISO 13485'],
+    tags: ['OpenCV', 'Real-time', 'PyQt', 'FFmpeg', 'ISO 13485'],
   },
   {
     role: 'Research Intern, Signal and Data Analysis',
@@ -106,7 +106,7 @@ export const experience = [
     location: 'Bengaluru, India',
     period: '2022 to 2023',
     summary:
-      'Analysed large scale clinical ocular movement recordings and built the pipelines that replaced manual spreadsheet workflows.',
+      'Analyzed large-scale clinical ocular movement recordings and built the pipelines that replaced manual spreadsheet workflows.',
     points: [
       'Built cleaning, feature extraction and batch processing pipelines in NumPy and Pandas over device time series.',
       'Refined the vestibular diagnostic algorithms against real patient recordings rather than synthetic test signals.',
@@ -122,7 +122,7 @@ export const education = [
     url: 'https://www.cs.ucf.edu/master-of-science-in-computer-vision/',
     period: 'January 2025 to December 2026',
     detail:
-      'Graduated 11 December 2026 with a GPA of 3.875 out of 4.00. Thesis on the drivers of learned deformable medical image registration. Academic advisor Dr. Niels Da Vitoria Lobo.',
+      'Graduated December 11, 2026, with a GPA of 3.875 out of 4.00. Thesis on the drivers of learned deformable medical image registration. Academic advisor Dr. Niels Da Vitoria Lobo.',
     courses: [
       'CAP 5516 Medical Image Computing',
       'CAP 5610 Machine Learning',
@@ -159,27 +159,27 @@ export const skillGroups = [
     items: [
       'Deformable and diffeomorphic registration',
       'Stationary velocity fields, scaling and squaring',
-      'LDDMM and B-spline parameterisations',
+      'LDDMM and B-spline parameterizations',
       'Implicit neural representations, SIREN, FiLM modulation',
       'Segmentation: U-Net, Attention U-Net, 3D U-Net, SwinUNETR, DynUNet',
       'Foundation models: DINOv3, SAM, LoRA',
-      'Low field MRI and k-space degradation models',
+      'Low-field MRI and k-space degradation models',
       'Similarity metrics: LNCC, MIND-SSC, NGF, mutual information',
       'FreeSurfer, ANTs, NiftyReg, SimpleITK, MedPy, nibabel',
       'NIfTI and DICOM handling',
     ],
   },
   {
-    title: 'Modelling and mathematics',
+    title: 'Modeling and mathematics',
     items: [
       'Differential geometry of deformations',
       'Jacobian determinants, log Jacobian dispersion',
-      'Variational regularisation: diffusion, bending, kinetic energy, log barrier',
+      'Variational regularization: diffusion, bending, kinetic energy, log barrier',
       'Cost volume and optical flow methods, PWC-Net and RAFT style',
       'Fourier analysis, sampling and reconstruction theory',
       'Wavelets, Haar and multiresolution decomposition',
       'Hessian spectrum and loss landscape analysis',
-      'Heteroscedastic and Bayesian uncertainty modelling',
+      'Heteroscedastic and Bayesian uncertainty modeling',
     ],
   },
   {
@@ -191,9 +191,9 @@ export const skillGroups = [
       'Optuna hyperparameter search',
       'Weights and Biases',
       'TensorBoard',
-      'Multi GPU and distributed training',
+      'Multi-GPU and distributed training',
       'Mixed precision, gradient checkpointing',
-      'LoRA and parameter efficient fine tuning',
+      'LoRA and parameter-efficient fine-tuning',
       'Flow matching and posterior sampling',
       'Token merging for efficient ViTs',
       'Vision transformers, Swin, nnFormer, CoTr',
@@ -205,11 +205,11 @@ export const skillGroups = [
       'Subject level bootstrap confidence intervals',
       'Exact paired sign and Wilcoxon tests',
       'Holm correction over pre-specified families',
-      'Learn then test calibration',
+      'Learn-then-test calibration',
       'Friedman and Nemenyi critical difference ranking',
       'Wilson intervals for rates',
       'Cochran-Armitage trend and logistic interaction tests',
-      'Cross validation and unit of analysis reasoning',
+      'Cross-validation and unit of analysis reasoning',
       'Ablation and attribution design',
     ],
   },
@@ -241,7 +241,7 @@ export const skillGroups = [
       'Reproducible experiment tracking',
       'Regression checks on scientific results',
       'Next.js, React and Tailwind',
-      'Real time 100 Hz embedded sensor pipelines',
+      'Real-time 100 Hz embedded sensor pipelines',
       'PyQt, FFmpeg, ISO 13485 documentation',
     ],
   },
@@ -279,7 +279,7 @@ export const seo = {
     'token merging',
     'DINOv3',
     'flow matching',
-    'low field MRI enhancement',
+    'low-field MRI enhancement',
     'VISTA benchmark',
     'computer vision',
   ],

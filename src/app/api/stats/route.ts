@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
     req.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
 
   if (supplied !== expected) {
-    return NextResponse.json({ error: 'unauthorised' }, { status: 401 });
+    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 
   const events: TrackedEvent[] = await readAll();

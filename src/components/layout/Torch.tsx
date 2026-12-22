@@ -7,9 +7,9 @@ import { useEffect, useRef, useState } from 'react';
  *
  * The earlier version painted a multi stop radial gradient and it ringed. Stops
  * are the problem: at every stop the *slope* of the ramp changes, and the eye
- * picks up that discontinuity as a band even though the colour values are
+ * picks up that discontinuity as a band even though the color values are
  * continuous. Adding more stops moves the rings closer together, it does not
- * remove them, and 8 bit alpha quantisation puts its own contours on top.
+ * remove them, and 8 bit alpha quantization puts its own contours on top.
  *
  * So this does not approximate light with stops. It blurs a solid disc, which
  * is a real Gaussian convolution and has no stops in it at all, which is also

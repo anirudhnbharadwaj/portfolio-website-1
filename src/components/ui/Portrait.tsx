@@ -8,13 +8,13 @@ import Lightbox from '@/components/ui/Lightbox';
 import { cn } from '@/lib/utils/cn';
 
 /**
- * The portrait: grayscale at rest, true colour on hover, full size on click.
+ * The portrait: grayscale at rest, true color on hover, full size on click.
  *
  * It appears on both the home page and the about page, and was duplicated
  * markup in each until the two drifted apart on the image name. It is one
  * component now so they cannot.
  *
- * Expanding shows the colour version rather than the grayscale one. The
+ * Expanding shows the color version rather than the grayscale one. The
  * grayscale is a presentation choice that keeps the page quiet; once someone
  * has deliberately asked to see the photograph there is no reason to keep
  * withholding it.

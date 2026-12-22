@@ -15,7 +15,7 @@ import * as THREE from 'three';
  * bend as smooth curves rather than as straight segments between nodes: the
  * field has a value everywhere, not only at the lattice. The brighter points
  * mark the lattice nodes themselves, which is all a conventional method would
- * have stored. Colour follows the convention of a Jacobian map, cool where the
+ * have stored. Color follows the convention of a Jacobian map, cool where the
  * field is quiet and warm where it is doing work.
  *
  * Every vertex is displaced on the GPU, so the CPU cost per frame is a single

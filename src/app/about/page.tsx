@@ -25,7 +25,7 @@ export default function AboutPage() {
               sizes="(max-width: 1024px) 90vw, 400px"
               priority
             />
-            <p className="mt-3 font-mono text-[11px] text-faint">Hover for colour, click to enlarge.</p>
+            <p className="mt-3 font-mono text-[11px] text-faint">Hover for color, click to enlarge.</p>
           </Reveal>
 
           <Reveal variant="right" delay={0.08}>

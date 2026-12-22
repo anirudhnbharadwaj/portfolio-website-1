@@ -6,7 +6,7 @@ import ProjectsClient from './ProjectsClient';
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'BALM token merging for DINOv3, identity certified MRI enhancement, segmentation, histopathology, foundation model adaptation, and classical image processing written from scratch.',
+    'BALM token merging for DINOv3, identity-certified MRI enhancement, segmentation, histopathology, foundation model adaptation, and classical image processing written from scratch.',
 };
 
 export default function ProjectsPage() {

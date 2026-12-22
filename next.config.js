@@ -20,6 +20,13 @@ module.exports = {
 
   compress: true,
 
+  // the project was published under its British spelling first
+  async redirects() {
+    return [
+      { source: '/projects/colour-transfer', destination: '/projects/color-transfer', permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       {

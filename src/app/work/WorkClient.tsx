@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
-import { Reveal, Tag, MetricGrid, ArrowLink, Prose, emphasise } from '@/components/ui/Primitives';
+import { Reveal, Tag, MetricGrid, ArrowLink, Prose, emphasize } from '@/components/ui/Primitives';
 import Carousel from '@/components/ui/Carousel';
 import FigureCard from '@/components/ui/FigureCard';
 import { research } from '@/lib/content/research';
@@ -97,7 +97,7 @@ export default function WorkClient() {
                   onClick={() => toggle(r.id)}
                   aria-expanded={open}
                   aria-controls={`${r.id}-detail`}
-                  // coloured at rest and quiet on hover, rather than the
+                  // colored at rest and quiet on hover, rather than the
                   // other way round: it is the one thing on the card a reader
                   // is meant to press
                   className={cn(
@@ -154,7 +154,7 @@ export default function WorkClient() {
                         <Prose blocks={r.learnings} className="mt-3" />
                       </div>
 
-                      {r.honesty && (
+                      {r.scope && (
                         <div className="card mt-10 p-6 md:p-7">
                           <p className="eyebrow">Scope and protocol</p>
                           {/* Two by two. Three columns stranded the fourth
@@ -163,9 +163,9 @@ export default function WorkClient() {
                               count is not a multiple of the column count. Four
                               items in two columns always fill. */}
                           <div className="mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2">
-                            {r.honesty.map((para) => (
+                            {r.scope.map((para) => (
                               <p key={para.slice(0, 28)} className="text-sm leading-relaxed text-muted">
-                                {emphasise(para, 0)}
+                                {emphasize(para, 0)}
                               </p>
                             ))}
                           </div>

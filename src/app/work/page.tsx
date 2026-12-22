@@ -7,7 +7,7 @@ import WorkClient from './WorkClient';
 export const metadata: Metadata = {
   title: 'Work',
   description:
-    'INR-Flow and a controlled study of what drives learned image registration, under review at IPMI 2027, and the VISTA benchmark for vision language models, CVPR 2026 Workshop.',
+    'INR-Flow and a controlled study of what drives learned image registration, under review at IPMI 2027, and the VISTA benchmark for vision-language models, CVPR 2026 Workshop.',
 };
 
 export default function WorkPage() {

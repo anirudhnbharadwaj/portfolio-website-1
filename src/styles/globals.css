@@ -8,7 +8,7 @@
   Slate for structure, sky for the accent, carried over from the previous
   site so the identity stays continuous. The warm secondary is deliberate:
   a Jacobian map in registration is a diverging colormap, cool where tissue
-  compresses and warm where it expands, so the site borrows a colour
+  compresses and warm where it expands, so the site borrows a color
   language the work already uses.
 */
 
@@ -38,7 +38,7 @@
   --accent-soft: 224 242 254; /* sky-100 */
 
   /* Filled buttons carry white text, so they need a deeper blue than the
-     link colour. sky-400 was 2.14:1 against white, which is both a contrast
+     link color. sky-400 was 2.14:1 against white, which is both a contrast
      failure and unpleasantly bright; sky-700 is 5.93:1 and much calmer. */
   --accent-solid: 3 105 161;
   --accent-solid-hover: 7 89 133;
@@ -95,7 +95,7 @@
   --accent-hover: 125 211 252;/* sky-300 */
   --accent-soft: 12 37 54;
 
-  /* deliberately much deeper than the link colour, see the note above */
+  /* deliberately much deeper than the link color, see the note above */
   --accent-solid: 3 105 161;
   --accent-solid-hover: 2 132 199;
 
@@ -232,7 +232,7 @@
     background-size: 100% 1px;
   }
 
-  /* the portrait: grayscale at rest, true colour on hover */
+  /* the portrait: grayscale at rest, true color on hover */
   .portrait {
     position: relative;
     overflow: hidden;
@@ -298,10 +298,10 @@
    Instead: a solid disc put through a large blur. That is a real Gaussian
    convolution, it contains no stops to band, and it is close to what a diffuse
    source actually does to light. The disc is a fixed size, so the compositor
-   blurs it once and afterwards only translates it, which is why following the
+   blurs it once and afterward only translates it, which is why following the
    pointer costs a transform and not a repaint.
 
-   The noise layer on top dithers whatever quantisation is left. Scattering the
+   The noise layer on top dithers whatever quantization is left. Scattering the
    steps stochastically is what stops the eye from finding a contour in them. */
 .torch {
   position: fixed;

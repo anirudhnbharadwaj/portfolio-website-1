@@ -8,7 +8,7 @@ export default function NotFound() {
         This coordinate is outside the field of view
       </h1>
       <p className="prose-body mt-4 max-w-md">
-        The continuous field can be queried anywhere. This page, unfortunately, cannot.
+        The continuous field can be queried anywhere. This page sits outside its domain.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
