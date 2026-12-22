@@ -10,18 +10,18 @@ export const siteMeta = {
 };
 
 export const hero = {
-  eyebrow: 'Medical imaging · implicit neural representations · deformable registration',
+  eyebrow: 'Medical imaging · deformable registration · generative MRI enhancement',
   title: 'Anirudh N Bharadwaj',
-  tagline: 'Anatomy as a continuous function, not a grid of numbers.',
+  tagline: 'Medical imaging models, and the evidence for why they work.',
   description: [
-    'I am finishing an M.S. in Computer Vision at the University of Central Florida, where I work on how to represent the deformation between two human bodies. My first author paper, QueryPhi, replaces the fixed voxel lattice that almost every method uses to store that deformation with a field you can evaluate at any coordinate.',
-    'It reaches the highest mean Dice of all ten methods on the IXI brain benchmark using a fraction of the parameters, keeps the warp near fold free, and carries the best boundary accuracy to a cohort it never trained on.',
+    'I build deep learning methods for 3D medical imaging: deformable registration, generative MRI enhancement, and efficient segmentation with foundation models. I hold an M.S. in Computer Vision from the University of Central Florida.',
+    'My first author paper, under review at IPMI 2027, introduces INR-Flow and establishes what drives accuracy in learned registration. INR-Flow outperforms the strongest of eight retrained baselines on 105 of 115 brain MRI cases, with 12 percent of its parameters.',
   ],
   quickFacts: [
-    { label: 'IXI atlas benchmark', value: '1 of 10', detail: 'highest mean Dice, 30 structures' },
-    { label: 'Mean Dice', value: '0.7726', detail: '95% CI 0.769 to 0.776' },
-    { label: 'Model size', value: '5.51M', detail: '8.5 times smaller than the transformers' },
-    { label: 'Folded voxels', value: '0.0001%', detail: 'near fold free, measured' },
+    { label: 'IXI atlas registration', value: '105 / 115', detail: 'cases won against the strongest baseline' },
+    { label: 'INR-Flow', value: '5.5M', detail: 'parameters, against 46.8M' },
+    { label: 'Unseen cohort, OASIS', value: '188 / 197', detail: 'pairs ahead of a matched U-Net' },
+    { label: 'BALM, vision transformer', value: '1.45×', detail: 'faster at the same validation Dice' },
   ],
 };
 
@@ -33,44 +33,43 @@ export const about = {
   title: 'Putting two anatomies into correspondence',
   paragraphs: [
     'Given two scans of different people, deformable registration finds the smooth, invertible map that carries one onto the other. What that map has to do in order to succeed is precisely the difference between those two bodies. Atlases, morphometry, longitudinal studies and label transfer all rest on it.',
-    'The convention is to store that map as a displacement vector at every voxel of a fixed grid. QueryPhi stores it as a function instead, so the deformation has a value at every coordinate rather than only at the grid nodes, and its derivatives come out analytically.',
+    'Learned methods compute that map in a single forward pass, and each new one tends to change the network, the objective and the training schedule together. My work separates them. One objective, one deformation model and one protocol, held fixed across five networks from 0.27 to 47 million parameters, show what the training setup contributes and what the network contributes.',
   ],
   /** the one line that belongs beside the architecture figure, and nowhere else */
   method:
-    'A modulated SIREN decodes the velocity field as a continuous function of coordinates, over a coarse to fine correlation pyramid. Scaling and squaring integrates that velocity into the deformation. The whole model is 5.51 million parameters and trains without ever seeing a segmentation label.',
+    'INR-Flow encodes both scans with a shared CNN, builds a coarse to fine correlation pyramid, and decodes a stationary velocity field with a feature modulated SIREN. Scaling and squaring integrates that velocity into the deformation. The model has 5.5 million parameters and trains without segmentation labels.',
 };
 
 export const experience = [
   {
-    role: 'Teaching Assistant, CAP 4453 Robot Vision',
-    org: 'University of Central Florida',
-    location: 'Orlando, Florida',
-    period: 'Fall 2026',
-    summary:
-      'Teaching assistant for Robot Vision under Dr. Niels Da Vitoria Lobo, the undergraduate computer vision course at UCF.',
-    points: [
-      'Support students through projective geometry, edge and region processing, motion, shading and texture, object detection and recognition, and the convolutional approach to vision.',
-      'Hold office hours, grade programming assignments, and help students debug their first real vision pipelines, which is usually less about the algorithm than about what their data is actually doing.',
-      'Explaining convolution and the image gradient to somebody encountering them for the first time has been the fastest way I have found to notice the gaps in my own understanding.',
-    ],
-    tags: ['Teaching', 'Computer vision', 'Projective geometry', 'CNNs'],
-  },
-  {
-    role: 'Research Assistant, Medical Image Analysis',
+    role: 'Graduate Research Assistant, Medical Image Registration',
     org: 'AI MIND Lab, University of Central Florida',
     location: 'Orlando, Florida',
     period: 'January 2026 to present',
     summary:
-      'First author on QueryPhi, a continuous diffeomorphic registration model currently under review at NeurIPS 2026, and on the anisotropy study that followed it.',
+      'First author of a controlled study of learned deformable registration, under review at IPMI 2027, and designer of INR-Flow, the model at its centre.',
     points: [
-      'Designed and implemented QueryPhi end to end: a 5.51M parameter model that decodes a coordinate continuous stationary velocity field with a modulated SIREN over a three level correlation pyramid, integrated by scaling and squaring.',
-      'Trained fully unsupervised on dual H100 nodes, with MIND-SSC, multi window local cross correlation and a confidence weighted correspondence objective. Segmentation labels are used only for scoring.',
-      'Reached the highest mean Dice of all ten evaluated methods on IXI atlas registration at 0.7726, and transferred zero shot to OASIS with the best boundary accuracy in that comparison.',
-      'Built the first quantitative instruments for continuity in neural deformation fields, since every paper in this line asserts continuity and none of them measure it.',
-      'Wrote a benchmark harness placing thirteen competing methods behind one interface with identical metrics, splits and output schema, so the comparison is genuinely like for like.',
-      'Automated a 150 run experiment matrix with deterministic job generation, SLURM arrays and resumability, plus four parallel Optuna studies of 160 trials across 16 concurrent workers.',
+      'Designed and built INR-Flow, a 5.5M parameter model for diffeomorphic 3D brain MRI registration: a correlation pyramid, a feature modulated SIREN decoder and scaling and squaring, trained without labels at full resolution.',
+      'Outperformed the strongest of eight retrained baselines on 105 of 115 IXI cases (p < 1e-20), with 12 percent of its parameters.',
+      'Compared five backbones from 0.27M to 47M parameters under one objective, dataset and schedule on IXI, CHAOS and zero shot OASIS, with 28 ablations. The shared setup lifts three established models by 0.021 to 0.082 Dice.',
+      'Derived an exact decomposition of any difference between two backbones into an amortized part and an attainable part, using per case refinement that removes 74 to 78 percent of the spread.',
+      'Built one benchmark harness and metric suite for thirteen methods, including ANTs-SyN, NiftyReg, LDDMM, uniGradICON, TransMorph, VoxelMorph and nnFormer, so every comparison is like for like.',
+      'Ran more than 150 multi GPU training runs on H100 and A100 nodes with SLURM, Optuna and Weights and Biases.',
     ],
-    tags: ['PyTorch', 'SIREN', 'Diffeomorphic registration', 'SLURM', 'H100', 'Optuna'],
+    tags: ['PyTorch', 'Diffeomorphic registration', 'SIREN', 'SLURM', 'H100', 'Optuna'],
+  },
+  {
+    role: 'Graduate Teaching Assistant, CAP 4453 Robot Vision',
+    org: 'University of Central Florida',
+    location: 'Orlando, Florida',
+    period: 'Fall 2026',
+    summary:
+      'Teaching assistant to Dr. Niels Da Vitoria Lobo for Robot Vision, the undergraduate computer vision course at UCF.',
+    points: [
+      'Supported students through projective geometry, edge and region processing, motion, shading and texture, object detection and recognition, and convolutional networks.',
+      'Held office hours, graded programming assignments, and helped students build and debug their first vision pipelines.',
+    ],
+    tags: ['Teaching', 'Computer vision', 'Projective geometry', 'CNNs'],
   },
   {
     role: 'Research Assistant, Vision Language Evaluation',
@@ -82,7 +81,7 @@ export const experience = [
     points: [
       'Curated roughly 12,000 video and query pairs into one taxonomy that decomposes a clip into entities, their actions, and the relations between them.',
       'Built the harness that runs 11 state of the art vision language models end to end, normalises their free form generative output, and scores it automatically.',
-      'Ran the diagnostic breakdown that surfaced spatio-temporal patterns which aggregate accuracy had averaged away.',
+      'Ran the diagnostic breakdown that revealed systematic spatio-temporal biases behind similar aggregate scores.',
     ],
     tags: ['Vision language models', 'Benchmark design', 'Evaluation'],
   },
@@ -97,7 +96,7 @@ export const experience = [
       'Processed 100 Hz synchronised sensor streams from embedded hardware in real time, with live filtering, artifact and dropout rejection, and derived motion metrics.',
       'Shipped ISO 13485 compliant calibration and quality control tooling whose automated checks flag a bad acquisition while the patient is still in the room rather than a week later, cutting device setup time by 25 percent.',
       'Built the hardware accelerated FFmpeg pipeline for synchronised video and signal logging, and authored the traceable design and test documentation the standard requires.',
-      'Working next to clinicians taught me how large, and how invisible, the gap is between a method that works on curated data and one somebody can use on a patient.',
+      'Worked side by side with clinicians, and learned what a method needs before somebody can use it on a patient.',
     ],
     tags: ['OpenCV', 'Real time', 'PyQt', 'FFmpeg', 'ISO 13485'],
   },
@@ -123,7 +122,7 @@ export const education = [
     url: 'https://www.cs.ucf.edu/master-of-science-in-computer-vision/',
     period: 'January 2025 to December 2026',
     detail:
-      'GPA 3.889 out of 4.00. Academic advisor Dr. Niels Da Vitoria Lobo. Thesis on continuous diffeomorphic registration with implicit neural velocity fields.',
+      'Graduated 11 December 2026 with a GPA of 3.875 out of 4.00. Thesis on the drivers of learned deformable medical image registration. Academic advisor Dr. Niels Da Vitoria Lobo.',
     courses: [
       'CAP 5516 Medical Image Computing',
       'CAP 5610 Machine Learning',
@@ -143,7 +142,7 @@ export const education = [
     url: 'https://vtu.ac.in/en/',
     period: '2019 to 2023',
     detail:
-      'GPA 3.50 out of 4.00. Sampling theory, reconstruction and projection geometry, which I thought at the time was the dry part of the syllabus and which turned out to be the foundation for everything since.',
+      'GPA 3.50 out of 4.00 (WES evaluation). Sampling theory, reconstruction and projection geometry, which turned out to be the foundation for everything since.',
     courses: [
       'Digital Signal Processing',
       'Digital Image Processing',
@@ -163,7 +162,8 @@ export const skillGroups = [
       'LDDMM and B-spline parameterisations',
       'Implicit neural representations, SIREN, FiLM modulation',
       'Segmentation: U-Net, Attention U-Net, 3D U-Net, SwinUNETR, DynUNet',
-      'Foundation model adaptation: SAM, LoRA',
+      'Foundation models: DINOv3, SAM, LoRA',
+      'Low field MRI and k-space degradation models',
       'Similarity metrics: LNCC, MIND-SSC, NGF, mutual information',
       'FreeSurfer, ANTs, NiftyReg, SimpleITK, MedPy, nibabel',
       'NIfTI and DICOM handling',
@@ -194,6 +194,8 @@ export const skillGroups = [
       'Multi GPU and distributed training',
       'Mixed precision, gradient checkpointing',
       'LoRA and parameter efficient fine tuning',
+      'Flow matching and posterior sampling',
+      'Token merging for efficient ViTs',
       'Vision transformers, Swin, nnFormer, CoTr',
     ],
   },
@@ -201,8 +203,9 @@ export const skillGroups = [
     title: 'Statistics and validation',
     items: [
       'Subject level bootstrap confidence intervals',
-      'Paired Wilcoxon signed rank tests',
+      'Exact paired sign and Wilcoxon tests',
       'Holm correction over pre-specified families',
+      'Learn then test calibration',
       'Friedman and Nemenyi critical difference ranking',
       'Wilson intervals for rates',
       'Cochran-Armitage trend and logistic interaction tests',
@@ -215,7 +218,7 @@ export const skillGroups = [
     items: [
       'Python',
       'MATLAB',
-      'C and C++ fundamentals',
+      'C and C++',
       'TypeScript and JavaScript',
       'Bash and shell automation',
       'LaTeX',
@@ -263,7 +266,7 @@ function siteUrl(): string {
 export const seo = {
   title: 'Anirudh N Bharadwaj | Medical Imaging and Computer Vision',
   description:
-    'M.S. Computer Vision at UCF. First author on QueryPhi, a continuous diffeomorphic registration model under review at NeurIPS 2026, and co-author on the VISTA benchmark at CVPR 2026.',
+    'Deep learning for 3D medical imaging. First author of INR-Flow and a controlled study of learned registration (under review, IPMI 2027), designer of BALM token merging, co-author of the VISTA benchmark (CVPR 2026 Workshop). M.S. in Computer Vision, UCF.',
   keywords: [
     'Anirudh N Bharadwaj',
     'medical image analysis',
@@ -271,11 +274,14 @@ export const seo = {
     'diffeomorphic registration',
     'implicit neural representations',
     'SIREN',
-    'QueryPhi',
     'INR-Flow',
+    'BALM',
+    'token merging',
+    'DINOv3',
+    'flow matching',
+    'low field MRI enhancement',
     'VISTA benchmark',
     'computer vision',
-    'PhD applicant',
   ],
   /* Canonical origin, used for metadataBase, Open Graph and the JSON-LD.
      A hardcoded guess here would put a wrong URL in every social preview and

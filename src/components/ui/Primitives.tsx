@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
+import FigureCard from '@/components/ui/FigureCard';
 import { cn } from '@/lib/utils/cn';
 import type { MetricType } from '@/lib/types/research';
 
@@ -281,6 +282,18 @@ export function Prose({ blocks, className }: { blocks: string[]; className?: str
             >
               {emphasise(block.slice(2), i)}
             </blockquote>
+          );
+        }
+        // '!fig src | caption | alt' places a figure in the running text
+        if (block.startsWith('!fig ')) {
+          const [src, caption, alt] = block.slice(5).split('|').map((s) => s.trim());
+          return (
+            <div key={i} className="py-3">
+              <FigureCard
+                figure={{ src, caption, alt: alt ?? caption }}
+                sizes="(max-width: 768px) 92vw, 680px"
+              />
+            </div>
           );
         }
         return (

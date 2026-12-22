@@ -8,7 +8,7 @@ import { notesByDate } from '@/lib/content/notes';
 export const metadata: Metadata = {
   title: 'Writing',
   description:
-    'Short written pieces on how the work actually gets done: testing your own claim, measuring what everyone else asserts, and reading a result honestly.',
+    'Short pieces on medical imaging research: what drives accuracy in registration, certifying generated MRI, efficient vision transformers, and experiments that explain a result.',
 };
 
 /**

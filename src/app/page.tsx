@@ -11,12 +11,13 @@ import Marquee from '@/components/ui/Marquee';
 import FigureCard from '@/components/ui/FigureCard';
 import { research, nextDirection } from '@/lib/content/research';
 import { projectDetails } from '@/lib/content/project-details';
+import { news } from '@/lib/content/news';
 import { notesByDate } from '@/lib/content/notes';
 import { about, experience, skillGroups } from '@/lib/content/site';
 import { originTeaser, currentlyDoing } from '@/lib/content/personal';
 
 export default function HomePage() {
-  const [queryphi, vista] = research;
+  const [inrflow, vista] = research;
 
   // one flat list of everything I actually use, for the ticker
   const toolbelt = skillGroups.flatMap((g) => g.items).filter((s) => s.length < 42);
@@ -47,7 +48,33 @@ export default function HomePage() {
         </div>
       </div>
 
-      <Section id="overview" eyebrow="The question" title={about.title}>
+      {/* -------------------------------------------------------------- news */}
+      <Section id="news" eyebrow="News" title="Recent milestones">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {news.map((n, i) => (
+            <Reveal key={n.title} delay={(i % 3) * 0.06}>
+              <li className="card flex h-full flex-col p-6">
+                <span className="font-mono text-[11px] text-accent">{n.date}</span>
+                <h3 className="mt-2.5 font-display text-lg font-semibold leading-snug">{n.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{n.body}</p>
+                {n.href && (
+                  <div className="mt-auto pt-4">
+                    <ArrowLink
+                      href={n.href}
+                      external={n.href.startsWith('http')}
+                      className="text-[13px]"
+                    >
+                      {n.linkLabel ?? 'Read more'}
+                    </ArrowLink>
+                  </div>
+                )}
+              </li>
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="overview" eyebrow="The question" title={about.title} className="pt-0">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr]">
           <Reveal>
             <Prose blocks={about.paragraphs} className="max-w-prose" />
@@ -55,43 +82,43 @@ export default function HomePage() {
           <Reveal delay={0.08}>
             <div className="card overflow-hidden bg-white">
               <Image
-                src="/images/figures/qualitative.webp"
-                alt="Moving image, fixed image and the warped result"
-                width={1210}
-                height={392}
+                src="/images/figures/ipmi-backbones-one-objective.webp"
+                alt="One brain registered to an atlas, with deformation grids and Jacobian maps"
+                width={1800}
+                height={875}
                 sizes="(max-width: 1024px) 90vw, 420px"
                 className="h-auto w-full object-contain"
               />
               <p className="border-t border-line bg-elev px-4 py-3 text-[13px] leading-relaxed text-muted">
-                Two different people, and the smooth invertible map that carries one onto the other.
-                What the map has to do in order to succeed is the difference between them.
+                One brain carried onto an atlas. INR-Flow raises the mean overlap of 30 structures
+                from 0.41 to 0.77, and the grid shows the map that does it.
               </p>
             </div>
           </Reveal>
         </div>
       </Section>
 
-      {/* ------------------------------------------------ QueryPhi, the answer */}
+      {/* ------------------------------------------------ INR-Flow, the answer */}
       <div className="border-y border-line bg-sunken">
         <Section
-          id="queryphi"
-          eyebrow={`${queryphi.venue} · ${queryphi.status.toLowerCase()} · first author`}
-          title={queryphi.title}
-          lead={queryphi.oneLiner}
+          id="inr-flow"
+          eyebrow={`${inrflow.venue} · ${inrflow.status.toLowerCase()} · first author`}
+          title={inrflow.title}
+          lead={inrflow.oneLiner}
         >
           <Reveal>
-            <MetricGrid metrics={queryphi.metrics} />
+            <MetricGrid metrics={inrflow.metrics} />
           </Reveal>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1fr]">
             <Reveal>
               <Prose blocks={[about.method]} className="max-w-prose" />
               <div className="mt-6 flex flex-wrap gap-1.5">
-                {queryphi.tags.map((t) => (
+                {inrflow.tags.map((t) => (
                   <Tag key={t}>{t}</Tag>
                 ))}
               </div>
-              <ArrowLink href="/work#queryphi" className="mt-7">
+              <ArrowLink href="/work#inr-flow" className="mt-7">
                 The full account
               </ArrowLink>
             </Reveal>
@@ -99,15 +126,15 @@ export default function HomePage() {
               <div className="card overflow-hidden bg-white">
                 <Image
                   src="/images/figures/architecture.webp"
-                  alt="QueryPhi architecture: encoder, correlation pyramid, modulated SIREN, scaling and squaring"
+                  alt="INR-Flow architecture: encoder, correlation pyramid, modulated SIREN, scaling and squaring"
                   width={1700}
                   height={730}
                   sizes="(max-width: 1024px) 90vw, 560px"
                   className="h-auto w-full object-contain"
                 />
                 <p className="border-t border-line bg-elev px-4 py-3 text-[13px] leading-relaxed text-muted">
-                  Encode, correspond, query, integrate, warp. The SIREN in the middle is the part
-                  that makes the field a function rather than an array.
+                  INR-Flow: encode, correspond, query, integrate, warp. The study keeps every other
+                  part fixed and exchanges the network in the middle.
                 </p>
               </div>
             </Reveal>
@@ -118,15 +145,15 @@ export default function HomePage() {
           <Reveal className="mt-14" variant="fade">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
               <h3 className="font-display text-xl font-semibold">Results at a glance</h3>
-              <ArrowLink href="/work#queryphi" className="text-[13px]">
-                All {queryphi.figures.length} figures
+              <ArrowLink href="/work#inr-flow" className="text-[13px]">
+                All {inrflow.figures.length} figures
               </ArrowLink>
             </div>
             <Carousel
-              ariaLabel="Selected figures from the QueryPhi paper"
+              ariaLabel="Selected figures from the INR-Flow study"
               itemClassName="w-[86vw] sm:w-[440px]"
             >
-              {queryphi.figures.slice(1, 5).map((f) => (
+              {inrflow.figures.slice(0, 5).map((f) => (
                 <FigureCard key={f.src} figure={f} />
               ))}
             </Carousel>
@@ -134,30 +161,28 @@ export default function HomePage() {
         </Section>
       </div>
 
-      {/* ------------------------------------------------- the open direction */}
+      {/* ------------------------------------------------ the current project */}
       <Section id="next" eyebrow={nextDirection.eyebrow} title={nextDirection.title}>
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
           <Reveal>
             <Prose blocks={nextDirection.paragraphs} className="max-w-prose" />
-            <ArrowLink href="/work#queryphi" className="mt-7">
-              The caveats in full
+            <ArrowLink href="/projects/identity-certified-mri" className="mt-7">
+              The project in full
             </ArrowLink>
           </Reveal>
 
           <Reveal delay={0.08}>
             <div className="card overflow-hidden bg-white">
               <Image
-                src="/images/figures/resolution-agnostic.webp"
-                alt="Re-querying the trained field across output resolutions"
-                width={1400}
-                height={914}
+                src={nextDirection.figure.src}
+                alt={nextDirection.figure.alt}
+                width={1700}
+                height={1087}
                 sizes="(max-width: 1024px) 90vw, 460px"
                 className="h-auto w-full object-contain"
               />
               <p className="border-t border-line bg-elev px-4 py-3 text-[13px] leading-relaxed text-muted">
-                The field can be re-queried at any output resolution once trained. Whether that
-                also holds for anisotropic input sampling is the open question, and the paper
-                says so rather than implying otherwise.
+                {nextDirection.figure.caption}
               </p>
             </div>
           </Reveal>
@@ -205,8 +230,8 @@ export default function HomePage() {
       <Section
         id="projects"
         eyebrow="Projects"
-        title="Things I built along the way"
-        lead="Course work, challenge entries and implementations written from scratch. Each one is here because it taught me something that shows up in the work above."
+        title="Things I built"
+        lead="Research projects, challenge entries and implementations written from scratch, led by BALM and certified MRI enhancement."
       >
         <Reveal>
           <StackCarousel
@@ -347,11 +372,11 @@ export default function HomePage() {
           <div className="card flex flex-col items-start justify-between gap-5 border-accent/30 p-7 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-display text-2xl font-semibold">
-                Applying for PhD positions starting 2027
+                Open to PhD positions and research roles in 2027
               </h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-                Medical imaging, continuous and physically constrained representations, uncertainty,
-                and reconstruction from incomplete measurements. Happy to share the manuscript.
+                Medical imaging, generative enhancement and reconstruction, image registration,
+                efficient foundation models and calibrated uncertainty.
               </p>
             </div>
             <Link

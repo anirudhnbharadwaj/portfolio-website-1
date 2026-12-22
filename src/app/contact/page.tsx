@@ -9,7 +9,7 @@ import { nowStatus } from '@/lib/content/personal';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Get in touch about PhD positions, collaboration, or the QueryPhi manuscript.',
+    'Get in touch about PhD positions, research roles, collaboration, or the INR-Flow manuscript.',
 };
 
 const emails = [
@@ -31,7 +31,7 @@ const profiles = [
     label: 'GitHub',
     value: 'anirudhnbharadwaj',
     href: siteMeta.github,
-    note: 'Course projects, challenge entries and classical image processing implementations.',
+    note: 'BALM, INR-Flow, medical imaging projects and classical image processing.',
   },
   {
     icon: Linkedin,
@@ -48,7 +48,7 @@ export default function ContactPage() {
       eyebrow="Contact"
       as="h1"
       title="Get in touch"
-      lead="I am applying for PhD positions starting 2027, and I am glad to talk about the work with anyone who is interested in it."
+      lead="I am open to PhD positions and research roles in 2027, and glad to talk about the work with anyone who is interested in it."
     >
       <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
@@ -114,7 +114,7 @@ export default function ContactPage() {
               </p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 <Tag tone="accent">Open to relocation</Tag>
-                <Tag>Graduating December 2026</Tag>
+                <Tag>M.S. completed December 2026</Tag>
               </div>
             </div>
           </Reveal>
@@ -132,9 +132,8 @@ export default function ContactPage() {
                 Curriculum Vitae
               </a>
               <p className="mt-4 text-[13px] leading-relaxed text-muted">
-                The QueryPhi preprint has been submitted to arXiv and is still being processed, so
-                there is no public link yet. The full manuscript with its appendices, including the
-                complete ablation and the statistical protocol, is available on request. Just ask.
+                The INR-Flow study is under review at IPMI 2027, and the manuscript is available on
+                request.
               </p>
             </div>
           </Reveal>

@@ -84,6 +84,7 @@ const personLd = {
   email: siteMeta.email,
   jobTitle: 'Medical image analysis and computer vision',
   affiliation: { '@type': 'Organization', name: 'University of Central Florida' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Central Florida' },
   sameAs: [siteMeta.github, siteMeta.linkedin],
   knowsAbout: seo.keywords,
 };
@@ -109,7 +110,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Skip to content
           </a>
           <Nav />
-          <main id="main">{children}</main>
+          {/* clip, not hidden: sections slide in from the side, and hidden would break sticky children */}
+          <main id="main" className="overflow-x-clip">{children}</main>
           <Footer />
           <SectionRail />
           <Torch />

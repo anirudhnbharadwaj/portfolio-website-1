@@ -2,7 +2,7 @@
 
 <p align="center">
   The personal site of <a href="https://anirudhnbharadwaj.vercel.app">Anirudh Narasimha Bharadwaj</a>.
-  Medical image computing, deformable registration, implicit neural representations.
+  Deep learning for 3D medical imaging: deformable registration, generative MRI enhancement, efficient foundation models.
 </p>
 
 <p align="center">
@@ -22,20 +22,22 @@
 ## What this is
 
 A research portfolio, not a template. Every number on the site (Dice scores, parameter counts,
-folded voxel fractions, case counts) traces back to a manuscript, a report, or a per case CSV. The
-pages say where a result comes second just as readily as where it comes first.
+folded voxel fractions, case counts) traces back to a manuscript, a report, or a per case CSV, and
+each project page states the protocol behind it.
 
 The content lives in typed modules under `src/lib/content/` rather than in a CMS or inline in JSX.
 That is deliberate. One paper's numbers show up on the home page, on the work page and inside the
-terminal widget, and they are read from a single object so the three cannot quietly drift apart.
+terminal widget, and they are read from a single object so the three always agree.
+
+News lives in `news.ts`, projects in `project-details.ts`, papers in `research.ts`, writing in `notes.ts`.
 
 ## Routes
 
 | Route | What it holds |
 |---|---|
-| `/` | Overview, the current claim, portrait, selected figures |
-| `/work` | The two papers in full, including an explicit panel on scope and limitations |
-| `/projects` and `/projects/[id]` | Ten projects, each rebuilt from its own report |
+| `/` | Overview, news, the current paper, selected projects and figures |
+| `/work` | The two papers in full, with figures, scope and protocol |
+| `/projects` and `/projects/[id]` | Twelve projects, led by BALM and identity certified MRI |
 | `/notes` and `/notes/[id]` | Writing, newest first |
 | `/about` | Origin, motivation, astrophotography, the non research half |
 | `/contact` | Ways to get in touch |

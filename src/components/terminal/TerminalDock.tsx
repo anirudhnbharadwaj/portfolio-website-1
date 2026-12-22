@@ -7,6 +7,8 @@ import { Terminal as TerminalIcon, CornerDownLeft } from 'lucide-react';
 
 import { answerQuestion } from '@/lib/chat/engine';
 import { suggestedQuestions } from '@/lib/chat/kb';
+import { notes } from '@/lib/content/notes';
+import { projectDetails } from '@/lib/content/project-details';
 import { cn } from '@/lib/utils/cn';
 
 type Line =
@@ -27,9 +29,11 @@ const HELP = `COMMANDS
 
   NAVIGATION            every one lands on the exact section
     work                the papers
-    queryphi            QueryPhi in full
+    inrflow             INR-Flow and the IPMI study
     vista               the VISTA benchmark
-    next                where the work goes next
+    balm                BALM token merging
+    certified           certified MRI enhancement
+    news                recent milestones
     projects            everything built along the way
     notes               writing
     about               how I got here
@@ -70,10 +74,15 @@ const DESTINATIONS: Record<string, { path: string; label: string }> = {
   work: { path: '/work', label: 'the papers' },
   papers: { path: '/work', label: 'the papers' },
   research: { path: '/work', label: 'the papers' },
-  queryphi: { path: '/work#queryphi', label: 'QueryPhi' },
-  inrflow: { path: '/work#queryphi', label: 'QueryPhi' },
+  inrflow: { path: '/work#inr-flow', label: 'INR-Flow' },
+  'inr-flow': { path: '/work#inr-flow', label: 'INR-Flow' },
+  ipmi: { path: '/work#inr-flow', label: 'the IPMI study' },
   vista: { path: '/work#vista', label: 'VISTA' },
-  next: { path: '/#next', label: 'where this goes next' },
+  balm: { path: '/projects/balm', label: 'BALM' },
+  blam: { path: '/projects/balm', label: 'BALM' },
+  certified: { path: '/projects/identity-certified-mri', label: 'certified MRI enhancement' },
+  next: { path: '/#next', label: 'the current project' },
+  news: { path: '/#news', label: 'news' },
   projects: { path: '/projects', label: 'projects' },
   notes: { path: '/notes', label: 'writing' },
   writing: { path: '/notes', label: 'writing' },
@@ -239,24 +248,28 @@ export default function TerminalDock() {
           return push({
             kind: 'output',
             text: `Anirudh N Bharadwaj
-Medical image analysis, University of Central Florida.
-M.S. Computer Vision, GPA 3.889/4.00, graduating December 2026.
+Deep learning for 3D medical imaging.
+M.S. Computer Vision, University of Central Florida, GPA 3.875/4.00,
+graduated 11 December 2026.
 
-First author on QueryPhi, under review at NeurIPS 2026.
-Co-author on VISTA, CVPR 2026 PVUW workshop.
-Two years building ISO 13485 medical device software before graduate school.
+First author of the INR-Flow study, under review at IPMI 2027.
+Designer of BALM, token merging for DINOv3.
+Co-author of VISTA, CVPR 2026 PVUW workshop.
+Two years building ISO 13485 medical device software.
 
-Applying for PhD positions starting 2027.`,
+Open to PhD positions and research roles in 2027.`,
           });
         case 'stack':
           return push({
             kind: 'output',
             text: `Registration      SVF, scaling and squaring, LDDMM, B-splines
 Representations   SIREN, FiLM modulated implicit fields
+Foundation models DINOv3, SAM, LoRA, token merging
+Generative        flow matching, posterior sampling
 Similarity        LNCC, MIND-SSC, NGF, mutual information
 Frameworks        PyTorch, MONAI, Optuna, Weights and Biases
-Statistics        subject level bootstrap, paired Wilcoxon, Holm,
-                  Wilson intervals, trend and interaction tests
+Statistics        exact paired tests, Holm, subject level bootstrap,
+                  learn then test calibration
 Infrastructure    Linux, SLURM job arrays, Docker, H100 and A100
 Toolkits          FreeSurfer, ANTs, NiftyReg, SimpleITK
 Imaging           Adobe Lightroom, Photoshop, Premiere Pro, FFmpeg
@@ -268,29 +281,30 @@ Type 'skills' to open the full toolkit.`,
         case 'results':
           return push({
             kind: 'output',
-            text: `QueryPhi, IXI atlas to subject, 115 paired cases
+            text: `INR-Flow, IXI atlas registration, 115 paired cases
 
-  Mean Dice           0.7726   highest of all ten methods
-                               95% CI 0.769 to 0.776
-  Nearest method      0.7534   TransMorph-bspl, p = 1.5e-8
-  Boundary, HD95      1.653 mm
-  Average rank        1.77     Friedman and Nemenyi, ten methods
-  Parameters          5.51M    against 46.8M for the transformers
-  Folded voxels       under 0.001 percent, near fold free
+  Mean Dice           0.761     strongest retrained baseline 0.751
+  Cases won           105/115   against TransMorph-bspl, p < 1e-20
+  Boundary, HD95      1.81 mm   against 2.01 mm
+  Parameters          5.5M      against 46.8M
+  Folded voxels       under 0.001 percent
 
 Zero shot on OASIS, no retraining
-  Boundary, HD95      1.502 mm  best of the nine compared
-  Retention           91 percent of the published in domain ceiling
+  Against a U-Net     188/197   pairs won, +0.014 Dice
 
-Type 'queryphi' for the full account.`,
+BALM, 187 validation patients, BraTS 2023
+  Macro Dice          0.8347    full model 0.8346
+  Speed               1.45x     with 100 of 225 tokens
+
+Type 'inrflow' or 'balm' for the full account.`,
           });
 
         case 'papers':
           return push({
             kind: 'output',
-            text: `QueryPhi: A Compact Pair-Conditioned Continuous-Query Model
-for Diffeomorphic 3D Registration
-  NeurIPS 2026, under review. First author.
+            text: `Disentangling the Drivers of Learned Deformable Medical Image
+Registration
+  IPMI 2027, under review. First author.
 
 VISTA: Video Interaction Spatio-Temporal Analysis Benchmark
   CVPR 2026, PVUW Workshop. Co-author.
@@ -302,10 +316,10 @@ Type 'work' for both in full, or 'results' for the numbers.`,
         case 'now':
           return push({
             kind: 'output',
-            text: `Finishing an M.S. in Computer Vision, graduating December 2026.
-Teaching assistant for CAP 4453 Robot Vision at UCF.
-Running the anisotropy study that follows QueryPhi.
-Applying for PhD positions starting 2027.`,
+            text: `Graduated from UCF on 11 December 2026, M.S. in Computer Vision.
+INR-Flow study under review at IPMI 2027.
+Extending certified MRI enhancement to flow matching models.
+Open to PhD positions and research roles in 2027.`,
           });
 
         case 'email':
@@ -342,15 +356,15 @@ Applying for PhD positions starting 2027.`,
         case 'sudo':
           return push({
             kind: 'output',
-            text: 'nice try. this terminal has exactly one user and he is busy reading Jacobian determinants.',
+            text: 'nice try. this terminal has exactly one user, busy reading Jacobian determinants.',
             tone: 'dim',
           });
         case 'ls':
           return push({
             kind: 'output',
-            text: `work/        queryphi  vista  next
-projects/    nine of them, filterable
-notes/       six pieces
+            text: `work/        inrflow  vista
+projects/    balm  certified  and ${projectDetails.length - 2} more
+notes/       ${notes.length} pieces
 about/       origin  doctorate  learning  education
              experience  skills  astro  gaming
 contact/     email  github  linkedin

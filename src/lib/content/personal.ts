@@ -44,24 +44,24 @@ export const phdMotivation = {
   eyebrow: 'Why a doctorate',
   title: 'I want the time to do this properly',
   paragraphs: [
-    'A doctorate is not the only way to work on hard problems, and I thought about that for a while before deciding. What settled it is that the questions I have ended up caring about are *the slow kind*. They need a control built before the result is believed, an instrument built before the property is claimed, and the freedom to spend a month establishing that something is true rather than shipping the version that looks true. That is what a PhD is for, and I have not found another arrangement that protects it.',
+    'A doctorate is not the only way to work on hard problems, and I thought about that for a while before deciding. What settled it is that the questions I have ended up caring about are *the slow kind*. They need a control built before the result is believed, an instrument built before the property is claimed, and the freedom to spend a month establishing that something is true. That is what a PhD is for.',
     'Before graduate school I spent two years building medical device software, including a real time engine processing 100 Hz sensor streams and the ISO 13485 calibration and quality control tooling around it. That work taught me something no paper had. The distance between a method that works on curated data and a method somebody can use on a patient is enormous, and it is almost entirely invisible from inside a lab. I would like to spend a decade closing parts of that distance rather than admiring it.',
-    'The specific thing I want to get good at is building models of anatomy that are continuous, physically constrained, and honest about their own uncertainty, then establishing where those properties actually matter rather than **where they merely sound impressive**. My own work has already made that distinction concrete for me: I built the control that showed my headline claim was broader than the evidence, and the narrower claim that survived is worth more than the one I set out to prove.',
+    'The specific thing I want to get good at is building models of anatomy that are continuous, physically constrained, and honest about their own uncertainty, then establishing where those properties actually matter rather than **where they merely sound impressive**. My own work has already made that distinction concrete: holding one training setup fixed across five networks showed exactly what the objective contributes and what the network contributes.',
     'The reason is concrete rather than aesthetic. Someone reading a longitudinal study deserves to know which part of a measured change is real and which part is the algorithm being confidently wrong. A deformation field that could report where it should not be trusted would change how these methods get used, because the case nobody catches is never the obvious failure. It is the warp that is smooth, plausible and quietly incorrect.',
     'I am not attached to one organ or one modality, and I would rather not become so this early. The problems I find interesting are the ones where the measurement is incomplete and the physics is not optional: sparse views, limited angles, undersampled acquisition, anisotropic sampling. Those are the same inverse problem wearing different clothes, and they show up nearly everywhere in medical imaging. Learning to recognise that shape across domains seems more useful to me than learning one domain very well and nothing else.',
   ],
   wantToLearn: [
     {
       title: 'Physics constrained modelling',
-      body: 'My regularisers are already borrowed physics: kinetic energy, bending energy, a log barrier holding the Jacobian positive. Replacing a generic smoothness prior with the governing equations of the tissue itself is the natural next step, and I would like to learn to do it properly rather than by analogy.',
+      body: 'My regularisers are already borrowed physics: kinetic energy, bending energy, a log barrier holding the Jacobian positive. Replacing a generic smoothness prior with the governing equations of the tissue itself is the natural next step, and it is the direction I most want to build in.',
     },
     {
       title: 'Calibrated uncertainty',
-      body: 'My correspondence objective is already a heteroscedastic estimator with a learned precision, but it is calibrated only in the sense that it helps optimisation. Whether a model stated confidence means anything is a question I do not yet know how to answer, and it is the one I most want to.',
+      body: 'My registration objective already carries a learned precision for each correspondence, and identity certification takes the next step: a calibrated statement about which detail in an enhanced scan belongs to the patient. I want to bring that kind of statement to every output a clinician reads.',
     },
     {
       title: 'Reconstruction from incomplete measurements',
-      body: 'Sparse view, limited angle, undersampled k-space, anisotropic acquisition. These are the same inverse problem in different clothes, and my results keep pointing toward the regime where sampling is the binding constraint rather than model capacity.',
+      body: 'Sparse view, limited angle, undersampled k-space, anisotropic acquisition. These are the same inverse problem in different clothes, and low field MRI enhancement is where I am working on it now.',
     },
     {
       title: 'Learning across modalities and scales',
@@ -110,13 +110,13 @@ export const travel = {
 };
 
 export const currentlyDoing = [
-  'Running the anisotropy study on CHAOS, which asks where a continuous field earns its keep once voxel spacing stops being uniform.',
-  'Teaching assistant for CAP 4453 Robot Vision at UCF, which has been an unexpectedly good way to find the gaps in my own foundations.',
-  'Applying for doctoral positions starting 2027.',
+  'Extending identity certification to deep generative models: flow matching super-resolution of brain MRI, trained on one scanner vendor and tested on another, and a version for cardiac cine.',
+  'Taking the INR-Flow registration study through review at IPMI 2027, at the AI MIND Lab.',
+  'Open to PhD positions and research roles in medical imaging and computer vision in 2027.',
 ];
 
 export const nowStatus = {
   label: 'Currently',
-  value: 'Finishing an M.S. in Computer Vision, graduating December 2026',
-  seeking: 'Applying for PhD positions starting 2027',
+  value: 'M.S. in Computer Vision, University of Central Florida, graduated 11 December 2026',
+  seeking: 'Open to PhD positions and research roles in 2027',
 };

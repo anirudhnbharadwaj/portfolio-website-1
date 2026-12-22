@@ -1,106 +1,93 @@
 import { ResearchType } from '@/lib/types/research';
 
 /**
- * Every number here is checked against the result tables in
- * results_final/figures and against the wording of the manuscript itself.
- * Where the paper is careful about a claim, this file is careful in the same
- * way: the topology result is empirical rather than guaranteed, and the
- * anisotropy work is an open direction, not a finding.
+ * Every number here is checked against the tables and the wording of the
+ * submitted manuscripts. Atlas scores are direction matched: every method is
+ * scored atlas to subject, by the same code and on the same labels.
  */
 
 export const research: ResearchType[] = [
   {
-    id: 'queryphi',
-    name: 'QueryPhi',
-    title:
-      'QueryPhi: A Compact Pair-Conditioned Continuous-Query Model for Diffeomorphic 3D Registration',
-    venue: 'NeurIPS 2026',
+    id: 'inr-flow',
+    name: 'INR-Flow',
+    title: 'Disentangling the Drivers of Learned Deformable Medical Image Registration',
+    venue: 'IPMI 2027',
     status: 'Under review',
     year: '2026',
     role: 'First author',
     oneLiner:
-      'A registration model that stores the deformation as a function you can evaluate anywhere, rather than as numbers parked on a fixed voxel grid.',
+      'INR-Flow registers 3D brain MRI more accurately than the strongest of eight retrained baselines with 12 percent of its parameters. A controlled study across five networks then shows exactly where that accuracy comes from.',
     summary:
-      'Highest mean Dice of all ten evaluated methods on IXI atlas registration, at 8.5 times fewer parameters than the transformer baselines, near fold free, and carrying the best boundary accuracy to a cohort it never trained on.',
-    cover: '/images/figures/teaser-pareto.webp',
+      'A 5.5 million parameter registration model that wins 105 of 115 cases against the strongest baseline, and an exact decomposition of what a network contributes and what its training setup contributes.',
+    cover: '/images/figures/ipmi-backbones-one-objective.webp',
     tags: [
+      'Deformable registration',
+      'Diffeomorphic velocity fields',
       'Implicit neural representations',
-      'Diffeomorphic registration',
-      'SIREN',
-      'Stationary velocity fields',
+      'Controlled comparison',
+      'Domain shift',
       'PyTorch',
       'H100',
     ],
     metrics: [
-      { label: 'IXI atlas Dice', value: '0.7726', detail: 'first of ten, 95% CI 0.769 to 0.776', highlight: true },
-      { label: 'Nearest method', value: '0.7534', detail: 'TransMorph-bspl, p = 1.5e-8' },
-      { label: 'Parameters', value: '5.51M', detail: 'against 46.8M for the transformers', highlight: true },
-      { label: 'Folded voxels', value: '0.0001%', detail: 'near fold free, empirical' },
-      { label: 'OASIS zero shot', value: '1.502 mm', detail: 'best HD95 of nine methods', highlight: true },
-      { label: 'Average rank', value: '1.77', detail: 'Friedman and Nemenyi, ten methods' },
+      { label: 'IXI atlas Dice', value: '0.761', detail: 'strongest retrained baseline 0.751', highlight: true },
+      { label: 'Cases won', value: '105 / 115', detail: 'against TransMorph-bspl, p < 1e-20', highlight: true },
+      { label: 'Boundary, HD95', value: '1.81 mm', detail: 'against 2.01 mm' },
+      { label: 'Parameters', value: '5.5M', detail: 'against 46.8M', highlight: true },
+      { label: 'Zero shot, OASIS', value: '188 / 197', detail: 'pairs ahead of the matched U-Net' },
+      { label: 'Folded voxels', value: '<0.001%', detail: 'IXI atlas registration' },
     ],
     problem: [
-      'Deformable registration asks a simple question with a hard answer. Given two scans of different people, what is the smooth spatial warp that carries one onto the other? Get it right and you can compare anatomy across a population, build an atlas, follow a disease over years, or move a hand drawn segmentation onto an unlabelled scan.',
-      'Almost every deep learning method answers it by predicting a displacement vector at every voxel of a fixed lattice. That choice is so standard it is rarely defended, and it costs three things quietly. The field only exists where the grid has nodes, so asking what the deformation is between two voxels means interpolating something you never modelled. Its spatial derivatives are piecewise constant, which matters because the Jacobian determinant of the warp is precisely how you judge whether a deformation is physically possible. And the discretisation itself can produce warps that fold, meaning tissue passes through itself.',
-      'I wanted to know what happens if the lattice simply goes away.',
+      'Given two scans of different people, deformable registration finds the smooth spatial map that carries one onto the other. With that map you can compare anatomy across a population, build an atlas, follow a disease over years, or move a hand drawn segmentation onto a scan that has none.',
+      'Learned methods compute the map in a single forward pass, and each new one usually arrives with a new network, a new objective, a new deformation model and a new training schedule at the same time. When the score improves, all four have changed, so the improvement cannot be assigned to any one of them.',
+      'The question is which of those choices produces the accuracy, and whether the answer still holds on scans from a cohort the model has never seen.',
     ],
     approach: [
-      'QueryPhi predicts a stationary velocity field as a continuous function of coordinates. A shared 3D CNN encoder builds a feature pyramid at strides 1, 2, 4 and 8. A three level local cost volume, in the style of PWC-Net and RAFT, produces a coarse to fine velocity estimate with bounded heads and deep supervision. That bound is not a stylistic choice: unbounded heads diverge, taking Dice from 0.41 to 0.02.',
-      'The residual detail comes from a modulated SIREN. Each coordinate receives its own FiLM modulation, predicted from a 222 dimensional conditioning vector sampled at the corresponded location rather than the query location. The decoder is zero initialised so training begins exactly at the identity warp, which matters more than it sounds: a model that starts by scrambling the image never recovers.',
-      'Scaling and squaring, with ten squarings, turns the velocity into the deformation through its exponential map. Because the field is a function rather than an array, its Jacobian is available analytically through automatic differentiation at any continuous coordinate, not merely at grid nodes.',
-      'Training is fully unsupervised. Similarity comes from MIND-SSC, multi window local normalised cross correlation, and an edge based normalised gradient field. Above them sits a confidence weighted correspondence objective: a softmax matching distribution over the MIND cost volume with a Charbonnier penalty and a learned precision that discounts coordinates where the image evidence is ambiguous. Regularisation is a log barrier on the Jacobian determinant, which is the term actually preventing folds, plus diffusion, bending and masked kinetic energy. Segmentation labels are used only to score the result; the training Dice weight is exactly zero.',
+      '**The model.** INR-Flow encodes both images with a shared CNN, builds a coarse to fine correlation pyramid, and decodes a stationary velocity field with a feature modulated SIREN. Scaling and squaring integrates the velocity into the deformation. It trains without labels at full resolution, 160 by 192 by 224 voxels.',
+      '**The controlled study.** Five backbones from 0.27 to 46.8 million parameters share one objective, one deformation model, one dataset split and one schedule: the INR, a U-Net with the same input and output, TransMorph, VoxelMorph and ViT-V-Net. Eight established baselines are retrained with their own published objectives and scored by the same code.',
+      '**The refinement test.** Each trained network is then refined per case under one fixed objective, so the backbone enters only through its starting point. What survives refinement belongs to the backbone. What disappears was the cost of predicting in a single pass.',
+      '**The settings.** Atlas and subject to subject registration on IXI, zero shot transfer to 394 OASIS scans, and abdominal MR and CT from CHAOS, with 28 ablations evaluated in domain and on the unseen cohort. Every contrast is an exact paired test with Holm correction, read against a measured reference spread.',
     ],
     approachFigure: '/images/figures/architecture.webp',
-    // each finding paired with the figure that actually evidences it
     findingFigures: [
-      '/images/figures/perstructure-dice.webp',
-      '/images/figures/dice-violin.webp',
-      '/images/figures/rank-cd.webp',
-      '/images/figures/teaser-pareto.webp',
-      '/images/figures/jacobian-hist.webp',
-      '/images/figures/ood-pareto.webp',
-      '/images/figures/continuity-proof.webp',
+      '/images/figures/ipmi-backbones-one-objective.webp',
+      '/images/figures/ipmi-objective-vs-architecture.webp',
+      '/images/figures/ipmi-refinement.webp',
+      null,
+      '/images/figures/ipmi-ablation-transfer.webp',
+      null,
     ],
     findings: [
-      'On IXI atlas to subject registration it attains the highest mean Dice of all ten evaluated methods at 0.7726, with a 95 percent confidence interval of 0.769 to 0.776, and it is best on every anatomy group: subcortical 0.794, cortical 0.710, ventricular 0.814. It also leads on boundary distance at 1.653 mm.',
-      'The margin is consistent case by case rather than an average effect. Two sided paired Wilcoxon tests place it above every baseline, including the strongest near fold free one, TransMorph-bspl at 0.7534 with p = 1.5e-8, and the flagship TransMorph at 0.7419 with p = 5.9e-13. All nine comparisons hold at p below 3e-8 after Holm correction.',
-      'A Friedman test with Nemenyi post hoc analysis over all ten methods and 115 cases gives it the best average rank at 1.77, against 1.81 for TransMorph-bspl, with both well separated from the rest.',
-      'It does this at 5.51 million parameters against 46.8 million for the transformer baselines, which is 8.5 times smaller. The very small methods in the comparison, VoxelMorph and MIDIR at around 0.27 million, are smaller still but far less accurate.',
-      'The accuracy comes with a near fold free deformation, 0.0001 percent of voxels. Two baselines record no folds at all, and one of them, TransMorph-bspl, is also the closest on accuracy at 0.7534, so the claim is that QueryPhi leads a field that keeps topology rather than that it is alone in keeping it. The transformers that come nearest on accuracy fold 1.5 to 1.6 percent of voxels, four orders of magnitude more. Holding both at once is the result.',
-      'Transferred zero shot to OASIS, a different cohort with different acquisition and a different label protocol, with no retraining at all, it gives the best boundary accuracy of all nine methods in that comparison at 1.502 mm, and retains 91 percent of the published in domain ceiling while staying near fold free.',
-      'Because the field is genuinely a function, the deformation can be re-queried at any output resolution after training. I built instruments to verify that rather than assert it: field continuity divergence, super Nyquist spectral energy, and a finite difference to automatic differentiation Jacobian convergence certificate whose relative error falls from 0.26 to 0.023 as the step shrinks.',
+      '**INR-Flow leads every retrained baseline on IXI atlas registration.** It reaches 0.761 Dice and 1.81 mm HD95, ahead of TransMorph-bspl at 0.751 and 2.01 mm, on 105 of 115 cases and with 12 percent of the parameters.',
+      '**The training setup sets the accuracy.** With the shared setup, five backbones whose sizes differ 170 fold all land between 0.756 and 0.764 Dice, and all of them pass the strongest baseline. The same setup lifts three established architectures by 0.021 to 0.082 Dice with no change to the networks, and takes folding from about 1.6 percent of voxels to below 0.001 percent.',
+      '**The backbone acts as an initialisation.** Per case refinement removes 74 to 78 percent of the Dice spread between backbones and leaves at most 0.0015 Dice in every contrast. The overlap between their registered label maps rises from between 0.87 and 0.89 to 0.96.',
+      '**INR-Flow transfers.** Moved to OASIS with no retraining, it leads the matched U-Net by 0.014 Dice, on 188 of 197 independent pairs.',
+      '**Conclusions depend on the cohort, and the study measures how.** Two of 28 ablation verdicts reverse between the training cohort and the unseen one, both beyond twice the reference spread.',
+      '**Two exact statements hold it together.** Proposition 1 separates the folding a deformation model allows from the folding a voxel grid introduces. Proposition 2, which is new, splits any difference between two backbones into an amortized part and an attainable part, case by case.',
     ],
     honesty: [
-      '**Topology is empirical, not guaranteed.** The deformation is near fold free rather than provably diffeomorphic: at the reported operating point roughly 1e-4 percent of voxels have a non positive Jacobian determinant under central differences, and the minimum determinant is negative. The paper states this plainly rather than claiming a guarantee the discretisation does not provide.',
-      'Continuous query concerns the decoder output, not the input. The encoder and correlation pyramid still run at the training resolution, so robustness to different input voxel spacings and to anisotropic acquisition is not something this paper demonstrates. Establishing it means training and testing across isotropic and anisotropic spacings with every baseline held to the same protocol, which is the direction described below.',
-      'The comparisons in the analysis section are associations. A matched lattice control, sharing the loss, the integrator, the data, the schedule and an equal tuning budget, is what separates the representation from the training objective, and on isotropic 1 mm brain MRI that control beat this model on 6 of 9 metrics. The claim was re-scoped to what survived it. On 5:1 anisotropic MR the continuous parameterisation was fold free in 38 of 43 search trials against 3 of 34 for the lattice (Fisher p = 9.3e-13), while on near-isotropic CT both were fold free. That is search-level evidence for an association rather than an established mechanism: the displacement clamp confound and the decimation sweep that would turn two points into a dose response are specified and queued, not run.',
-      'NePhi is not in the comparison, and it is the closest published work to mine: a neural deformation field that is likewise approximately rather than provably diffeomorphic. Its repository lists pretrained weights and evaluation scripts as not yet released and ships a lung configuration, so including it fairly means training from scratch on IXI at the tuning budget every other method here received. Queued, rather than quietly omitted.',
-      'The headline is atlas to subject registration, and it is not the only task in the paper. On subject to subject pairwise registration QueryPhi **comes second at 0.7750**, behind TransMorph-bspl at 0.7847 and ahead of everything else. Saying first of ten without that qualifier would be selecting the task that flatters the result.',
-      'The zero shot transfer is likewise not a clean sweep. TransMorph scores 0.008 higher than QueryPhi on raw OASIS Dice. It pays for it with 0.86 percent folded voxels against 0.0003, so the deformation is not physically admissible, but **on the overlap number alone it wins** and the comparison should say so.',
+      '**Scoring direction.** Every atlas result is scored atlas to subject, the direction of the public benchmark, using the inverse transform for the shared setup models. All methods share the evaluation code and the labels.',
+      '**Subject to subject registration.** The matched U-Net and TransMorph-bspl reach 0.784 Dice and INR-Flow reaches 0.779, with no folded voxels for INR-Flow. The shared setup brings three backbones to within 0.006 of each other.',
+      '**Setting dependence.** The matched U-Net leads by 0.003 Dice on the IXI atlas task and leads on abdominal MR and CT, where each backbone is tuned separately. INR-Flow leads the U-Net on the unseen brain cohort. Mapping where each one leads is one of the contributions.',
+      '**Statistics.** Each model is one full training run. Effects count only when they are significant after correction and at least twice the reference spread, which is measured on ablations without a significant effect.',
     ],
     learnings: [
-      'A control that shares everything except the one thing you are claiming credit for is worth more than another baseline comparison.',
-      'Continuity is a property people assert about implicit representations and almost nobody measures. Building the instrument turned out to be worth as much as the model.',
-      'Parameter count is not a vanity metric in medical imaging. A model eight times smaller is one that fits alongside a clinical pipeline instead of replacing it.',
-      'Reporting the confidence interval and the per structure breakdown, rather than a single mean, is what makes a result survive contact with a careful reader.',
+      'A control that shares everything except the one thing being tested says more than another entry in a baseline table.',
+      'Refining every model to the end of the same objective is a direct way to see what a network contributed.',
+      'An ablation table is a statement about one cohort. Repeating it on a second cohort turns it into evidence.',
+      'Parameter count matters in practice. A model with 12 percent of the parameters is one that fits beside a clinical pipeline.',
     ],
     figures: [
-      { src: '/images/figures/architecture.webp', caption: 'The architecture. A shared encoder feeds a coarse to fine correlation pyramid; a modulated SIREN queries that evidence at any coordinate and emits a continuous residual velocity; scaling and squaring integrates it into the deformation.', alt: 'QueryPhi architecture diagram' },
-      { src: '/images/figures/teaser-pareto.webp', caption: 'Accuracy against topology preservation. Bubble area is parameter count. QueryPhi sits far right in the near fold free band while being the smallest model near the top.', alt: 'Pareto plot of accuracy against folding' },
-      { src: '/images/figures/registration-panel.webp', caption: 'Qualitative comparison across all ten methods on the same case.', alt: 'Registration results across ten methods' },
-      { src: '/images/figures/rank-cd.webp', caption: 'Critical difference diagram from a Friedman test with Nemenyi post hoc comparison over ten methods and 115 paired cases.', alt: 'Critical difference ranking diagram' },
-      { src: '/images/figures/dice-violin.webp', caption: 'Per case Dice distributions rather than means alone. QueryPhi is both the highest and the tightest.', alt: 'Violin plot of per case Dice' },
-      { src: '/images/figures/ood-pareto.webp', caption: 'Zero shot transfer to OASIS. Accuracy against folding, with QueryPhi in the near fold free region.', alt: 'Out of distribution Pareto plot' },
-      { src: '/images/figures/continuity-proof.webp', caption: 'The continuity certificate. The native derivative is a smooth curve; resampling the same field onto a grid produces a per voxel staircase.', alt: 'Continuity proof, derivative comparison' },
-      { src: '/images/figures/perstructure-dice.webp', caption: 'Dice broken out per anatomical structure, so performance on small subcortical regions is visible next to the large ones.', alt: 'Per structure Dice bar chart' },
-      { src: '/images/figures/dice-vs-hd95.webp', caption: 'Two axes of quality at once: region overlap and boundary distance.', alt: 'Dice against HD95' },
-      { src: '/images/figures/deform-grids.webp', caption: 'Deformation grids. Smooth, non self intersecting warps across the volume.', alt: 'Deformation grid visualisation' },
-      { src: '/images/figures/jacobian-hist.webp', caption: 'Jacobian determinant distribution across the volume.', alt: 'Jacobian determinant histogram' },
-      { src: '/images/figures/resolution-agnostic.webp', caption: 'Re-querying the trained field across output resolutions, which a lattice method cannot do without interpolating something it never modelled.', alt: 'Resolution sweep' },
-      { src: '/images/figures/loss-landscape.webp', caption: 'Filter normalised loss landscape. A wide flat basin rather than a narrow ravine.', alt: 'Loss landscape surface' },
+      { src: '/images/figures/ipmi-study-design.webp', caption: 'The study design. Five backbones predict a velocity field, one deformation model integrates it, and the objective, data, schedule and evaluation stay fixed.', alt: 'Study design: five backbones, one deformation model, one fixed setup' },
+      { src: '/images/figures/ipmi-objective-vs-architecture.webp', caption: 'Objective against architecture. Published objectives span 0.077 Dice on IXI atlas registration; five backbones under the shared objective span 0.008. Arrows show the same network before and after the change of setup.', alt: 'Dot plot of test Dice under published and shared objectives' },
+      { src: '/images/figures/ipmi-backbones-one-objective.webp', caption: 'One atlas case. INR-Flow raises the mean overlap of 30 structures from 0.41 to 0.77, and three different backbones under one objective give closely matching images, grids and Jacobian maps.', alt: 'Registered brain, deformation grids and Jacobian maps for three backbones' },
+      { src: '/images/figures/ipmi-refinement.webp', caption: 'Dice before and after per case refinement in three settings. The spread between backbones shrinks by 74 to 78 percent.', alt: 'Dice before and after refinement for three backbones' },
+      { src: '/images/figures/ipmi-ablation-transfer.webp', caption: 'Each point is one of 28 ablations. The right panel sets its effect in domain against its effect on an unseen cohort; the two orange points change sign.', alt: 'Scatter of ablation effects in domain against zero shot' },
+      { src: '/images/figures/architecture.webp', caption: 'INR-Flow. A shared encoder feeds a coarse to fine correlation pyramid, a modulated SIREN decodes the velocity at each coordinate, and scaling and squaring integrates it into the deformation.', alt: 'INR-Flow architecture diagram' },
     ],
     links: [
-      { label: 'Manuscript on request', url: 'mailto:anirudhbharadwaj13@gmail.com?subject=QueryPhi%20manuscript', kind: 'paper' },
+      { label: 'INR-Flow on GitHub', url: 'https://github.com/anirudhnbharadwaj/INR-Flow', kind: 'repo' },
+      { label: 'Request the manuscript', url: 'mailto:anirudhbharadwaj13@gmail.com?subject=INR-Flow%20manuscript', kind: 'paper' },
       { label: 'IXI dataset', url: 'https://brain-development.org/ixi-dataset/', kind: 'dataset' },
       { label: 'OASIS dataset', url: 'https://www.oasis-brains.org/', kind: 'dataset' },
       { label: 'CHAOS benchmark', url: 'https://chaos.grand-challenge.org/', kind: 'dataset' },
@@ -118,7 +105,7 @@ export const research: ResearchType[] = [
     oneLiner:
       'A benchmark asking whether vision language models actually understand interactions in video, or recognise objects and guess the rest.',
     summary:
-      'About 12,000 curated video and query pairs organised into an interaction aware taxonomy, an evaluation harness spanning 11 models, and a diagnostic breakdown showing what a single accuracy number averages away.',
+      'About 12,000 curated video and query pairs organised into an interaction aware taxonomy, an evaluation harness spanning 11 models, and a diagnostic breakdown showing the behaviour behind a single accuracy number.',
     cover: '/images/projects/vista-teaser.webp',
     tags: [
       'Vision language models',
@@ -155,7 +142,7 @@ export const research: ResearchType[] = [
     findings: [
       'Across 11 state of the art models, breaking aggregate performance down along the taxonomy revealed pronounced spatio-temporal biases that traditional metrics obscure completely. Models that looked comparable in aggregate turned out to behave very differently once the axes were separated.',
       'VISTA is the first large scale interaction aware diagnostic benchmark for spatio-temporal understanding in vision language models.',
-      'The diagnostic framing carried directly into my imaging work. A single mean Dice over 30 anatomical structures averages away the same kind of detail, which is why the registration work reports per structure and per case distributions alongside it.',
+      'The diagnostic framing carried directly into my imaging work, where every comparison is paired case by case and repeated on a second cohort.',
     ],
     learnings: [
       'A benchmark is a measurement instrument, and instruments need validating as much as models do.',
@@ -176,19 +163,25 @@ export const research: ResearchType[] = [
   },
 ];
 
-/** The open direction, stated as a direction rather than as a result. */
+/** The project in progress, shown on the home page beneath the papers. */
 export const nextDirection = {
-  eyebrow: 'Where this goes next',
-  title: 'Input resolution, and anisotropic acquisition',
+  eyebrow: 'Current project',
+  title: 'Measured, or imagined?',
+  figure: {
+    src: '/images/projects/certified-brain.webp',
+    alt: 'Enhanced brain MRI from several methods, with identity and power spectra',
+    caption:
+      'Top: one region of one brain, enhanced by different methods. Bottom left: how much of each spatial scale belongs to this patient. The certificate stopped at 3.1 mm, against a designed limit of 3.2 mm.',
+  },
   paragraphs: [
-    'The continuous query in QueryPhi concerns the decoder output. The encoder and the correlation pyramid still run at the resolution the model was trained on, so the paper is explicit that robustness to different input voxel spacings, and to anisotropic acquisition, is not something it demonstrates.',
-    'That gap is the most interesting thing about the result. A continuous field should earn its keep **exactly where sampling is the binding constraint**, and on 1 mm isotropic brain MRI sampling is generous. Most clinical MRI outside neuroimaging is not: an abdominal sequence might be 1.5 mm in plane and 7 mm between slices, close to five to one.',
-    'So the work in progress is a controlled study on a benchmark that contains both, with anisotropy as a dial inside one dataset rather than a difference between datasets, the endpoint pre-specified as topology rather than accuracy, and every method held to the same protocol. Early search level runs are encouraging and are nowhere near the fidelity needed to make the claim, which is why the paper lists this as a limitation rather than a finding.',
+    'Generative models can turn a portable, low field MRI into an image that looks like a 3 T scan. A clinician needs to know which of the added detail was measured in this patient, and which was filled in from everyone the model was trained on.',
+    'I introduced a measure that tells the two apart by comparing each enhanced scan with **the same person** and with **strangers**, one spatial scale at a time, and a calibrated certificate for the finest scale that still belongs to the patient.',
+    'On real paired scans at 64 mT and 3 T it locates the resolution at which patient identity ends. On 209 brains it recovered the designed resolution limit from data alone, and showing only certified detail raised a generative sampler from 22.19 to 24.01 dB PSNR. The extension to deep flow matching models for brain and cardiac MRI is under way.',
   ],
 };
 
 export const researchSectionMeta = {
-  title: 'Continuous models of anatomy',
+  title: 'What makes a medical imaging model work',
   subtitle:
-    'A first author paper on representing deformation without a voxel grid, and a benchmark contribution on diagnosing what aggregate metrics hide. Both are written up with the caveats sitting next to the results rather than after them.',
+    'A first author study of what drives learned image registration, and a benchmark that diagnoses how vision language models understand video. Both come with the full protocol beside the results.',
 };

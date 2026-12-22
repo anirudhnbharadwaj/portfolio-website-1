@@ -156,7 +156,7 @@ export default function WorkClient() {
 
                       {r.honesty && (
                         <div className="card mt-10 p-6 md:p-7">
-                          <p className="eyebrow">Scope, and what is still open</p>
+                          <p className="eyebrow">Scope and protocol</p>
                           {/* Two by two. Three columns stranded the fourth
                               caveat alone on a second row with two thirds of it
                               empty, which is what a grid does whenever the item

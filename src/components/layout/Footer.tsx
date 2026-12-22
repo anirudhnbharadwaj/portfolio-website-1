@@ -13,9 +13,9 @@ export default function Footer() {
         <div>
           <FullName className="block font-display text-lg font-semibold" />
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
-            Medical image analysis, implicit neural representations, and deformable registration.
-            Currently finishing an M.S. at the University of Central Florida and applying for PhD
-            positions starting 2027.
+            Deep learning for 3D medical imaging: registration, generative MRI enhancement and
+            efficient foundation models. M.S. in Computer Vision, University of Central Florida,
+            2026. Open to PhD positions and research roles in 2027.
           </p>
           <div className="mt-5 flex items-center gap-2">
             <a

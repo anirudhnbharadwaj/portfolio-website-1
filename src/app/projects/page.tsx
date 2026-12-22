@@ -6,7 +6,7 @@ import ProjectsClient from './ProjectsClient';
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Segmentation, histopathology, foundation model adaptation, and classical image processing written from scratch. Every result and image comes from the linked repository.',
+    'BALM token merging for DINOv3, identity certified MRI enhancement, segmentation, histopathology, foundation model adaptation, and classical image processing written from scratch.',
 };
 
 export default function ProjectsPage() {
@@ -14,8 +14,8 @@ export default function ProjectsPage() {
     <Section
       eyebrow="Projects"
       as="h1"
-      title="Things I built along the way"
-      lead="Course work, challenge entries and implementations written from scratch. Every number below comes from the logs or report committed in the linked repository, and every image is output from that project."
+      title="Things I built"
+      lead="Research projects, challenge entries and implementations written from scratch. Every number comes from the logs or report of the project, and every image is output that project produced."
     >
       <ProjectsClient />
     </Section>
