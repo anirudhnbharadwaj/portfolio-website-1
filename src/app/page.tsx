@@ -216,8 +216,11 @@ export default function HomePage() {
                 <ArrowLink href="https://arxiv.org/abs/2605.01391" external>
                   arXiv 2605.01391
                 </ArrowLink>
-                <ArrowLink href="https://aaparcedo.github.io/VISTA/" external>
-                  Project page
+                <ArrowLink href="https://openaccess.thecvf.com/content/CVPR2026W/PVUW/html/Aparcedo_VISTA_A_Benchmark_for_Spatio-Temporal_Interaction_Understanding_in_Videos_CVPRW_2026_paper.html" external>
+                  CVF proceedings
+                </ArrowLink>
+                <ArrowLink href="https://github.com/aaparcedo/VISTA" external>
+                  Code and data
                 </ArrowLink>
                 <ArrowLink href="/work#vista">My contribution</ArrowLink>
               </div>

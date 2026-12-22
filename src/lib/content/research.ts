@@ -157,7 +157,8 @@ export const research: ResearchType[] = [
     ],
     links: [
       { label: 'arXiv 2605.01391', url: 'https://arxiv.org/abs/2605.01391', kind: 'paper' },
-      { label: 'Project page', url: 'https://aaparcedo.github.io/VISTA/', kind: 'external' },
+      { label: 'CVF proceedings', url: 'https://openaccess.thecvf.com/content/CVPR2026W/PVUW/html/Aparcedo_VISTA_A_Benchmark_for_Spatio-Temporal_Interaction_Understanding_in_Videos_CVPRW_2026_paper.html', kind: 'paper' },
+      { label: 'Code and data', url: 'https://github.com/aaparcedo/VISTA', kind: 'repo' },
       { label: 'PVUW workshop', url: 'https://pvuw.github.io/', kind: 'external' },
     ],
   },
