@@ -45,7 +45,7 @@ export const experience = [
     role: 'Graduate Research Assistant, Medical Image Registration',
     org: 'AI MIND Lab, University of Central Florida',
     location: 'Orlando, Florida',
-    period: 'January 2026 to present',
+    period: 'January 2026 to December 2026',
     summary:
       'First author of a controlled study of learned deformable registration, under review at IPMI 2027, and designer of INR-Flow, the model at its center.',
     points: [

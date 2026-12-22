@@ -83,7 +83,6 @@ const personLd = {
   url: seo.url,
   email: siteMeta.email,
   jobTitle: 'Medical image analysis and computer vision',
-  affiliation: { '@type': 'Organization', name: 'University of Central Florida' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Central Florida' },
   sameAs: [siteMeta.github, siteMeta.linkedin],
   knowsAbout: seo.keywords,
