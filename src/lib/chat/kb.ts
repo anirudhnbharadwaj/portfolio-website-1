@@ -185,7 +185,7 @@ export const kb: KbEntry[] = [
     triggers: ['contact', 'email', 'reach', 'get in touch', 'hire', 'cv', 'resume', 'linkedin', 'github'],
     keywords: ['contact', 'email', 'cv', 'resume', 'linkedin', 'github', 'reach'],
     answer:
-      'Email is anirudhbharadwaj13@gmail.com, or an517162@ucf.edu for academic matters.\n\nGitHub is github.com/anirudhnbharadwaj and LinkedIn is linkedin.com/in/anirudhnbharadwaj-288116214.\n\nThe CV is downloadable from the top of the home page. The IPMI 2027 manuscript is available on request while it is under review.',
+      'Email is anirudhbharadwaj13@gmail.com, or an517162@ucf.edu for academic matters.\n\nGitHub is github.com/anirudhnbharadwaj and LinkedIn is linkedin.com/in/anirudh-n-bharadwaj-288116214.\n\nThe CV is downloadable from the top of the home page. The IPMI 2027 manuscript is available on request while it is under review.',
     followUps: ['What is he looking for?', 'What is INR-Flow?'],
   },
   {

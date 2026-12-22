@@ -5,7 +5,7 @@ export const siteMeta = {
   academicEmail: 'an517162@ucf.edu',
   location: 'Orlando, Florida',
   github: 'https://github.com/anirudhnbharadwaj',
-  linkedin: 'https://www.linkedin.com/in/anirudhnbharadwaj-288116214',
+  linkedin: 'https://www.linkedin.com/in/anirudh-n-bharadwaj-288116214',
   cv: '/Anirudh_Bharadwaj_CV.pdf',
 };
 
