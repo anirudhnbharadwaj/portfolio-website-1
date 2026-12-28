@@ -110,7 +110,7 @@ export const travel = {
 };
 
 export const currentlyDoing = [
-  'Extending identity certification to deep generative models: flow matching super-resolution of brain MRI, trained on one scanner vendor and tested on another, and a version for cardiac cine.',
+  'Taking certified MRI enhancement to real paired low-field scans, after completing the flow matching study on 551 brains and two scanner vendors.',
   'Taking the INR-Flow registration study through review at IPMI 2027.',
   'Open to PhD positions and research roles in medical imaging and computer vision in 2027.',
 ];

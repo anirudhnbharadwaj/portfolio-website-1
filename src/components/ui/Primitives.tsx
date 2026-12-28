@@ -236,16 +236,30 @@ export function ArrowLink({
  * leading '> ' is a pull quote, matching the convention in the content files.
  */
 /**
- * Inline emphasis for prose blocks: `**bold**` and `*italic*`.
+ * Inline marks for prose blocks: `**bold**`, `*italic*` and `[text](https://...)`.
  *
  * Deliberately this small. A full markdown parser would pull a dependency and
  * a runtime cost onto text that is authored in this repo by one person, and
- * the two marks below are the only ones any of it uses. Anything unmatched is
+ * the three marks below are the only ones any of it uses. Anything unmatched is
  * left as literal text rather than silently swallowed.
  */
 export function emphasize(text: string, key: number) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\(https:\/\/[^)\s]+\))/g);
   return parts.map((part, i) => {
+    const link = /^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/.exec(part);
+    if (link) {
+      return (
+        <a
+          key={`${key}-${i}`}
+          href={link[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent underline underline-offset-4"
+        >
+          {link[1]}
+        </a>
+      );
+    }
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
         <strong key={`${key}-${i}`} className="font-semibold text-ink">

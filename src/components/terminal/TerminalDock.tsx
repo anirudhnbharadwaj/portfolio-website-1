@@ -318,7 +318,7 @@ Type 'work' for both in full, or 'results' for the numbers.`,
             kind: 'output',
             text: `Graduated from UCF on December 11, 2026, M.S. in Computer Vision.
 INR-Flow study under review at IPMI 2027.
-Extending certified MRI enhancement to flow matching models.
+Taking certified MRI enhancement to real paired low-field scans.
 Open to PhD positions and research roles in 2027.`,
           });
 

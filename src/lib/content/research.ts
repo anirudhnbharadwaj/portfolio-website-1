@@ -176,8 +176,8 @@ export const nextDirection = {
   },
   paragraphs: [
     'Generative models can turn a portable, low-field MRI into an image that looks like a 3 T scan. A clinician needs to know which of the added detail was measured in this patient, and which was filled in from everyone the model was trained on.',
-    'I introduced a measure that tells the two apart by comparing each enhanced scan with **the same person** and with **strangers**, one spatial scale at a time, and a calibrated certificate for the finest scale that still belongs to the patient.',
-    'On real paired scans at 64 mT and 3 T it locates the resolution at which patient identity ends. On 209 brains it recovered the designed resolution limit from data alone, and showing only certified detail raised a generative sampler from 22.19 to 24.01 dB PSNR. The extension to deep flow matching models for brain and cardiac MRI is under way.',
+    '[Khole et al. (2026)](https://arxiv.org/abs/2609.36837) showed that comparing an enhanced scan with **the same person** and with **other people** tells the two apart. I build on that comparison with a calibrated certificate: the finest scale that still belongs to the patient, with a set limit on the error rate, for each model and each scanner.',
+    'On 209 brains the certificate recovered the designed resolution limit from data alone, and showing only certified detail raised a generative sampler from 22.19 to 24.01 dB PSNR. A flow matching model, trained on simulated low-field input, is certified to 2.2 mm on Philips scanners and to 2.6 mm on an unseen GE scanner after recalibration on 31 subjects. Averaging 8 samples lowers the detail unrelated to the patient from 48 to 23 percent.',
   ],
 };
 

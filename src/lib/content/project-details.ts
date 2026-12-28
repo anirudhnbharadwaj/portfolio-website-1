@@ -50,25 +50,25 @@ export const projectDetails: ProjectDetailType[] = [
     id: 'identity-certified-mri',
     name: 'Measured, or imagined? Certifying enhanced MRI',
     blurb:
-      'A measure that separates patient-specific detail from population-typical detail in generated MRI, and a certificate for the finest scale that still belongs to the patient.',
+      'A calibrated certificate for the finest detail in a generated MRI that belongs to the patient, tested with flow matching, on an unseen scanner vendor and in cardiac cine.',
     year: '2026',
-    context: 'Independent research, in progress',
+    context: 'Independent research',
     family: 'medical',
     cover: '/images/projects/certified-brain.webp',
     tags: ['Generative models', 'Low-field MRI', 'Flow matching', 'Learn-then-test', 'IXI', 'ACDC', 'PyTorch'],
     problem:
       'Portable MRI at 64 mT brings imaging to the bedside, and generative models can make its images look like 3 T scans. Standard image metrics reward detail that looks right. A clinician needs to know whether that detail was measured in this patient or supplied by the population the model was trained on.',
     approach:
-      'Compare each enhanced scan with the same person at 3 T and with other people at 3 T. Detail that belongs to the patient agrees with the patient more than with strangers, and detail drawn from the population agrees with both equally. I measure that difference one spatial scale at a time, then certify the finest scale at which it holds, with learn-then-test calibration on held-out subjects that controls the chance of a false certificate. Everything finer is replaced by the conservative estimate, so the detail on screen is detail the measurement supports.',
+      'The starting point is a comparison published by Khole et al. (2026): set each enhanced scan against the same person at 3 T and against other people at 3 T. Detail that belongs to the patient agrees with the patient more than with other people, and detail drawn from the population agrees with both equally. My contribution is the step from measurement to certificate. I measure the difference one spatial scale at a time, separate patient detail from unrelated detail, and certify the finest scale at which the difference holds, with learn-then-test calibration on held-out subjects that controls the chance of a false certificate and is repeated for each scanner. Everything finer is replaced by the conservative estimate, so the detail on screen is detail the measurement supports.',
     outcome:
-      'On real paired scans from 11 volunteers, patient identity in 64 mT images reaches 3.3 mm, against 1.6 mm in a simulation of the same acquisition. On 209 IXI brains degraded to a known limit of 3.2 mm, the certificate stopped at 3.1 mm from data alone, and certified rendering raised a posterior sampler from 22.19 to 24.01 dB PSNR and from 0.721 to 0.819 SSIM. The theory predicts identity correlations of 0.83 and 0.69 at the cutoff, and the experiment measures 0.84 and 0.73. On 150 cardiac cine studies, the first five harmonics of the heartbeat are certified. The extension to deep generative models is under way: a flow matching network with 10.8 million parameters on 551 brains, trained on one scanner vendor and tested on another, and a version for cardiac cine.',
+      'On real paired scans from 11 volunteers, patient identity in 64 mT images reaches 3.3 mm, in line with the 3 to 4 mm reported by Khole et al., against 1.6 mm in a simulation of the same acquisition. On 209 IXI brains degraded to a known limit of 3.2 mm, the certificate stopped at 3.1 mm from data alone, and certified rendering raised a posterior sampler from 22.19 to 24.01 dB PSNR and from 0.721 to 0.819 SSIM. The theory predicts identity correlations of 0.83 and 0.69 at the cutoff, and the experiment measures 0.84 and 0.73. A flow matching network with 10.8 million parameters, trained on simulated low-field input from Philips scanners, is certified to 2.2 mm, beyond the 3.2 mm acquisition limit. On an unseen GE scanner, recalibration on 31 subjects sets the limit at 2.6 mm, and the average of 8 samples leads a same-size U-Net in PSNR (26.75 against 26.49 dB) and LPIPS (0.083 against 0.100). False certificates stay at or below 3.6 percent across seven thresholds, against a limit of 5 percent. On 150 cardiac cine studies, the first five harmonics of the heartbeat are certified, and a flow matching model that reconstructs 24 phases from 8 lowers motion error by 7 percent against interpolation on 30 test patients.',
     learning:
       'Other people are a control group that every imaging dataset already contains. Using them turns a question about realism into a question about evidence.',
     metrics: [
       { label: 'Certified resolution', value: '3.1 mm', detail: 'designed limit 3.2 mm', highlight: true },
       { label: 'Certified rendering', value: '+1.8 dB', detail: 'PSNR, 22.19 to 24.01', highlight: true },
       { label: 'Real paired data', value: '64 mT / 3 T', detail: '11 volunteers' },
-      { label: 'Brains and hearts', value: '209 + 150', detail: 'IXI and ACDC' },
+      { label: 'Flow matching', value: '2.2 mm', detail: '2.6 mm on an unseen GE scanner' },
     ],
     gallery: [
       { src: '/images/projects/certified-brain.webp', caption: 'Top: one region of one brain, enhanced by different methods. Bottom left: identity correlation at each spatial scale, with theory in gray. Bottom right: how much detail each method adds. The dashed line marks the designed resolution limit.', alt: 'Enhanced brain MRI with identity and power spectra' },
@@ -76,6 +76,7 @@ export const projectDetails: ProjectDetailType[] = [
       { src: '/images/projects/certified-heart.webp', caption: 'The same measure along time in cardiac cine. Shaded harmonics of the heartbeat are certified as belonging to the patient.', alt: 'Identity and power by temporal harmonic of the cardiac cycle' },
     ],
     links: [
+      { label: 'Khole et al., 2026', url: 'https://arxiv.org/abs/2609.36837', kind: 'paper' },
       { label: 'IXI dataset', url: 'https://brain-development.org/ixi-dataset/', kind: 'dataset' },
       { label: 'ACDC dataset', url: 'https://www.creatis.insa-lyon.fr/Challenge/acdc/', kind: 'dataset' },
     ],

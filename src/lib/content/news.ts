@@ -35,8 +35,8 @@ export const news: NewsType[] = [
   },
   {
     date: 'December 2026',
-    title: 'Identity certification for enhanced MRI',
-    body: 'A way to certify which detail in a generated scan belongs to the patient, demonstrated on real paired 64 mT and 3 T data and 209 IXI brains.',
+    title: 'Certified MRI enhancement with flow matching',
+    body: 'A calibrated certificate for the detail in a generated scan that belongs to the patient, building on Khole et al. (2026). A flow matching model is certified to 2.2 mm on Philips scanners and to 2.6 mm on an unseen GE scanner.',
     href: '/projects/identity-certified-mri',
     linkLabel: 'How it works',
   },
