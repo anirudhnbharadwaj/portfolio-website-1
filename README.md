@@ -43,8 +43,8 @@ News lives in `news.ts`, projects in `project-details.ts`, papers in `research.t
 | `/contact` | Ways to get in touch |
 
 Three API routes sit behind it. `/api/track` takes analytics events, `/api/stats` reads them back
-and is guarded by a token, and `/api/chat` stays dormant unless an Anthropic key is present, in
-which case it answers from a curated retrieval index instead of costing anything.
+and is guarded by a token, and `/api/chat` answers from a curated retrieval index, with
+optional live replies when a language model key is configured.
 
 ## Built with
 
@@ -60,8 +60,7 @@ npm run dev
 
 Node 20 or newer, which `engines` enforces. CI and production both run 24.
 
-The site builds and runs with no environment variables at all. Everything below degrades to a no-op
-rather than failing.
+The site builds and runs with no environment variables at all. Everything below is optional.
 
 | Variable | Needed for | Without it |
 |---|---|---|
@@ -74,38 +73,35 @@ rather than failing.
 Copy `.env.example` to `.env.local` to get started. The `UPSTASH_REDIS_REST_*` names are accepted as
 aliases for the `KV_*` pair, because Vercel's Marketplace integration injects those instead.
 
-## Analytics, and what it deliberately does not collect
+## Privacy-first analytics
 
 Self-hosted, about sixty lines, built to answer one question: which parts of this site do people
 actually read. It records the path, which sections scrolled into view, dwell time, outbound link
 clicks, the referrer, a coarse device class, and country or region.
 
-It does not store IP addresses. There is no email capture, no cross-site identifier, and no third
-party tracker in the payload. A visitor is identified by a hash salted with a value that rotates
-every day, so the same person on two days is two unrelated rows and cannot be followed between
-them. Dwell time is sent with `sendBeacon` so navigating away does not lose the sample, and the
-timer only runs while the tab is actually visible.
+Privacy is built in: IP addresses, email addresses and cross-site identifiers stay out of the data,
+and everything is first party. A visitor is represented by a hash salted with a value that rotates
+every day, so visits on two days are two separate rows. Dwell time is sent with `sendBeacon`, which
+keeps the sample when a visitor navigates away, and the timer runs while the tab is visible.
 
-## A few notes on the build
+## Engineering notes
 
-Some of this was expensive to work out and is easy to undo by accident:
+Design decisions worth keeping:
 
 - The lightbox is portalled to `document.body`. Several ancestors are transformed by framer-motion,
   and a transformed ancestor becomes the containing block for `position: fixed` descendants.
-  Rendered in place, the overlay covers its own card and then gets clipped by it.
+  The portal keeps the overlay full screen from any card.
 - The carousel waits until the pointer has actually moved before calling `setPointerCapture`.
-  Capturing on `pointerdown` retargets the `click` that follows, which silently broke every figure
-  on the site.
-- Color tokens are defined separately for each theme rather than shared. A single muted gray that
-  passed contrast on one background failed it on the other.
-- The footer breaks at `min-[1140px]`, a measured width where both halves fit, not a stock
-  breakpoint.
+  This keeps every figure clickable while the carousel stays draggable.
+- Color tokens are defined separately for each theme so that muted text meets
+  the contrast standard on both backgrounds.
+- The footer breaks at `min-[1140px]`, the measured width where both halves fit.
 
 ## Deployment
 
 Vercel builds on every push to `main` through its Git integration. GitHub Actions runs typecheck,
-lint and build as a quality gate only. It does not deploy, since that would build the site twice and
-would need a Vercel token in repository secrets for no real benefit.
+lint and build as a quality gate, which keeps deployment in one place and the repository free of
+deployment secrets.
 
 `vercel.json` sets the security headers (HSTS, `X-Content-Type-Options`, `Referrer-Policy`,
 `X-Frame-Options`, `Permissions-Policy`) along with the cache policy: immutable for hashed assets,
@@ -115,11 +111,11 @@ The previous version of the site is preserved at the `v1-original-site` tag.
 
 ## License
 
-There is no license file here, which means default copyright and all rights reserved. That is
-intentional for the writing, the figures, the photographs and the research results.
+Copyright Anirudh N Bharadwaj, all rights reserved. This covers the writing, the figures, the
+photographs and the research results.
 
 If you want to reuse something structural, like the analytics route, the lightbox or the carousel
-pointer handling, just ask. The answer is almost certainly yes.
+pointer handling, please get in touch. I am glad to share.
 
 <p align="center">
   <a href="https://anirudhnbharadwaj.vercel.app"><b>anirudhnbharadwaj.vercel.app</b></a>

@@ -86,10 +86,10 @@ export const experience = [
     tags: ['Vision-language models', 'Benchmark design', 'Evaluation'],
   },
   {
-    role: 'Computer Vision Engineer',
+    role: 'Computer Vision Engineer (previously Consultant)',
     org: 'Equidor Medtech LLP',
     location: 'Bengaluru, India',
-    period: '2023 to 2024',
+    period: 'June 2023 to December 2024',
     summary:
       'Built and shipped EquiCOG, a real-time binocular eye-tracking system for oculomotor and vestibular diagnosis, as regulated medical device software.',
     points: [
@@ -104,7 +104,7 @@ export const experience = [
     role: 'Research Intern, Signal and Data Analysis',
     org: 'Cyclops Medtech Pvt. Ltd.',
     location: 'Bengaluru, India',
-    period: '2022 to 2023',
+    period: 'September 2022 to May 2023',
     summary:
       'Analyzed large-scale clinical ocular movement recordings and built the pipelines that replaced manual spreadsheet workflows.',
     points: [

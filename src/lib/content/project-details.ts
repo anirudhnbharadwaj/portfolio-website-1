@@ -78,7 +78,7 @@ export const projectDetails: ProjectDetailType[] = [
     links: [
       { label: 'Khole et al., 2026', url: 'https://arxiv.org/abs/2609.36837', kind: 'paper' },
       { label: 'IXI dataset', url: 'https://brain-development.org/ixi-dataset/', kind: 'dataset' },
-      { label: 'ACDC dataset', url: 'https://www.creatis.insa-lyon.fr/Challenge/acdc/', kind: 'dataset' },
+      { label: 'ACDC dataset paper', url: 'https://doi.org/10.1109/TMI.2018.2837502', kind: 'paper' },
     ],
   },
   {
