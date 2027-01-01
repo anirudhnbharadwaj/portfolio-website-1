@@ -64,7 +64,7 @@ export const experience = [
     location: 'Orlando, Florida',
     period: 'Fall 2026',
     summary:
-      'Teaching assistant to Dr. Niels Da Vitoria Lobo for Robot Vision, the undergraduate computer vision course at UCF.',
+      'Teaching assistant to Niels Da Vitoria Lobo for Robot Vision, the undergraduate computer vision course at UCF.',
     points: [
       'Supported students through projective geometry, edge and region processing, motion, shading and texture, object detection and recognition, and convolutional networks.',
       'Held office hours, graded programming assignments, and helped students build and debug their first vision pipelines.',
@@ -122,7 +122,7 @@ export const education = [
     url: 'https://www.cs.ucf.edu/master-of-science-in-computer-vision/',
     period: 'January 2025 to December 2026',
     detail:
-      'Graduated December 11, 2026, with a GPA of 3.875 out of 4.00. Thesis on the drivers of learned deformable medical image registration. Academic advisor Dr. Niels Da Vitoria Lobo.',
+      'Graduated December 11, 2026, with a GPA of 3.875 out of 4.00. Thesis on the drivers of learned deformable medical image registration. Academic advisor Niels Da Vitoria Lobo.',
     courses: [
       'CAP 5516 Medical Image Computing',
       'CAP 5610 Machine Learning',

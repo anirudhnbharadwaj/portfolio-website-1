@@ -110,7 +110,7 @@ export const notes: NoteType[] = [
       'Around them sat ten courses, from Medical Image Computing to the mathematics of deep learning, and a semester as teaching assistant for Robot Vision.',
       '## Thank you',
       'To my mother, who has supported me all along and gave me the opportunity to pursue this degree.',
-      'To Dr. Pegah Khosravi and Dr. Amrit Singh Bedi, who supervised the thesis, and to Dr. Karthik Gopinath for all his support and mentorship. To Dr. Dharmesh R Tailor and Dr. Yogesh Singh Rawat for their guidance and insights. To Dr. Niels Da Vitoria Lobo, my academic advisor, whose Robot Vision course I had the pleasure of assisting.',
+      'To Pegah Khosravi and Amrit Singh Bedi, who supervised the thesis, and to Karthik Gopinath for all his support and mentorship. To Dharmesh R Tailor and Yogesh Singh Rawat for their guidance and insights. To Niels Da Vitoria Lobo, my academic advisor, whose Robot Vision course I had the pleasure of assisting.',
       'And to my co-authors, my teammates, and everyone else who was part of these two years.',
       '## Next',
       'My next step is to confirm certified MRI enhancement on real paired low-field scans, and I am open to PhD positions and research roles in medical imaging in 2027. If that overlaps with what you do, I would be glad to hear from you.',
